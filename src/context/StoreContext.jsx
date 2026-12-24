@@ -8,9 +8,90 @@ const STORAGE_KEYS = {
   lang: 'akash_gh_2027_lang',
   cart: 'akash_gh_2027_cart',
   wishlist: 'akash_gh_2027_wishlist',
-  orders: 'akash_gh_2027_orders',
-  products: 'akash_gh_2027_products_48_v1',
+  orders: 'akash_gh_2027_orders_v2',
+  products: 'akash_gh_2027_products_48_v2',
+  customers: 'akash_gh_2027_customers_v1',
+  currentCustomerId: 'akash_gh_2027_current_customer_v1',
+  adminAuth: 'akash_gh_2027_admin_auth_v1',
+  settings: 'akash_gh_2027_settings_v1',
 };
+
+const DEFAULT_SETTINGS = {
+  dhakaShipping: 80,
+  outsideShipping: 140,
+  freeShipThreshold: 5000,
+  rewardRatePercent: 5, // 5% of total spent -> reward points (1 pt = ৳1)
+  signupBonusPoints: 100,
+  otpVerification: true,
+  autoFlagHighRisk: true,
+  requireAdvanceHighRisk: false,
+};
+
+const INITIAL_DEMO_CUSTOMERS = [
+  {
+    id: 'cust-demo-1',
+    name: 'আরিয়ান আহমেদ',
+    phone: '01711202700',
+    email: 'ariyan@akash.com',
+    password: '1234',
+    address: 'বাড়ি ১৮, রোড ৭, ধানমন্ডি, ঢাকা',
+    city: 'dhaka',
+    points: 425,
+    totalSpent: 5516,
+    joinedAt: '2026-12-15T10:00:00Z',
+    rewardHistory: [
+      {
+        id: 'rh-1',
+        date: '2026-12-22T14:20:00Z',
+        points: 325,
+        type: 'earn',
+        label: { bn: 'অর্ডার AK-2027-9041 থেকে ক্যাশব্যাক', en: 'Purchase reward from AK-2027-9041' },
+      },
+      {
+        id: 'rh-0',
+        date: '2026-12-15T10:00:00Z',
+        points: 100,
+        type: 'bonus',
+        label: { bn: 'নতুন অ্যাকাউন্ট ওয়েলকাম বোনাস', en: 'New account welcome bonus' },
+      },
+    ],
+  },
+  {
+    id: 'cust-demo-2',
+    name: 'Nadia Chowdhury',
+    phone: '01819445566',
+    email: 'nadia@akash.com',
+    password: '1234',
+    address: 'Agrabad C/A, Chattogram',
+    city: 'outside',
+    points: 680,
+    totalSpent: 7540,
+    joinedAt: '2026-12-12T09:30:00Z',
+    rewardHistory: [
+      {
+        id: 'rh-2',
+        date: '2026-12-20T09:45:00Z',
+        points: 380,
+        type: 'earn',
+        label: { bn: 'অর্ডার AK-2027-8812 থেকে ক্যাশব্যাক', en: 'Purchase reward from AK-2027-8812' },
+      },
+      {
+        id: 'rh-3',
+        date: '2026-12-14T11:00:00Z',
+        points: 200,
+        type: 'bonus',
+        label: { bn: 'VIP লয়্যালটি বোনাস', en: 'VIP loyalty bonus' },
+      },
+      {
+        id: 'rh-4',
+        date: '2026-12-12T09:30:00Z',
+        points: 100,
+        type: 'bonus',
+        label: { bn: 'নতুন অ্যাকাউন্ট ওয়েলকাম বোনাস', en: 'New account welcome bonus' },
+      },
+    ],
+  },
+];
 
 function readStorage(key, fallback) {
   try {
@@ -21,12 +102,32 @@ function readStorage(key, fallback) {
   }
 }
 
+export function getLoyaltyTier(points = 0) {
+  if (points >= 3000) return { id: 'platinum', bn: 'প্ল্যাটিনাম VIP', en: 'Platinum VIP', next: null, color: 'text-violet-700 bg-violet-50 border-violet-200' };
+  if (points >= 1500) return { id: 'gold', bn: 'গোল্ড মেম্বার', en: 'Gold Member', next: 3000, color: 'text-amber-700 bg-amber-50 border-amber-200' };
+  if (points >= 500) return { id: 'silver', bn: 'সিলভার মেম্বার', en: 'Silver Member', next: 1500, color: 'text-slate-700 bg-slate-100 border-slate-300' };
+  return { id: 'bronze', bn: 'ব্রোঞ্জ মেম্বার', en: 'Bronze Member', next: 500, color: 'text-[#B93506] bg-[#FFF2EC] border-orange-200' };
+}
+
 export function StoreProvider({ children }) {
   const [lang, setLang] = useState(() => readStorage(STORAGE_KEYS.lang, 'bn'));
+  const [activeView, setActiveView] = useState('store'); // 'store' | 'admin' | 'account'
+
   const [products, setProducts] = useState(() => readStorage(STORAGE_KEYS.products, initialProducts));
   const [cart, setCart] = useState(() => readStorage(STORAGE_KEYS.cart, []));
   const [wishlist, setWishlist] = useState(() => readStorage(STORAGE_KEYS.wishlist, []));
   const [orders, setOrders] = useState(() => readStorage(STORAGE_KEYS.orders, initialDemoOrders));
+  const [customers, setCustomers] = useState(() => readStorage(STORAGE_KEYS.customers, INITIAL_DEMO_CUSTOMERS));
+  const [currentCustomerId, setCurrentCustomerId] = useState(() =>
+    readStorage(STORAGE_KEYS.currentCustomerId, null)
+  );
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() =>
+    readStorage(STORAGE_KEYS.adminAuth, false)
+  );
+  const [storeSettings, setStoreSettings] = useState(() =>
+    readStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
+  );
+
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [toast, setToast] = useState(null);
 
@@ -43,10 +144,15 @@ export function StoreProvider({ children }) {
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isTrackerOpen, setIsTrackerOpen] = useState(false);
   const [trackerOrderId, setTrackerOrderId] = useState('');
-  const [isDashboardOpen, setIsDashboardOpen] = useState(false);
+  const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
 
   const t = translations[lang];
+
+  const currentCustomer = useMemo(
+    () => customers.find((c) => c.id === currentCustomerId) || null,
+    [customers, currentCustomerId]
+  );
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.lang, JSON.stringify(lang));
@@ -66,8 +172,28 @@ export function StoreProvider({ children }) {
   }, [orders]);
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+    try {
+      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+    } catch {
+      // Ignore quota exceeded if user uploads very large image
+    }
   }, [products]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(customers));
+  }, [customers]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.currentCustomerId, JSON.stringify(currentCustomerId));
+  }, [currentCustomerId]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.adminAuth, JSON.stringify(isAdminAuthenticated));
+  }, [isAdminAuthenticated]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(storeSettings));
+  }, [storeSettings]);
 
   const showToast = (message, tone = 'success') => {
     setToast({ id: Date.now(), message, tone });
@@ -78,6 +204,174 @@ export function StoreProvider({ children }) {
 
   const toggleLang = () => setLang((prev) => (prev === 'bn' ? 'en' : 'bn'));
 
+  const switchView = (view) => {
+    if (view === 'account' && !currentCustomer) {
+      setIsAuthModalOpen(true);
+      return;
+    }
+    setActiveView(view);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  // ==================== CUSTOMER AUTH & REWARDS ====================
+  const registerCustomer = ({ name, phone, email, password, address = '', city = 'dhaka' }) => {
+    const cleanEmail = email.trim().toLowerCase();
+    const cleanPhone = phone.trim().replace(/\s+/g, '');
+    const exists = customers.find(
+      (c) =>
+        (cleanEmail && c.email.toLowerCase() === cleanEmail) ||
+        (cleanPhone && c.phone === cleanPhone)
+    );
+    if (exists) {
+      return {
+        ok: false,
+        message:
+          lang === 'bn'
+            ? 'এই ইমেইল বা ফোন নম্বরে আগে থেকেই অ্যাকাউন্ট আছে! অনুগ্রহ করে লগইন করুন।'
+            : 'An account with this email or phone already exists. Please log in.',
+      };
+    }
+
+    const bonus = Number(storeSettings.signupBonusPoints) || 100;
+    const newCustomer = {
+      id: `cust-${Date.now()}`,
+      name: name.trim(),
+      phone: cleanPhone,
+      email: cleanEmail,
+      password,
+      address: address.trim(),
+      city,
+      points: bonus,
+      totalSpent: 0,
+      joinedAt: new Date().toISOString(),
+      rewardHistory: [
+        {
+          id: `rh-${Date.now()}`,
+          date: new Date().toISOString(),
+          points: bonus,
+          type: 'bonus',
+          label: {
+            bn: `নতুন অ্যাকাউন্ট ওয়েলকাম বোনাস (+${bonus} পয়েন্ট)`,
+            en: `New account welcome bonus (+${bonus} pts)`,
+          },
+        },
+      ],
+    };
+
+    setCustomers((prev) => [newCustomer, ...prev]);
+    setCurrentCustomerId(newCustomer.id);
+    setIsAuthModalOpen(false);
+    showToast(
+      lang === 'bn'
+        ? `স্বাগতম ${newCustomer.name}! +${bonus} রিওয়ার্ড পয়েন্ট বোনাস পেয়েছেন!`
+        : `Welcome ${newCustomer.name}! You earned +${bonus} Welcome Reward Points!`
+    );
+    return { ok: true, customer: newCustomer };
+  };
+
+  const loginCustomer = ({ identifier, password }) => {
+    const q = identifier.trim().toLowerCase();
+    const match = customers.find(
+      (c) =>
+        (c.email.toLowerCase() === q || c.phone.toLowerCase() === q) &&
+        c.password === password
+    );
+    if (!match) {
+      return {
+        ok: false,
+        message:
+          lang === 'bn'
+            ? 'ইমেইল/ফোন অথবা পাসওয়ার্ড সঠিক নয়। ডেমো অ্যাকাউন্ট ব্যবহার করে দেখুন!'
+            : 'Invalid email/phone or password. Try the 1-click Demo Customer login!',
+      };
+    }
+    setCurrentCustomerId(match.id);
+    setIsAuthModalOpen(false);
+    showToast(
+      lang === 'bn'
+        ? `স্বাগতম ${match.name}! আপনার রিওয়ার্ড ব্যালেন্স: ${match.points} পয়েন্ট`
+        : `Welcome back, ${match.name}! Balance: ${match.points} pts`
+    );
+    return { ok: true, customer: match };
+  };
+
+  const loginDemoCustomer = () => {
+    const demo = customers.find((c) => c.id === 'cust-demo-1') || customers[0];
+    if (demo) {
+      setCurrentCustomerId(demo.id);
+      setIsAuthModalOpen(false);
+      showToast(
+        lang === 'bn'
+          ? `ডেমো কাস্টমার লগইন সফল (${demo.points} রিওয়ার্ড পয়েন্ট)`
+          : `Logged in as ${demo.name} (${demo.points} pts)`
+      );
+    }
+  };
+
+  const logoutCustomer = () => {
+    setCurrentCustomerId(null);
+    if (activeView === 'account') setActiveView('store');
+    showToast(lang === 'bn' ? 'সফলভাবে লগআউট হয়েছেন' : 'Logged out successfully', 'info');
+  };
+
+  const giftBonusPoints = (customerId, amount = 50, reasonBn = 'অ্যাডমিন স্পেশাল রিওয়ার্ড বোনাস', reasonEn = 'Admin special reward bonus') => {
+    setCustomers((prev) =>
+      prev.map((c) =>
+        c.id === customerId
+          ? {
+              ...c,
+              points: c.points + amount,
+              rewardHistory: [
+                {
+                  id: `rh-${Date.now()}`,
+                  date: new Date().toISOString(),
+                  points: amount,
+                  type: 'bonus',
+                  label: { bn: reasonBn, en: reasonEn },
+                },
+                ...(c.rewardHistory || []),
+              ],
+            }
+          : c
+      )
+    );
+    showToast(
+      lang === 'bn' ? `+${amount} রিওয়ার্ড পয়েন্ট যোগ করা হয়েছে!` : `Gifted +${amount} reward points!`
+    );
+  };
+
+  // ==================== ADMIN AUTH ====================
+  const loginAdmin = (email, pin) => {
+    const ok =
+      (email.trim().toLowerCase() === 'admin@akashgadgethouse.com' ||
+        email.trim().toLowerCase() === 'admin') &&
+      pin.trim() === '2027';
+    if (!ok) {
+      return {
+        ok: false,
+        message:
+          lang === 'bn'
+            ? 'সঠিক অ্যাডমিন ইমেইল (admin@akashgadgethouse.com) এবং পিন (2027) দিন।'
+            : 'Use admin@akashgadgethouse.com and PIN 2027 (or click Demo Admin).',
+      };
+    }
+    setIsAdminAuthenticated(true);
+    showToast(lang === 'bn' ? 'অ্যাডমিন প্যানেল আনলক হয়েছে!' : 'Admin Panel unlocked!');
+    return { ok: true };
+  };
+
+  const loginDemoAdmin = () => {
+    setIsAdminAuthenticated(true);
+    showToast(lang === 'bn' ? 'অ্যাডমিন প্যানেল চালু হয়েছে!' : 'Admin Panel ready!');
+  };
+
+  const logoutAdmin = () => {
+    setIsAdminAuthenticated(false);
+    setActiveView('store');
+    showToast(lang === 'bn' ? 'অ্যাডমিন লগআউট সম্পন্ন' : 'Admin logged out', 'info');
+  };
+
+  // ==================== CART & PROMOS ====================
   const addToCart = (product, quantity = 1, colorObj = null) => {
     if (product.stock <= 0) return;
     const chosenColor = colorObj || product.colors?.[0] || { id: 'default', name: { bn: 'স্ট্যান্ডার্ড', en: 'Standard' } };
@@ -185,17 +479,32 @@ export function StoreProvider({ children }) {
 
   const calcShipping = (city = 'dhaka') => {
     if (subtotal === 0) return 0;
-    if (subtotal >= 5000 || appliedPromo?.type === 'freeship') return 0;
-    return city === 'dhaka' ? 80 : 140;
+    if (subtotal >= storeSettings.freeShipThreshold || appliedPromo?.type === 'freeship') return 0;
+    return city === 'dhaka' ? storeSettings.dhakaShipping : storeSettings.outsideShipping;
   };
 
-  const placeOrder = ({ customer, paymentMethod, paymentMeta }) => {
+  const calcRewardEarn = (payableTotal) => {
+    if (payableTotal <= 0) return 0;
+    const rate = Number(storeSettings.rewardRatePercent) || 5;
+    return Math.max(10, Math.round((payableTotal * rate) / 100));
+  };
+
+  // ==================== PLACE ORDER + REWARD POINTS ====================
+  const placeOrder = ({ customer, paymentMethod, paymentMeta, useRewardPoints = false }) => {
     const shipping = calcShipping(customer.city);
-    const total = Math.max(0, subtotal - discount + shipping);
+    const beforeRewardTotal = Math.max(0, subtotal - discount + shipping);
+    const maxRedeemable = currentCustomer ? Math.min(currentCustomer.points, Math.floor(beforeRewardTotal * 0.5)) : 0;
+    const redeemedPoints = useRewardPoints && currentCustomer ? maxRedeemable : 0;
+    const total = Math.max(0, beforeRewardTotal - redeemedPoints);
+    const earnedPoints = currentCustomer ? calcRewardEarn(total) : 0;
+
     const randomNum = Math.floor(1000 + Math.random() * 9000);
+    const orderId = `AK-2027-${randomNum}`;
+
     const newOrder = {
-      id: `AK-2027-${randomNum}`,
+      id: orderId,
       createdAt: new Date().toISOString(),
+      customerId: currentCustomer?.id || null,
       customer,
       paymentMethod,
       paymentMeta,
@@ -210,6 +519,8 @@ export function StoreProvider({ children }) {
       })),
       subtotal,
       discount,
+      redeemedPoints,
+      earnedPoints,
       shipping,
       total,
     };
@@ -223,6 +534,48 @@ export function StoreProvider({ children }) {
         return orderedQty > 0 ? { ...prod, stock: Math.max(0, prod.stock - orderedQty) } : prod;
       })
     );
+
+    // Credit & debit Customer Reward Points if logged in
+    if (currentCustomer) {
+      setCustomers((prev) =>
+        prev.map((c) => {
+          if (c.id !== currentCustomer.id) return c;
+          const newHistory = [...(c.rewardHistory || [])];
+          if (redeemedPoints > 0) {
+            newHistory.unshift({
+              id: `rh-red-${Date.now()}`,
+              date: new Date().toISOString(),
+              points: -redeemedPoints,
+              type: 'redeem',
+              label: {
+                bn: `অর্ডার ${orderId}-এ রিওয়ার্ড ব্যবহার`,
+                en: `Redeemed on order ${orderId}`,
+              },
+            });
+          }
+          if (earnedPoints > 0) {
+            newHistory.unshift({
+              id: `rh-earn-${Date.now() + 1}`,
+              date: new Date().toISOString(),
+              points: earnedPoints,
+              type: 'earn',
+              label: {
+                bn: `অর্ডার ${orderId} থেকে রিওয়ার্ড অর্জন`,
+                en: `Earned from order ${orderId}`,
+              },
+            });
+          }
+          return {
+            ...c,
+            address: customer.address || c.address,
+            city: customer.city || c.city,
+            points: Math.max(0, c.points - redeemedPoints + earnedPoints),
+            totalSpent: (c.totalSpent || 0) + total,
+            rewardHistory: newHistory,
+          };
+        })
+      );
+    }
 
     setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
@@ -241,7 +594,22 @@ export function StoreProvider({ children }) {
     showToast(t.dashboard.statusUpdated, 'info');
   };
 
-  const addNewProduct = ({ nameBn, nameEn, price, stock, category }) => {
+  // ==================== ADMIN PRODUCT CRUD ====================
+  const addNewProduct = ({
+    nameBn,
+    nameEn,
+    price,
+    originalPrice,
+    stock,
+    category,
+    image,
+    badgeBn,
+    badgeEn,
+    taglineBn,
+    taglineEn,
+    descBn,
+    descEn,
+  }) => {
     const fallbackImages = {
       wearables: './images/earbuds-ai.jpg',
       'smart-home': './images/desk-lamp.jpg',
@@ -250,26 +618,39 @@ export function StoreProvider({ children }) {
       'everyday-carry': './images/backpack-solar.jpg',
     };
     const numericPrice = Number(price) || 2990;
+    const numericOriginal = Number(originalPrice) || Math.round(numericPrice * 1.18);
+    const chosenImage = image?.trim() || fallbackImages[category] || './images/hero-smart-2027.jpg';
+
     const newProd = {
-      id: `custom-${Date.now()}`,
+      id: `akash-${Date.now()}`,
       category,
       price: numericPrice,
-      originalPrice: Math.round(numericPrice * 1.2),
+      originalPrice: numericOriginal > numericPrice ? numericOriginal : Math.round(numericPrice * 1.15),
       rating: 5.0,
       reviewCount: 1,
-      stock: Number(stock) || 15,
-      image: fallbackImages[category] || './images/hero-smart-2027.jpg',
-      badge: { bn: 'নতুন সংযোজন', en: 'Just Launched' },
+      stock: Math.max(0, Number(stock) || 15),
+      image: chosenImage,
+      badge: {
+        bn: badgeBn?.trim() || 'নতুন সংযোজন',
+        en: badgeEn?.trim() || 'Just Launched',
+      },
       tags: ['new', '2027'],
-      colors: [{ id: 'signature', name: { bn: 'সিগনেচার এডিশন', en: 'Signature Edition' }, hex: '#FF5416' }],
-      name: { bn: nameBn, en: nameEn },
+      colors: [
+        { id: 'obsidian', name: { bn: 'অবসিডিয়ান ব্ল্যাক', en: 'Obsidian Black' }, hex: '#1e293b' },
+        { id: 'coral', name: { bn: 'আকাশ কোরাল', en: 'Akash Coral' }, hex: '#FF5416' },
+      ],
+      name: { bn: nameBn.trim(), en: (nameEn || nameBn).trim() },
       tagline: {
-        bn: '২০২৭ নতুন লঞ্চ — স্টোর ড্যাশবোর্ড থেকে সরাসরি যুক্ত',
-        en: '2027 New Launch — Added directly from Merchant Dashboard',
+        bn: taglineBn?.trim() || 'আকাশ গ্যাজেট হাউস ২০২৭ নতুন লঞ্চ — ১২ মাসের অফিসিয়াল ওয়ারেন্টি',
+        en: taglineEn?.trim() || 'New 2027 Launch at Akash Gadget House — 12-Month Warranty',
       },
       description: {
-        bn: 'আকাশ ২০২৭ এর প্রিমিয়াম কালেকশনের নতুন সংযোজন। ১ বছরের অফিসিয়াল ওয়ারেন্টি ও ফাস্ট ডেলিভারি সুবিধা।',
-        en: 'Fresh arrival in the Akash 2027 lineup backed by 12-month warranty and express nationwide delivery.',
+        bn:
+          descBn?.trim() ||
+          'আকাশ গ্যাজেট হাউস-এর প্রিমিয়াম কালেকশনের নতুন সংযোজন। ১ বছরের অফিসিয়াল ওয়ারেন্টি ও সারাদেশে ফাস্ট ডেলিভারি সুবিধা।',
+        en:
+          descEn?.trim() ||
+          'Fresh arrival in the Akash Gadget House 2027 lineup backed by 12-month warranty and express nationwide delivery.',
       },
       highlights: {
         bn: ['২০২৭ লেটেস্ট ভার্সন', '১২ মাসের অফিসিয়াল ওয়ারেন্টি', '২৪-৪৮ ঘণ্টায় এক্সপ্রেস ডেলিভারি'],
@@ -283,6 +664,43 @@ export function StoreProvider({ children }) {
     };
     setProducts((prev) => [newProd, ...prev]);
     showToast(t.dashboard.addSuccess);
+    return newProd;
+  };
+
+  const updateProduct = (productId, updates) => {
+    setProducts((prev) =>
+      prev.map((p) => {
+        if (p.id !== productId) return p;
+        return {
+          ...p,
+          price: updates.price !== undefined ? Number(updates.price) : p.price,
+          originalPrice:
+            updates.originalPrice !== undefined ? Number(updates.originalPrice) : p.originalPrice,
+          stock: updates.stock !== undefined ? Math.max(0, Number(updates.stock)) : p.stock,
+          category: updates.category || p.category,
+          image: updates.image || p.image,
+          name: {
+            bn: updates.nameBn ?? p.name.bn,
+            en: updates.nameEn ?? p.name.en,
+          },
+        };
+      })
+    );
+    showToast(lang === 'bn' ? 'পণ্যের তথ্য আপডেট হয়েছে!' : 'Product updated!');
+  };
+
+  const adjustStock = (productId, delta) => {
+    setProducts((prev) =>
+      prev.map((p) =>
+        p.id === productId ? { ...p, stock: Math.max(0, p.stock + delta) } : p
+      )
+    );
+  };
+
+  const deleteProduct = (productId) => {
+    setProducts((prev) => prev.filter((p) => p.id !== productId));
+    setCart((prev) => prev.filter((item) => item.id !== productId));
+    showToast(lang === 'bn' ? 'পণ্যটি স্টোর থেকে মুছে ফেলা হয়েছে' : 'Product removed from store', 'info');
   };
 
   const openTrackerWithId = (id = '') => {
@@ -314,6 +732,9 @@ export function StoreProvider({ children }) {
     lang,
     t,
     toggleLang,
+    activeView,
+    setActiveView,
+    switchView,
     products,
     filteredProducts,
     cart,
@@ -324,6 +745,7 @@ export function StoreProvider({ children }) {
     applyPromoCode,
     clearPromo,
     calcShipping,
+    calcRewardEarn,
     addToCart,
     updateCartQuantity,
     removeFromCart,
@@ -333,6 +755,22 @@ export function StoreProvider({ children }) {
     placeOrder,
     advanceOrderStatus,
     addNewProduct,
+    updateProduct,
+    adjustStock,
+    deleteProduct,
+    customers,
+    currentCustomer,
+    registerCustomer,
+    loginCustomer,
+    loginDemoCustomer,
+    logoutCustomer,
+    giftBonusPoints,
+    isAdminAuthenticated,
+    loginAdmin,
+    loginDemoAdmin,
+    logoutAdmin,
+    storeSettings,
+    setStoreSettings,
     searchQuery,
     setSearchQuery,
     selectedCategory,
@@ -353,8 +791,11 @@ export function StoreProvider({ children }) {
     setIsTrackerOpen,
     trackerOrderId,
     openTrackerWithId,
-    isDashboardOpen,
-    setIsDashboardOpen,
+    isAuthModalOpen,
+    setIsAuthModalOpen,
+    // Keep alias so existing components opening dashboard switch directly to full Admin Panel!
+    isDashboardOpen: activeView === 'admin',
+    setIsDashboardOpen: (open) => switchView(open ? 'admin' : 'store'),
     isAiOpen,
     setIsAiOpen,
     toast,

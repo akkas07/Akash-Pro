@@ -1,0 +1,958 @@
+import React, { useMemo, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  BarChart3,
+  Box,
+  CheckCircle2,
+  Edit3,
+  Gift,
+  ImagePlus,
+  LayoutDashboard,
+  Lock,
+  LogOut,
+  Minus,
+  Plus,
+  PlusCircle,
+  Search,
+  Settings,
+  ShieldCheck,
+  ShoppingBag,
+  Sparkles,
+  Trash2,
+  TrendingUp,
+  Upload,
+  Users,
+} from 'lucide-react';
+import { getLoyaltyTier, useStore } from '../context/StoreContext';
+import { formatCurrency } from '../data/translations';
+
+const STUDIO_GALLERY = [
+  { label: 'AI Earbuds', src: './images/earbuds-ai.jpg' },
+  { label: 'Smartwatch', src: './images/smartwatch-aura.jpg' },
+  { label: 'Desk Lamp', src: './images/desk-lamp.jpg' },
+  { label: 'Keyboard', src: './images/mech-keyboard.jpg' },
+  { label: 'OLED Monitor', src: './images/portable-monitor.jpg' },
+  { label: 'Smart Ring', src: './images/smart-ring.jpg' },
+  { label: 'Air Purifier', src: './images/air-purifier.jpg' },
+  { label: 'UV-C Flask', src: './images/smart-bottle.jpg' },
+  { label: 'Solar Pack', src: './images/backpack-solar.jpg' },
+  { label: 'Diffuser', src: './images/aroma-diffuser.jpg' },
+  { label: 'Espresso', src: './images/espresso-portable.jpg' },
+  { label: 'Flagship Trio', src: './images/hero-smart-2027.jpg' },
+];
+
+export default function AdminPanelView() {
+  const {
+    lang,
+    t,
+    products,
+    orders,
+    customers,
+    isAdminAuthenticated,
+    loginAdmin,
+    loginDemoAdmin,
+    logoutAdmin,
+    switchView,
+    addNewProduct,
+    updateProduct,
+    adjustStock,
+    deleteProduct,
+    advanceOrderStatus,
+    giftBonusPoints,
+    storeSettings,
+    setStoreSettings,
+    showToast,
+  } = useStore();
+
+  const [activeTab, setActiveTab] = useState('add-product');
+  const [adminEmail, setAdminEmail] = useState('admin@akashgadgethouse.com');
+  const [adminPin, setAdminPin] = useState('');
+  const [authErr, setAuthErr] = useState('');
+
+  // Add Product Form State
+  const [form, setForm] = useState({
+    nameBn: '',
+    nameEn: '',
+    category: 'wearables',
+    price: 4990,
+    originalPrice: 5990,
+    stock: 20,
+    badgeBn: 'নতুন ২০২৭',
+    badgeEn: 'New 2027',
+    taglineBn: '',
+    taglineEn: '',
+    descBn: '',
+    descEn: '',
+    image: './images/earbuds-ai.jpg',
+  });
+
+  // Inventory search & inline edit
+  const [prodSearch, setProdSearch] = useState('');
+  const [editingProd, setEditingProd] = useState(null);
+
+  const totalRevenue = useMemo(() => orders.reduce((s, o) => s + o.total, 0), [orders]);
+  const lowStockProducts = useMemo(() => products.filter((p) => p.stock <= 6), [products]);
+
+  const filteredAdminProducts = useMemo(() => {
+    const q = prodSearch.trim().toLowerCase();
+    if (!q) return products;
+    return products.filter((p) =>
+      `${p.name.bn} ${p.name.en} ${p.category}`.toLowerCase().includes(q)
+    );
+  }, [products, prodSearch]);
+
+  // Admin Login Gate
+  if (!isAdminAuthenticated) {
+    const handleAdminSubmit = (e) => {
+      e.preventDefault();
+      setAuthErr('');
+      const res = loginAdmin(adminEmail, adminPin);
+      if (!res.ok) setAuthErr(res.message);
+    };
+
+    return (
+      <section className="py-12 sm:py-18 bg-[#FFF9F6] min-h-[75vh] flex items-center justify-center px-4">
+        <div className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-orange-100 animate-fade-in-up">
+          <div className="hero-coral-grid px-6 py-6 text-white text-center">
+            <div className="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3">
+              <Lock className="w-6 h-6" />
+            </div>
+            <h1 className="text-xl font-extrabold">
+              {lang === 'bn' ? 'অ্যাডমিন প্যানেল লগইন' : 'Admin Panel Login'}
+            </h1>
+            <p className="text-xs text-white/90 mt-1">
+              {lang === 'bn'
+                ? 'আকাশ গ্যাজেট হাউস — পণ্য, অর্ডার ও কাস্টমার কন্ট্রোল'
+                : 'Akash Gadget House — Products, Orders & Rewards Console'}
+            </p>
+          </div>
+
+          <div className="p-6 space-y-4">
+            {authErr && (
+              <div className="px-3.5 py-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
+                {authErr}
+              </div>
+            )}
+
+            <form onSubmit={handleAdminSubmit} className="space-y-3.5">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  {lang === 'bn' ? 'অ্যাডমিন ইমেইল' : 'Admin Email'}
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={adminEmail}
+                  onChange={(e) => setAdminEmail(e.target.value)}
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">
+                  {lang === 'bn' ? 'অ্যাডমিন পিন (ডেমো: 2027)' : 'Admin PIN (Demo: 2027)'}
+                </label>
+                <input
+                  type="password"
+                  required
+                  value={adminPin}
+                  onChange={(e) => setAdminPin(e.target.value)}
+                  placeholder="2027"
+                  className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="w-full py-3 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white font-extrabold text-sm shadow-md shadow-orange-500/25 cursor-pointer"
+              >
+                {lang === 'bn' ? 'অ্যাডমিন প্যানেলে প্রবেশ করুন' : 'Unlock Admin Panel'}
+              </button>
+            </form>
+
+            <button
+              type="button"
+              onClick={loginDemoAdmin}
+              className="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-800 text-xs font-extrabold flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Sparkles className="w-4 h-4 text-emerald-600" />
+              <span>
+                {lang === 'bn' ? '১ ক্লিকে ডেমো অ্যাডমিন অ্যাক্সেস' : '1-Click Demo Admin Access'}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => switchView('store')}
+              className="w-full py-2 text-xs font-bold text-slate-500 hover:text-[#FF5416] cursor-pointer"
+            >
+              ← {lang === 'bn' ? 'স্টোরে ফিরে যান' : 'Back to Storefront'}
+            </button>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  // Handle local image file upload (converts to data URL)
+  const handleFileUpload = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024) {
+      showToast(
+        lang === 'bn' ? 'ছবির সাইজ ২MB-এর কম হলে ভালো হয়' : 'Please pick an image under 2MB',
+        'info'
+      );
+    }
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === 'string') {
+        setForm((prev) => ({ ...prev, image: reader.result }));
+      }
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleCreateProduct = (e) => {
+    e.preventDefault();
+    if (!form.nameBn.trim()) return;
+    addNewProduct(form);
+    setForm({
+      nameBn: '',
+      nameEn: '',
+      category: 'wearables',
+      price: 4990,
+      originalPrice: 5990,
+      stock: 20,
+      badgeBn: 'নতুন ২০২৭',
+      badgeEn: 'New 2027',
+      taglineBn: '',
+      taglineEn: '',
+      descBn: '',
+      descEn: '',
+      image: './images/earbuds-ai.jpg',
+    });
+    setActiveTab('products');
+  };
+
+  const handleSaveEdit = (e) => {
+    e.preventDefault();
+    if (!editingProd) return;
+    updateProduct(editingProd.id, {
+      nameBn: editingProd.nameBn,
+      nameEn: editingProd.nameEn,
+      price: editingProd.price,
+      originalPrice: editingProd.originalPrice,
+      stock: editingProd.stock,
+      category: editingProd.category,
+    });
+    setEditingProd(null);
+  };
+
+  const navItems = [
+    { id: 'overview', label: lang === 'bn' ? 'ওভারভিউ' : 'Overview', icon: LayoutDashboard },
+    { id: 'add-product', label: lang === 'bn' ? 'নতুন পণ্য যোগ' : 'Add Product', icon: PlusCircle },
+    { id: 'products', label: lang === 'bn' ? `সব পণ্য (${products.length})` : `Products (${products.length})`, icon: Box },
+    { id: 'orders', label: lang === 'bn' ? `অর্ডার (${orders.length})` : `Orders (${orders.length})`, icon: ShoppingBag },
+    { id: 'customers', label: lang === 'bn' ? `কাস্টমার ও রিওয়ার্ড (${customers.length})` : `Customers (${customers.length})`, icon: Users },
+    { id: 'settings', label: lang === 'bn' ? 'স্টোর সেটিংস' : 'Store Settings', icon: Settings },
+  ];
+
+  return (
+    <section className="py-6 sm:py-10 bg-[#FFF9F6] min-h-[82vh]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        {/* Top Admin Header Banner */}
+        <div className="hero-coral-grid rounded-[26px] p-5 sm:p-6 text-white flex flex-wrap items-center justify-between gap-4 shadow-[0_20px_50px_-15px_rgba(255,84,22,0.28)]">
+          <div className="flex items-center gap-3.5">
+            <div className="w-11 h-11 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center">
+              <BarChart3 className="w-6 h-6" />
+            </div>
+            <div>
+              <span className="inline-block text-[10px] font-extrabold uppercase tracking-widest bg-white/20 px-2.5 py-0.5 rounded-full">
+                ADMIN WORKSPACE
+              </span>
+              <h1 className="text-xl sm:text-2xl font-extrabold mt-0.5">{t.dashboard.title}</h1>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => switchView('store')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white text-[#FF5416] hover:bg-[#FFF4EE] text-xs font-extrabold cursor-pointer active:scale-95 transition-all"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>{lang === 'bn' ? 'লাইভ স্টোর দেখুন' : 'View Live Store'}</span>
+            </button>
+            <button
+              onClick={logoutAdmin}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/15 hover:bg-white/25 border border-white/25 text-white text-xs font-bold cursor-pointer"
+            >
+              <LogOut className="w-3.5 h-3.5" />
+              <span>{lang === 'bn' ? 'লগআউট' : 'Logout'}</span>
+            </button>
+          </div>
+        </div>
+
+        {/* Main Admin Layout */}
+        <div className="grid lg:grid-cols-12 gap-6 items-start">
+          {/* Sidebar Navigation */}
+          <aside className="lg:col-span-3 bg-white rounded-3xl border border-orange-100 p-3 sm:p-4 shadow-xs">
+            <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const active = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => setActiveTab(item.id)}
+                    className={`shrink-0 lg:shrink lg:w-full px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      active
+                        ? 'bg-[#FF5416] text-white shadow-sm shadow-orange-500/25'
+                        : 'text-slate-600 hover:bg-[#FFF4EE] hover:text-[#FF5416]'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4 shrink-0" />
+                    <span>{item.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* Main Workspace Area */}
+          <div className="lg:col-span-9 bg-white rounded-3xl border border-orange-100 p-5 sm:p-7 shadow-xs space-y-6">
+            {/* ==================== TAB 1: OVERVIEW ==================== */}
+            {activeTab === 'overview' && (
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  <div className="velora-card p-4 rounded-2xl bg-[#FFF4EE] border border-orange-200/70">
+                    <p className="text-xs font-bold text-[#FF5416] flex items-center gap-1.5">
+                      <TrendingUp className="w-4 h-4" />
+                      {t.dashboard.totalRevenue}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1.5">
+                      {formatCurrency(totalRevenue, lang)}
+                    </p>
+                  </div>
+                  <div className="velora-card p-4 rounded-2xl bg-white border border-slate-200">
+                    <p className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
+                      <ShoppingBag className="w-4 h-4 text-[#FF5416]" />
+                      {t.dashboard.totalOrders}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1.5">{orders.length}</p>
+                  </div>
+                  <div className="velora-card p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200/70">
+                    <p className="text-xs font-bold text-emerald-700 flex items-center gap-1.5">
+                      <Users className="w-4 h-4" />
+                      {lang === 'bn' ? 'রেজিস্টার্ড কাস্টমার' : 'Customers'}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1.5">{customers.length}</p>
+                  </div>
+                  <div className="velora-card p-4 rounded-2xl bg-white border border-slate-200">
+                    <p className="text-xs font-bold text-slate-600 flex items-center gap-1.5">
+                      <Box className="w-4 h-4 text-[#FF5416]" />
+                      {t.dashboard.activeProducts}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1.5">{products.length}</p>
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="flex flex-wrap gap-3">
+                  <button
+                    onClick={() => setActiveTab('add-product')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-xs sm:text-sm font-extrabold cursor-pointer"
+                  >
+                    <PlusCircle className="w-4 h-4" />
+                    <span>{lang === 'bn' ? '+ নতুন পণ্য যোগ করুন' : '+ Add New Product'}</span>
+                  </button>
+                  <button
+                    onClick={() => setActiveTab('orders')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#FFF4EE] border border-orange-200 text-[#FF5416] text-xs sm:text-sm font-extrabold cursor-pointer"
+                  >
+                    <ShoppingBag className="w-4 h-4" />
+                    <span>{lang === 'bn' ? 'অর্ডার ম্যানেজ করুন' : 'Manage Orders'}</span>
+                  </button>
+                </div>
+
+                {/* Low Stock Alert */}
+                {lowStockProducts.length > 0 && (
+                  <div className="p-4 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2.5">
+                    <p className="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
+                      <AlertTriangle className="w-4 h-4 text-amber-600" />
+                      {lang === 'bn'
+                        ? `লো-স্টক সতর্কতা (${lowStockProducts.length}টি পণ্যের স্টক ৬টির কম)`
+                        : `Low Stock Alert (${lowStockProducts.length} SKUs have ≤ 6 units)`}
+                    </p>
+                    <div className="flex flex-wrap gap-2">
+                      {lowStockProducts.slice(0, 6).map((p) => (
+                        <button
+                          key={p.id}
+                          onClick={() => adjustStock(p.id, 10)}
+                          className="px-3 py-1.5 rounded-full bg-white border border-amber-200 text-xs font-bold text-slate-800 hover:border-[#FF5416] cursor-pointer"
+                          title={lang === 'bn' ? 'ক্লিক করলে +১০ স্টক যোগ হবে' : 'Click to restock +10'}
+                        >
+                          {p.name[lang].slice(0, 22)}... ({p.stock}) • <span className="text-[#FF5416]">+10</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ==================== TAB 2: ADD NEW PRODUCT ==================== */}
+            {activeTab === 'add-product' && (
+              <div className="space-y-6">
+                <div>
+                  <h2 className="text-xl font-extrabold text-slate-950 flex items-center gap-2">
+                    <ImagePlus className="w-5 h-5 text-[#FF5416]" />
+                    {lang === 'bn' ? 'স্টোরে নতুন পণ্য যোগ করুন' : 'Add New Product to Storefront'}
+                  </h2>
+                  <p className="text-xs sm:text-sm text-slate-500 mt-1">
+                    {lang === 'bn'
+                      ? 'এখান থেকে ছবি আপলোড করে বা গ্যালারি থেকে বেছে নিয়ে পণ্য পাবলিশ করলে সাথে সাথে স্টোরের ১ম পেজে দেখা যাবে!'
+                      : 'Upload a product photo or pick from our studio gallery—published items appear immediately on Page 1 of your live Store!'}
+                  </p>
+                </div>
+
+                <div className="grid xl:grid-cols-12 gap-6">
+                  {/* Product Form */}
+                  <form onSubmit={handleCreateProduct} className="xl:col-span-8 space-y-4">
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'পণ্যের নাম (বাংলা) *' : 'Product Name (Bangla) *'}
+                        </label>
+                        <input
+                          type="text"
+                          required
+                          value={form.nameBn}
+                          onChange={(e) => setForm({ ...form, nameBn: e.target.value })}
+                          placeholder="যেমন: আকাশ প্রো ওয়্যারলেস নেকব্যান্ড"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416] focus:bg-white"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'পণ্যের নাম (English)' : 'Product Name (English)'}
+                        </label>
+                        <input
+                          type="text"
+                          value={form.nameEn}
+                          onChange={(e) => setForm({ ...form, nameEn: e.target.value })}
+                          placeholder="e.g. Akash Pro Wireless Neckband"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416] focus:bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'বিক্রয় মূল্য (৳) *' : 'Sale Price (৳) *'}
+                        </label>
+                        <input
+                          type="number"
+                          min={100}
+                          required
+                          value={form.price}
+                          onChange={(e) => setForm({ ...form, price: e.target.value })}
+                          className="w-full px-3 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'আগের দাম (৳)' : 'Regular Price (৳)'}
+                        </label>
+                        <input
+                          type="number"
+                          min={100}
+                          value={form.originalPrice}
+                          onChange={(e) => setForm({ ...form, originalPrice: e.target.value })}
+                          className="w-full px-3 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'স্টক পরিমাণ *' : 'Stock Qty *'}
+                        </label>
+                        <input
+                          type="number"
+                          min={0}
+                          required
+                          value={form.stock}
+                          onChange={(e) => setForm({ ...form, stock: e.target.value })}
+                          className="w-full px-3 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'ক্যাটাগরি' : 'Category'}
+                        </label>
+                        <select
+                          value={form.category}
+                          onChange={(e) => setForm({ ...form, category: e.target.value })}
+                          className="w-full px-2.5 py-2.5 text-xs sm:text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                        >
+                          <option value="wearables">{t.categories.wearables}</option>
+                          <option value="smart-home">{t.categories['smart-home']}</option>
+                          <option value="desk-tech">{t.categories['desk-tech']}</option>
+                          <option value="eco-wellness">{t.categories['eco-wellness']}</option>
+                          <option value="everyday-carry">{t.categories['everyday-carry']}</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'সংক্ষিপ্ত বিবরণ / ট্যাগলাইন' : 'Short Tagline'}
+                        </label>
+                        <input
+                          type="text"
+                          value={form.taglineBn}
+                          onChange={(e) => setForm({ ...form, taglineBn: e.target.value, taglineEn: e.target.value })}
+                          placeholder={lang === 'bn' ? 'যেমন: ৪০ ঘণ্টা ব্যাটারি ও ফাস্ট চার্জিং' : 'e.g. 40h battery & ultra-fast USB-C'}
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'ব্যাজ টেক্সট (যেমন: হট ডিল)' : 'Badge Label (e.g. Hot Deal)'}
+                        </label>
+                        <input
+                          type="text"
+                          value={form.badgeBn}
+                          onChange={(e) => setForm({ ...form, badgeBn: e.target.value, badgeEn: e.target.value })}
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Image Upload + Studio Picker + URL */}
+                    <div className="p-4 rounded-2xl bg-[#FFF9F6] border border-orange-100 space-y-3">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <label className="text-xs font-extrabold text-slate-800">
+                          {lang === 'bn' ? 'পণ্যের ছবি নির্বাচন বা আপলোড করুন' : 'Upload or Pick Product Photo'}
+                        </label>
+                        <label className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-950 hover:bg-[#FF5416] text-white text-xs font-bold cursor-pointer transition-colors">
+                          <Upload className="w-3.5 h-3.5" />
+                          <span>{lang === 'bn' ? 'কম্পিউটার/ফোন থেকে আপলোড' : 'Upload from Device'}</span>
+                          <input
+                            type="file"
+                            accept="image/*"
+                            onChange={handleFileUpload}
+                            className="hidden"
+                          />
+                        </label>
+                      </div>
+
+                      <input
+                        type="text"
+                        value={form.image.startsWith('data:') ? '(Uploaded Local Photo)' : form.image}
+                        onChange={(e) => setForm({ ...form, image: e.target.value })}
+                        placeholder="https://... or ./images/earbuds-ai.jpg"
+                        className="w-full px-3 py-2 text-xs bg-white border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                      />
+
+                      <div className="grid grid-cols-4 sm:grid-cols-6 gap-2 pt-1">
+                        {STUDIO_GALLERY.map((g) => (
+                          <button
+                            type="button"
+                            key={g.src}
+                            onClick={() => setForm({ ...form, image: g.src })}
+                            className={`rounded-xl overflow-hidden border-2 aspect-square cursor-pointer transition-all ${
+                              form.image === g.src
+                                ? 'border-[#FF5416] ring-2 ring-[#FF5416]/25 scale-95'
+                                : 'border-slate-200 hover:border-orange-300'
+                            }`}
+                            title={g.label}
+                          >
+                            <img src={g.src} alt={g.label} className="w-full h-full object-cover" />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-sm font-extrabold shadow-lg shadow-orange-500/25 cursor-pointer active:scale-98 transition-all"
+                    >
+                      <PlusCircle className="w-4 h-4" />
+                      <span>{lang === 'bn' ? 'লাইভ স্টোরে পাবলিশ করুন' : 'Publish to Live Store'}</span>
+                    </button>
+                  </form>
+
+                  {/* Live Card Preview */}
+                  <div className="xl:col-span-4">
+                    <p className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-3">
+                      {lang === 'bn' ? 'লাইভ কার্ড প্রিভিউ' : 'Live Card Preview'}
+                    </p>
+                    <div className="velora-card bg-white rounded-[24px] border border-orange-200 overflow-hidden shadow-md">
+                      <div className="aspect-square bg-[#FFF7F3] m-2.5 mb-0 rounded-2xl overflow-hidden relative">
+                        <img
+                          src={form.image}
+                          alt="Preview"
+                          className="w-full h-full object-cover"
+                        />
+                        {form.badgeBn && (
+                          <span className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-[#FF5416] text-white text-[11px] font-extrabold">
+                            {form.badgeBn}
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-4 space-y-1.5">
+                        <span className="text-[11px] font-bold text-[#FF5416] bg-[#FFF2EC] px-2.5 py-0.5 rounded-full">
+                          {t.categories[form.category]}
+                        </span>
+                        <h4 className="text-sm font-extrabold text-slate-950 line-clamp-2">
+                          {form.nameBn || (lang === 'bn' ? 'আপনার নতুন পণ্যের নাম' : 'Your New Product Title')}
+                        </h4>
+                        <p className="text-xs text-slate-500 line-clamp-2">
+                          {form.taglineBn || (lang === 'bn' ? 'পণ্যের সংক্ষিপ্ত বিবরণ এখানে দেখাবে' : 'Short tagline preview')}
+                        </p>
+                        <div className="pt-2 flex items-baseline justify-between">
+                          <span className="text-lg font-extrabold text-slate-950">
+                            {formatCurrency(Number(form.price) || 0, lang)}
+                          </span>
+                          <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
+                            Stock: {form.stock}
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ==================== TAB 3: MANAGE PRODUCTS ==================== */}
+            {activeTab === 'products' && (
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="relative flex-1 min-w-[220px] max-w-md">
+                    <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <input
+                      type="text"
+                      value={prodSearch}
+                      onChange={(e) => setProdSearch(e.target.value)}
+                      placeholder={lang === 'bn' ? 'পণ্য খুঁজুন...' : 'Search products...'}
+                      className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                    />
+                  </div>
+                  <button
+                    onClick={() => setActiveTab('add-product')}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#FF5416] text-white text-xs font-extrabold cursor-pointer"
+                  >
+                    <PlusCircle className="w-4 h-4" />
+                    <span>{lang === 'bn' ? 'নতুন পণ্য' : 'Add Product'}</span>
+                  </button>
+                </div>
+
+                {/* Inline Edit Panel */}
+                {editingProd && (
+                  <form
+                    onSubmit={handleSaveEdit}
+                    className="p-4 rounded-2xl bg-[#FFF4EE] border border-orange-200 space-y-3"
+                  >
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs font-extrabold text-[#B93506]">
+                        {lang === 'bn' ? 'পণ্য এডিট করুন' : 'Edit Product'}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => setEditingProd(null)}
+                        className="text-xs font-bold text-slate-500 cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
+                    <div className="grid sm:grid-cols-4 gap-3">
+                      <input
+                        type="text"
+                        value={editingProd.nameBn}
+                        onChange={(e) => setEditingProd({ ...editingProd, nameBn: e.target.value })}
+                        className="sm:col-span-2 px-3 py-2 text-xs bg-white border border-orange-200 rounded-xl"
+                      />
+                      <input
+                        type="number"
+                        value={editingProd.price}
+                        onChange={(e) => setEditingProd({ ...editingProd, price: e.target.value })}
+                        className="px-3 py-2 text-xs bg-white border border-orange-200 rounded-xl"
+                        placeholder="Price"
+                      />
+                      <input
+                        type="number"
+                        value={editingProd.stock}
+                        onChange={(e) => setEditingProd({ ...editingProd, stock: e.target.value })}
+                        className="px-3 py-2 text-xs bg-white border border-orange-200 rounded-xl"
+                        placeholder="Stock"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      className="px-4 py-2 rounded-full bg-[#FF5416] text-white text-xs font-extrabold cursor-pointer"
+                    >
+                      {lang === 'bn' ? 'সেভ করুন' : 'Save Changes'}
+                    </button>
+                  </form>
+                )}
+
+                <div className="space-y-2.5 max-h-[560px] overflow-y-auto pr-1">
+                  {filteredAdminProducts.map((p) => (
+                    <div
+                      key={p.id}
+                      className="p-3.5 rounded-2xl border border-slate-200/80 hover:border-orange-200 bg-[#FFF9F6]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-3 min-w-0">
+                        <img
+                          src={p.image}
+                          alt={p.name[lang]}
+                          className="w-12 h-12 rounded-xl object-cover bg-white border border-orange-100 shrink-0"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-sm font-bold text-slate-900 truncate">{p.name[lang]}</p>
+                          <p className="text-xs text-slate-500">
+                            {t.categories[p.category]} •{' '}
+                            <span className="font-extrabold text-[#FF5416]">
+                              {formatCurrency(p.price, lang)}
+                            </span>
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-2 shrink-0">
+                        {/* Quick Stock Adjuster */}
+                        <div className="inline-flex items-center border border-orange-200 rounded-full bg-white">
+                          <button
+                            onClick={() => adjustStock(p.id, -1)}
+                            className="p-1.5 text-slate-600 hover:text-[#FF5416] cursor-pointer"
+                            title="Decrease stock"
+                          >
+                            <Minus className="w-3.5 h-3.5" />
+                          </button>
+                          <span className="px-2 text-xs font-extrabold text-slate-900">
+                            {p.stock}
+                          </span>
+                          <button
+                            onClick={() => adjustStock(p.id, 1)}
+                            className="p-1.5 text-slate-600 hover:text-[#FF5416] cursor-pointer"
+                            title="Increase stock"
+                          >
+                            <Plus className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+
+                        <button
+                          onClick={() =>
+                            setEditingProd({
+                              id: p.id,
+                              nameBn: p.name.bn,
+                              nameEn: p.name.en,
+                              price: p.price,
+                              originalPrice: p.originalPrice,
+                              stock: p.stock,
+                              category: p.category,
+                            })
+                          }
+                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-[#FF5416] hover:border-orange-300 cursor-pointer"
+                          title="Edit"
+                        >
+                          <Edit3 className="w-4 h-4" />
+                        </button>
+
+                        <button
+                          onClick={() => deleteProduct(p.id)}
+                          className="p-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 hover:border-rose-200 cursor-pointer"
+                          title="Delete"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* ==================== TAB 4: ORDERS ==================== */}
+            {activeTab === 'orders' && (
+              <div className="space-y-3">
+                {orders.map((order) => (
+                  <div
+                    key={order.id}
+                    className="velora-card p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-[#FFF9F6]"
+                  >
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono font-extrabold text-[#FF5416]">{order.id}</span>
+                        <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white border border-orange-100 text-slate-700">
+                          {t.tracker.stages[order.statusIndex]}
+                        </span>
+                        {order.earnedPoints > 0 && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700">
+                            +{order.earnedPoints} pts rewarded
+                          </span>
+                        )}
+                      </div>
+                      <p className="text-xs text-slate-600 mt-1">
+                        {order.customer.name} ({order.customer.phone}) • {order.items.length}{' '}
+                        {t.tracker.itemsLabel} • {order.paymentMethod.toUpperCase()}
+                      </p>
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      <span className="text-base font-extrabold text-slate-950">
+                        {formatCurrency(order.total, lang)}
+                      </span>
+                      {order.statusIndex < 3 ? (
+                        <button
+                          onClick={() => advanceOrderStatus(order.id)}
+                          className="px-3.5 py-2 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-xs font-bold cursor-pointer active:scale-95"
+                        >
+                          {lang === 'bn' ? 'পরবর্তী ধাপ →' : 'Next Stage →'}
+                        </button>
+                      ) : (
+                        <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700">
+                          <CheckCircle2 className="w-4 h-4" />
+                          {t.tracker.stages[3]}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* ==================== TAB 5: CUSTOMERS & REWARDS ==================== */}
+            {activeTab === 'customers' && (
+              <div className="space-y-3">
+                {customers.map((c) => {
+                  const tier = getLoyaltyTier(c.points);
+                  return (
+                    <div
+                      key={c.id}
+                      className="velora-card p-4 rounded-2xl border border-orange-100 bg-[#FFF9F6] flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    >
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <p className="text-sm font-extrabold text-slate-950">{c.name}</p>
+                          <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border ${tier.color}`}>
+                            {tier[lang]}
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-500 mt-0.5">
+                          {c.email} • {c.phone}
+                        </p>
+                        <p className="text-xs font-semibold text-slate-600 mt-1">
+                          {lang === 'bn' ? 'মোট কেনাকাটা:' : 'Total Spent:'}{' '}
+                          <span className="font-extrabold text-slate-900">
+                            {formatCurrency(c.totalSpent || 0, lang)}
+                          </span>
+                        </p>
+                      </div>
+
+                      <div className="flex items-center gap-3">
+                        <div className="text-right">
+                          <p className="text-lg font-extrabold text-[#FF5416]">{c.points} pts</p>
+                          <p className="text-[11px] text-slate-500">
+                            ≈ {formatCurrency(c.points, lang)}
+                          </p>
+                        </div>
+                        <button
+                          onClick={() => giftBonusPoints(c.id, 50)}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer active:scale-95"
+                        >
+                          <Gift className="w-3.5 h-3.5" />
+                          <span>+50 pts</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {/* ==================== TAB 6: STORE SETTINGS ==================== */}
+            {activeTab === 'settings' && (
+              <div className="space-y-5 max-w-2xl">
+                <div className="grid sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'ঢাকা ডেলিভারি চার্জ (৳)' : 'Dhaka Delivery Fee (৳)'}
+                    </label>
+                    <input
+                      type="number"
+                      value={storeSettings.dhakaShipping}
+                      onChange={(e) =>
+                        setStoreSettings({ ...storeSettings, dhakaShipping: Number(e.target.value) })
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'ঢাকার বাইরে চার্জ (৳)' : 'Outside Dhaka Fee (৳)'}
+                    </label>
+                    <input
+                      type="number"
+                      value={storeSettings.outsideShipping}
+                      onChange={(e) =>
+                        setStoreSettings({ ...storeSettings, outsideShipping: Number(e.target.value) })
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'ফ্রি ডেলিভারি সীমা (৳)' : 'Free Delivery Threshold (৳)'}
+                    </label>
+                    <input
+                      type="number"
+                      value={storeSettings.freeShipThreshold}
+                      onChange={(e) =>
+                        setStoreSettings({
+                          ...storeSettings,
+                          freeShipThreshold: Number(e.target.value),
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'কাস্টমার রিওয়ার্ড ক্যাশব্যাক (%)' : 'Customer Reward Cashback (%)'}
+                    </label>
+                    <input
+                      type="number"
+                      min={1}
+                      max={25}
+                      value={storeSettings.rewardRatePercent}
+                      onChange={(e) =>
+                        setStoreSettings({
+                          ...storeSettings,
+                          rewardRatePercent: Number(e.target.value),
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"
+                    />
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center gap-2.5 text-xs font-bold text-emerald-900">
+                  <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <span>
+                    {lang === 'bn'
+                      ? 'সব সেটিংস সাথে সাথে অটো-সেভ হয়ে আপনার লাইভ স্টোরে কার্যকর হয়ে যাবে!'
+                      : 'All settings auto-save immediately and reflect across your live Store & Checkout!'}
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

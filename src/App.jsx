@@ -11,31 +11,41 @@ import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
 import CheckoutModal from './components/CheckoutModal';
 import OrderTrackerModal from './components/OrderTrackerModal';
-import BusinessDashboardModal from './components/BusinessDashboardModal';
+import CustomerAuthModal from './components/CustomerAuthModal';
+import CustomerPortalView from './components/CustomerPortalView';
+import AdminPanelView from './components/AdminPanelView';
 import AiAssistantWidget from './components/AiAssistantWidget';
 
 export default function App() {
-  const { toast } = useStore();
+  const { toast, activeView } = useStore();
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FFF9F6] text-slate-900">
       <Navbar />
 
       <main className="flex-1">
-        <Hero />
-        <TrustBar />
-        <ProductGrid />
-        <WhyUsSection />
+        {activeView === 'admin' ? (
+          <AdminPanelView />
+        ) : activeView === 'account' ? (
+          <CustomerPortalView />
+        ) : (
+          <>
+            <Hero />
+            <TrustBar />
+            <ProductGrid />
+            <WhyUsSection />
+          </>
+        )}
       </main>
 
       <Footer />
 
-      {/* Interactive Overlays */}
+      {/* Global Interactive Overlays */}
       <ProductModal />
       <CartDrawer />
       <CheckoutModal />
       <OrderTrackerModal />
-      <BusinessDashboardModal />
+      <CustomerAuthModal />
       <AiAssistantWidget />
 
       {/* Toast Notification */}

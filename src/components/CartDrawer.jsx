@@ -26,6 +26,7 @@ export default function CartDrawer() {
     applyPromoCode,
     clearPromo,
     calcShipping,
+    storeSettings,
     updateCartQuantity,
     removeFromCart,
     isCartOpen,
@@ -40,8 +41,9 @@ export default function CartDrawer() {
 
   const shipping = calcShipping('dhaka');
   const total = Math.max(0, subtotal - discount + shipping);
-  const remainingForFreeShip = Math.max(0, FREE_SHIP_THRESHOLD - subtotal);
-  const shipProgress = Math.min(100, (subtotal / FREE_SHIP_THRESHOLD) * 100);
+  const threshold = storeSettings?.freeShipThreshold || FREE_SHIP_THRESHOLD;
+  const remainingForFreeShip = Math.max(0, threshold - subtotal);
+  const shipProgress = Math.min(100, (subtotal / threshold) * 100);
 
   const handleApplyPromo = (e) => {
     e.preventDefault();
