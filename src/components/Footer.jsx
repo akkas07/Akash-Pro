@@ -3,9 +3,10 @@ import { Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function Footer() {
-  const { lang, t, activeCategories, setSelectedCategory, openTrackerWithId, setIsDashboardOpen } = useStore();
+  const { lang, t, activeCategories, activeShopConfig, setSelectedCategory, openTrackerWithId, setIsDashboardOpen } = useStore();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
+  const foot = activeShopConfig?.footer;
 
   const handleSubscribe = (e) => {
     e.preventDefault();
@@ -21,29 +22,32 @@ export default function Footer() {
           {/* Brand Column */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF5416] to-[#FF7844] flex items-center justify-center text-white shadow-sm">
+              <div
+                className="w-9 h-9 rounded-xl flex items-center justify-center text-white shadow-sm"
+                style={{ backgroundColor: 'var(--brand-primary)' }}
+              >
                 <Sparkles className="w-5 h-5" />
               </div>
               <span className="text-xl font-extrabold text-slate-950">
                 {t.brandName}{' '}
-                <span className="text-xs font-extrabold px-1.5 py-0.5 rounded bg-[#FFF2EC] text-[#FF5416]">
+                <span className="text-xs font-extrabold px-1.5 py-0.5 rounded bg-brand-soft text-brand">
                   {t.brandTag}
                 </span>
               </span>
             </div>
-            <p className="text-sm text-slate-600 leading-relaxed">{t.footer.about}</p>
+            <p className="text-sm text-slate-600 leading-relaxed">{foot?.about?.[lang] || t.footer.about}</p>
             <div className="space-y-2 text-xs text-slate-500">
               <p className="flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-[#FF5416] shrink-0" />
-                {t.footer.address}
+                <MapPin className="w-4 h-4 text-brand shrink-0" />
+                {foot?.address?.[lang] || t.footer.address}
               </p>
               <p className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#FF5416] shrink-0" />
-                {t.footer.phone}
+                <Phone className="w-4 h-4 text-brand shrink-0" />
+                {foot?.phone || t.footer.phone}
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#FF5416] shrink-0" />
-                {t.footer.email}
+                <Mail className="w-4 h-4 text-brand shrink-0" />
+                {foot?.email || t.footer.email}
               </p>
             </div>
           </div>
@@ -116,7 +120,7 @@ export default function Footer() {
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-sm font-bold transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-bold transition-colors cursor-pointer"
                 >
                   {t.footer.subscribe}
                 </button>
@@ -128,7 +132,7 @@ export default function Footer() {
               {['bKash', 'Nagad', 'Pathao', 'Steadfast', 'Safe COD'].map((badge) => (
                 <span
                   key={badge}
-                  className="px-2.5 py-1 rounded-md bg-[#FFF6F2] border border-orange-100 text-[11px] font-bold text-slate-700"
+                  className="px-2.5 py-1 rounded-md bg-brand-soft border border-slate-200/70 text-[11px] font-bold text-slate-700"
                 >
                   {badge}
                 </span>
@@ -138,8 +142,8 @@ export default function Footer() {
         </div>
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-          <p>{t.footer.rights}</p>
-          <p>Akash Gadget House • React + Vite + Tailwind CSS</p>
+          <p>{foot?.rights?.[lang] || t.footer.rights}</p>
+          <p>{t.brandName} • Powered by Akash Commerce Cloud</p>
         </div>
       </div>
     </footer>

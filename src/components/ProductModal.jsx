@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Check, Minus, Plus, ShieldCheck, ShoppingBag, Star, X, Zap } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import BookCover3D from './BookCover3D';
 
 export default function ProductModal() {
   const {
@@ -12,27 +13,43 @@ export default function ProductModal() {
     addToCart,
     setIsCheckoutOpen,
     getCategoryLabel,
+    activeShopConfig,
   } = useStore();
 
   const [selectedColor, setSelectedColor] = useState(null);
+  const [selectedSize, setSelectedSize] = useState(null);
   const [qty, setQty] = useState(1);
 
   useEffect(() => {
     if (activeProduct) {
       setSelectedColor(activeProduct.colors?.[0] || null);
+      setSelectedSize(activeProduct.fashionMeta?.sizes?.[0] || null);
       setQty(1);
     }
   }, [activeProduct]);
 
   if (!activeProduct) return null;
 
+  const isBook = Boolean(activeProduct.bookMeta);
+  const isFashion = Boolean(activeProduct.fashionMeta);
+
+  const chosenVariant = selectedSize
+    ? {
+        id: `${selectedColor?.id || 'std'}-${selectedSize}`,
+        name: {
+          bn: `${selectedColor?.name?.bn || 'স্ট্যান্ডার্ড'} (${selectedSize})`,
+          en: `${selectedColor?.name?.en || 'Standard'} (${selectedSize})`,
+        },
+      }
+    : selectedColor;
+
   const handleAdd = () => {
-    addToCart(activeProduct, qty, selectedColor);
+    addToCart(activeProduct, qty, chosenVariant);
     setActiveProduct(null);
   };
 
   const handleBuyNow = () => {
-    addToCart(activeProduct, qty, selectedColor);
+    addToCart(activeProduct, qty, chosenVariant);
     setActiveProduct(null);
     setIsCheckoutOpen(true);
   };
@@ -48,14 +65,20 @@ export default function ProductModal() {
       >
         <div className="grid md:grid-cols-2">
           {/* Image Column */}
-          <div className="relative bg-[#FFF6F2] p-6 flex items-center justify-center min-h-[300px]">
-            <img
-              src={activeProduct.image}
-              alt={activeProduct.name[lang]}
-              className="w-full max-h-[420px] object-contain rounded-2xl"
-            />
+          <div className="relative bg-brand-soft p-6 flex items-center justify-center min-h-[340px]">
+            {isBook ? (
+              <div className="w-full h-[360px] rounded-2xl overflow-hidden">
+                <BookCover3D product={activeProduct} lang={lang} size="modal" />
+              </div>
+            ) : (
+              <img
+                src={activeProduct.image}
+                alt={activeProduct.name[lang]}
+                className={`w-full max-h-[440px] ${isFashion ? 'object-cover object-top' : 'object-contain'} rounded-2xl`}
+              />
+            )}
             {activeProduct.badge && (
-              <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-[#FF5416] text-white text-xs font-extrabold shadow-sm">
+              <span className="absolute top-5 left-5 px-3 py-1 rounded-full bg-brand text-white text-xs font-extrabold shadow-sm">
                 {activeProduct.badge[lang]}
               </span>
             )}
@@ -115,12 +138,37 @@ export default function ProductModal() {
               {activeProduct.description[lang]}
             </p>
 
-            {/* Color Variants */}
+            {/* Fashion Size Picker */}
+            {isFashion && activeProduct.fashionMeta?.sizes?.length > 0 && (
+              <div className="mt-5">
+                <p className="text-xs font-bold text-slate-700 mb-2">
+                  {lang === 'bn' ? 'সাইজ বেছে নিন:' : 'Select Size:'}{' '}
+                  <span className="text-brand">{selectedSize}</span>
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {activeProduct.fashionMeta.sizes.map((sz) => (
+                    <button
+                      key={sz}
+                      onClick={() => setSelectedSize(sz)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer active:scale-95 ${
+                        selectedSize === sz
+                          ? 'border-brand bg-brand text-white shadow-xs'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-brand'
+                      }`}
+                    >
+                      {sz}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Color / Edition Variants */}
             {activeProduct.colors?.length > 0 && (
               <div className="mt-5">
                 <p className="text-xs font-bold text-slate-700 mb-2">
-                  {t.productModal.colorLabel}{' '}
-                  <span className="text-[#FF5416]">{selectedColor?.name[lang]}</span>
+                  {activeShopConfig?.variantLabel?.[lang] || t.productModal.colorLabel}{' '}
+                  <span className="text-brand">{selectedColor?.name[lang]}</span>
                 </p>
                 <div className="flex flex-wrap gap-2">
                   {activeProduct.colors.map((c) => {
@@ -131,8 +179,8 @@ export default function ProductModal() {
                         onClick={() => setSelectedColor(c)}
                         className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
                           active
-                            ? 'border-[#FF5416] bg-[#FFF2EC] text-[#B93506] ring-2 ring-[#FF5416]/20'
-                            : 'border-slate-200 bg-white text-slate-700 hover:border-orange-300'
+                            ? 'border-brand bg-brand-soft text-brand'
+                            : 'border-slate-200 bg-white text-slate-700 hover:border-brand'
                         }`}
                       >
                         <span
@@ -204,7 +252,7 @@ export default function ProductModal() {
               <button
                 onClick={handleBuyNow}
                 disabled={activeProduct.stock <= 0}
-                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-sm font-bold shadow-md shadow-orange-500/25 transition-all active:scale-95 cursor-pointer disabled:opacity-40"
+                className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-md transition-all active:scale-95 cursor-pointer disabled:opacity-40"
               >
                 <Zap className="w-4 h-4" />
                 <span>{t.productModal.buyNow}</span>
@@ -213,7 +261,7 @@ export default function ProductModal() {
 
             <div className="mt-4 flex items-center gap-2 text-xs text-slate-500">
               <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>{t.productModal.warrantyNote}</span>
+              <span>{activeShopConfig?.warrantyNote?.[lang] || t.productModal.warrantyNote}</span>
             </div>
 
             {/* Verified Reviews */}

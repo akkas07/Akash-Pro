@@ -4,7 +4,8 @@ import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 
 export default function AiAssistantWidget() {
-  const { lang, t, products, addToCart, isAiOpen, setIsAiOpen, setActiveProduct } = useStore();
+  const { lang, t, products, addToCart, isAiOpen, setIsAiOpen, setActiveProduct, activeShopConfig } = useStore();
+  const quickPrompts = activeShopConfig?.aiQuickPrompts?.[lang] || t.ai.quickPrompts;
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState([
     {
@@ -27,13 +28,55 @@ export default function AiAssistantWidget() {
       };
     }
 
-    if (q.includes('5000') || q.includes('৫০০০') || q.includes('budget') || q.includes('gift') || q.includes('গিফট') || q.includes('কম')) {
-      const picks = products.filter((p) => p.price <= 5000).slice(0, 3);
+    if (q.includes('ইসলামিক') || q.includes('islamic') || q.includes('কুরআন') || q.includes('সীরাত')) {
+      const picks = products.filter((p) => p.category === 'islamic').slice(0, 3);
+      return {
+        text: lang === 'bn' ? 'আমাদের সেরা ৩টি পাঠকনন্দিত ইসলামিক বই:' : 'Top 3 bestselling Islamic books:',
+        recs: picks,
+      };
+    }
+
+    if (q.includes('হুমায়ূন') || q.includes('উপন্যাস') || q.includes('novel') || q.includes('গল্প')) {
+      const picks = products.filter((p) => p.category === 'novel' || p.category === 'story').slice(0, 3);
+      return {
+        text: lang === 'bn' ? 'সেরা বাংলা উপন্যাস ও সাহিত্য সংকলন:' : 'Top Bengali novels & classics:',
+        recs: picks,
+      };
+    }
+
+    if (q.includes('শাড়ি') || q.includes('saree') || q.includes('জামদানি') || q.includes('কাতান')) {
+      const picks = products.filter((p) => p.category === 'saree').slice(0, 3);
+      return {
+        text: lang === 'bn' ? 'আমাদের সেরা ৩টি এক্সক্লুসিভ শাড়ি কালেকশন:' : 'Top 3 signature sarees:',
+        recs: picks,
+      };
+    }
+
+    if (q.includes('আবায়া') || q.includes('হিজাব') || q.includes('abaya') || q.includes('hijab')) {
+      const picks = products.filter((p) => p.category === 'hijab-abaya').slice(0, 3);
+      return {
+        text: lang === 'bn' ? 'আমাদের জনপ্রিয় দুবাই চেরি আবায়া ও হিজাব:' : 'Popular Dubai Cherry abayas & hijabs:',
+        recs: picks,
+      };
+    }
+
+    if (q.includes('ব্যাগ') || q.includes('গহনা') || q.includes('bag') || q.includes('jewelry') || q.includes('থ্রি-পিস') || q.includes('কুর্তি')) {
+      const targetCat = q.includes('ব্যাগ') || q.includes('গহনা') || q.includes('bag') || q.includes('jewelry') ? 'bags-jewelry' : 'salwar-kurti';
+      const picks = products.filter((p) => p.category === targetCat).slice(0, 3);
+      return {
+        text: lang === 'bn' ? 'আপনার পছন্দের বাছাইকৃত কালেকশন:' : 'Handpicked fashion matches for you:',
+        recs: picks,
+      };
+    }
+
+    if (q.includes('5000') || q.includes('৫০০০') || q.includes('500') || q.includes('৫০০') || q.includes('2500') || q.includes('২৫০০') || q.includes('budget') || q.includes('gift') || q.includes('গিফট') || q.includes('কম')) {
+      const limit = q.includes('500') && !q.includes('5000') && !q.includes('2500') ? 500 : q.includes('2500') || q.includes('২৫০০') ? 2500 : 5000;
+      const picks = products.filter((p) => p.price <= limit).slice(0, 3);
       return {
         text:
           lang === 'bn'
-            ? '৳৫,০০০ বাজেটের মধ্যে আমাদের সবচেয়ে জনপ্রিয় ৩টি স্মার্ট পণ্য নিচে দেওয়া হলো:'
-            : 'Here are our top-rated smart picks under ৳5,000:',
+            ? `৳${limit} বাজেটের মধ্যে আমাদের সবচেয়ে জনপ্রিয় ৩টি পণ্য নিচে দেওয়া হলো:`
+            : `Here are our top-rated picks under ৳${limit}:`,
         recs: picks,
       };
     }
@@ -165,11 +208,11 @@ export default function AiAssistantWidget() {
 
             {/* Quick Prompt Chips */}
             <div className="flex flex-wrap gap-1.5 pt-1">
-              {t.ai.quickPrompts.map((prompt, idx) => (
+              {quickPrompts.map((prompt, idx) => (
                 <button
                   key={idx}
                   onClick={() => handleSend(prompt)}
-                  className="px-2.5 py-1.5 rounded-full bg-white border border-orange-200 hover:bg-[#FFF2EC] text-[#B93506] text-[11px] font-bold transition-colors cursor-pointer"
+                  className="px-2.5 py-1.5 rounded-full bg-white border border-slate-200 hover:bg-brand-soft text-brand text-[11px] font-bold transition-colors cursor-pointer"
                 >
                   {prompt}
                 </button>
@@ -204,7 +247,7 @@ export default function AiAssistantWidget() {
       ) : (
         <button
           onClick={() => setIsAiOpen(true)}
-          className="group inline-flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white shadow-xl shadow-orange-500/35 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+          className="group inline-flex items-center gap-2.5 pl-4 pr-5 py-3.5 rounded-full bg-brand hover:bg-brand-dark text-white shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
         >
           <span className="relative flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-80" />

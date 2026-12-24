@@ -15,7 +15,7 @@ const STORAGE_KEYS = {
   cart: 'akash_gh_2027_cart',
   wishlist: 'akash_gh_2027_wishlist',
   orders: 'akash_gh_2027_orders_v2',
-  productsByTenant: 'akash_gh_2027_products_by_tenant_v2',
+  productsByTenant: 'akash_gh_2027_products_by_tenant_v3',
   customers: 'akash_gh_2027_customers_v1',
   currentCustomerId: 'akash_gh_2027_current_customer_v1',
   adminAuth: 'akash_gh_2027_admin_auth_v1',

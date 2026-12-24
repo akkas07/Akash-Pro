@@ -7,6 +7,7 @@ import TrustBar from './components/TrustBar';
 import ProductGrid from './components/ProductGrid';
 import EcosystemHubSection from './components/EcosystemHubSection';
 import WhyUsSection from './components/WhyUsSection';
+import StoreAuthenticShowcase from './components/StoreAuthenticShowcase';
 import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
@@ -20,7 +21,8 @@ import DesignCustomizerDrawer from './components/DesignCustomizerDrawer';
 import AiAssistantWidget from './components/AiAssistantWidget';
 
 export default function App() {
-  const { toast, activeView } = useStore();
+  const { toast, activeView, activeTenant } = useStore();
+  const isSubStore = activeTenant && activeTenant.id !== 'tenant-main';
 
   return (
     <div
@@ -45,9 +47,15 @@ export default function App() {
             <Hero />
             <TrustBar />
             <ProductGrid />
-            <WhyUsSection />
-            <SubscriptionPlansSection />
-            <EcosystemHubSection />
+            {isSubStore ? (
+              <StoreAuthenticShowcase />
+            ) : (
+              <>
+                <WhyUsSection />
+                <SubscriptionPlansSection />
+                <EcosystemHubSection />
+              </>
+            )}
           </>
         )}
       </main>

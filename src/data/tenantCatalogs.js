@@ -1,10 +1,18 @@
-/* ==================== MULTI-TENANT NICHE CONFIG & CURATED 50+50 CATALOGS ==================== */
+/* ==================== REALISTIC MULTI-TENANT NICHE CONFIG & CURATED 50+50 CATALOGS ==================== */
 
 export const NICHE_CONFIG = {
   gadgets: {
     id: 'gadgets',
     name: { bn: 'গ্যাজেট ও স্মার্ট টেক', en: 'Gadgets & Smart Tech' },
     heroImage: './images/hero-smart-2027.jpg',
+    announcement: {
+      bn: '২০২৭ লঞ্চ অফার: "LAUNCH2027" কোডে ১৫% ছাড় + ৳৫,০০০+ অর্ডারে ফ্রি Pathao/Steadfast ডেলিভারি!',
+      en: '2027 Launch Offer: Use "LAUNCH2027" for 15% OFF + Free Pathao/Steadfast Express over ৳5,000!',
+    },
+    searchPlaceholder: {
+      bn: 'স্মার্ট গ্যাজেট, ওয়াচ, কিবোর্ড খুঁজুন...',
+      en: 'Search smart gadgets, watch, keyboard...',
+    },
     heroBadge: {
       bn: '২০২৭ স্মার্ট গ্যাজেট ও লাইফস্টাইল কালেকশন • ৪৮টি পণ্য',
       en: '2027 Smart Gadget & Lifestyle Collection • 48 SKUs',
@@ -15,6 +23,37 @@ export const NICHE_CONFIG = {
       bn: 'AI ওয়্যারেবলস, স্মার্ট হোম, ডেস্ক টেক ও প্রিমিয়াম গ্যাজেট — ১-পেজ চেকআউট, বিকাশ/নগদ ও ২৪ ঘণ্টায় ডেলিভারি।',
       en: 'AI wearables, smart home gear & flagship tech — 1-page checkout, instant rewards & 24h express delivery.',
     },
+    heroChecks: {
+      bn: ['১ বছরের অফিসিয়াল ওয়ারেন্টি', 'সারাদেশে ২৪–৪৮ ঘণ্টায় ডেলিভারি', 'বিকাশ, নগদ ও ক্যাশ অন ডেলিভারি'],
+      en: ['12-Month Official Warranty', '24–48h Nationwide Delivery', 'bKash, Nagad & Safe COD'],
+    },
+    heroStats: [
+      { value: { bn: '১২,৫০০+', en: '12,500+' }, label: { bn: 'সন্তুষ্ট গ্রাহক', en: 'Happy Buyers' } },
+      { value: { bn: '৯৬%', en: '96%' }, label: { bn: 'ডেলিভারি সাকসেস', en: 'Delivery Score' } },
+      { value: { bn: '২৪ ঘণ্টা', en: '24 Hours' }, label: { bn: 'ঢাকা এক্সপ্রেস', en: 'Dhaka Express' } },
+    ],
+    heroTopPill: { bn: '৯৬% নিরাপদ ডেলিভারি রেট', en: '96% Safe Delivery Score' },
+    heroDropPill: { bn: '২০২৭ ফ্ল্যাগশিপ ড্রপ', en: '2027 Flagship Drop' },
+    trust: {
+      bn: [
+        { title: '২৪–৪৮ ঘণ্টায় ডেলিভারি', desc: 'Pathao ও Steadfast-এ দ্রুত ও লাইভ ট্র্যাকিং' },
+        { title: '১০০% অথেনটিক ওয়ারেন্টি', desc: 'প্রতিটি পণ্যে ১২ মাসের স্মার্ট রিপ্লেসমেন্ট' },
+        { title: 'নিরাপদ লোকাল পেমেন্ট', desc: 'বিকাশ, নগদ, কার্ড ও ক্যাশ অন ডেলিভারি' },
+        { title: '৭ দিনের সহজ রিটার্ন', desc: 'কোনো ঝামেলা ছাড়াই ইনস্ট্যান্ট রিফান্ড' },
+      ],
+      en: [
+        { title: '24–48h Express Courier', desc: 'Pathao & Steadfast live parcel tracking' },
+        { title: '100% Authentic Warranty', desc: '12-month instant replacement guarantee' },
+        { title: 'Trusted Local Payments', desc: 'bKash, Nagad, Visa/Mastercard & COD' },
+        { title: '7-Day Effortless Return', desc: 'Zero-hassle replacement or instant refund' },
+      ],
+    },
+    warrantyNote: {
+      bn: '১২ মাসের অফিসিয়াল ওয়ারেন্টি • ৭ দিনের সহজ রিটার্ন',
+      en: '12-Month Official Warranty • 7-Day Easy Returns',
+    },
+    variantLabel: { bn: 'রঙ / এডিশন বেছে নিন:', en: 'Select Finish / Edition:' },
+    addBtnLabel: { bn: 'কার্টে যোগ করুন', en: 'Add to Cart' },
     catalogTitle: { bn: '২০২৭ ফ্ল্যাগশিপ গ্যাজেট ক্যাটালগ', en: '2027 Flagship Gadget Catalog' },
     catalogSubtitle: {
       bn: '৪৮টি বাছাইকৃত স্মার্ট প্রোডাক্ট — প্রতি পেজে ১২টি করে ৪ পেজে সাজানো',
@@ -23,6 +62,20 @@ export const NICHE_CONFIG = {
     aiPromptHint: {
       bn: '"৫০০০ টাকার নিচে সেরা গ্যাজেট দেখাও"',
       en: '"Show me the best smart picks under ৳5,000"',
+    },
+    aiQuickPrompts: {
+      bn: ['৫০০০ টাকার নিচে সেরা পণ্য', 'অফিস ও কাজের জন্য গ্যাজেট', 'হেলথ ও স্মার্ট ওয়্যারেবলস', 'ডিসকাউন্ট কোড কী আছে?'],
+      en: ['Best gadgets under ৳5,000', 'Desk & office setup', 'AI wearables & health', 'Active promo codes?'],
+    },
+    footer: {
+      about: {
+        bn: 'আকাশ গ্যাজেট হাউস — ২০২৭ সালের আধুনিক লাইফস্টাইল, AI গ্যাজেট এবং স্মার্ট টেকনোলজির বিশ্বস্ত প্রিমিয়াম অনলাইন স্টোর।',
+        en: 'Akash Gadget House — Bangladesh’s trusted flagship online store for 2027 smart tech & AI lifestyle gear.',
+      },
+      address: { bn: 'বাড়ি ৪২, রোড ১১, বনানী, ঢাকা-১২১৩', en: 'House 42, Road 11, Banani, Dhaka-1213' },
+      phone: '+880 1700-202700',
+      email: 'hello@akashgadgethouse.com',
+      rights: { bn: '© ২০২৭ আকাশ গ্যাজেট হাউস। সর্বস্বত্ব সংরক্ষিত।', en: '© 2027 Akash Gadget House. All rights reserved.' },
     },
     fallbackImages: {
       wearables: './images/earbuds-ai.jpg',
@@ -44,148 +97,293 @@ export const NICHE_CONFIG = {
   books: {
     id: 'books',
     name: { bn: 'বুক শপ ও প্রকাশনী', en: 'Online Book Shop' },
-    heroImage: './images/shop-art/hero-books.svg',
-    heroBadge: {
-      bn: 'প্রিমিয়াম প্রো শপ • ৫০টি সেরা ইসলামিক, উপন্যাস ও গল্পের বই',
-      en: 'Premium Pro Store • 50 Curated Islamic, Novel & Story Books',
+    heroImage: './images/books/hero-books.jpg',
+    announcement: {
+      bn: 'বইমেলা স্পেশাল অফার: "LAUNCH2027" কোডে ১৫% ছাড় + প্রতিটি অর্ডারে ফ্রি প্রিমিয়াম বুকমার্ক ও সারাদেশে ক্যাশ অন ডেলিভারি!',
+      en: 'Book Fair Special: Use "LAUNCH2027" for 15% OFF + Free Bookmark & Nationwide Cash on Delivery!',
     },
-    heroTitleStart: { bn: 'জ্ঞানের ভুবনে স্বাগতম —', en: 'Welcome to the World of Books —' },
+    searchPlaceholder: {
+      bn: 'বইয়ের নাম, লেখক বা প্রকাশনী খুঁজুন (যেমন: হিমু, আরিফ আজাদ)...',
+      en: 'Search book title, author or publisher (e.g. Himu, Arif Azad)...',
+    },
+    heroBadge: {
+      bn: 'বাংলাদেশের বিশ্বস্ত অনলাইন বইয়ের ভুবন • ৫০টি বাছাইকৃত অরিজিনাল বই',
+      en: "Bangladesh's Trusted Online Bookstore • 50 Authentic Editions",
+    },
+    heroTitleStart: { bn: 'পড়ুন, জানুন, সমৃদ্ধ হোন —', en: 'Read, Discover & Grow —' },
     heroTitleHighlight: { bn: 'আকাশ বুক শপ', en: 'Akash Book Shop' },
     heroSubtitle: {
-      bn: 'বাছাইকৃত ইসলামিক বই, চিরায়ত বাংলা উপন্যাস, জনপ্রিয় গল্পগুচ্ছ ও আত্ম-উন্নয়নমূলক ৫০টি সেরা বই এখন এক জায়গায় — সারাদেশে ক্যাশ অন ডেলিভারি।',
-      en: '50 handpicked Islamic classics, iconic Bengali novels, timeless short stories & self-growth bestsellers with nationwide Cash on Delivery.',
+      bn: 'ইসলামিক সীরাত ও হাদীস, হুমায়ূন আহমেদ ও রবীন্দ্রনাথের কালজয়ী উপন্যাস, জনপ্রিয় গোয়েন্দা গল্প এবং আন্তর্জাতিক বেস্টসেলার ৫০টি অরিজিনাল বই সরাসরি প্রকাশনী থেকে আপনার হাতে।',
+      en: '50 original publisher editions across Islamic classics, beloved Bengali novels, detective stories & global self-growth bestsellers delivered to your doorstep.',
     },
-    catalogTitle: { bn: 'সেরা ৫০টি বইয়ের সংগ্রহশালা', en: 'Curated 50-Book Collection' },
+    heroChecks: {
+      bn: ['১০০% অরিজিনাল প্রকাশনী কপি', 'প্রতিটি বইয়ে ফ্রি বুকমার্ক ও গিফট র‍্যাপিং', 'সারাদেশে ক্যাশ অন ডেলিভারি'],
+      en: ['100% Original Publisher Print', 'Free Bookmark & Gift Wrapping', 'Nationwide Cash on Delivery'],
+    },
+    heroStats: [
+      { value: { bn: '৫০+ বই', en: '50+ Books' }, label: { bn: 'অরিজিনাল সংগ্রহ', en: 'Original Titles' } },
+      { value: { bn: '২০+ প্রকাশনী', en: '20+ Presses' }, label: { bn: 'সরাসরি সাপ্লাই', en: 'Direct Supply' } },
+      { value: { bn: '২৪–৪৮ ঘণ্টা', en: '24–48 Hrs' }, label: { bn: 'হোম ডেলিভারি', en: 'Doorstep COD' } },
+    ],
+    heroTopPill: { bn: '১০০% অরিজিনাল অফসেট প্রিন্ট গ্যারান্টি', en: '100% Original Offset Print' },
+    heroDropPill: { bn: 'বইমেলা ২০২৭ সংগ্রহ', en: 'Book Fair 2027 Picks' },
+    trust: {
+      bn: [
+        { title: '১০০% অরিজিনাল প্রকাশনী', desc: 'কোনো নকল বা ফটোকপি নয় — সরাসরি প্রকাশনীর বই' },
+        { title: 'ফ্রি বুকমার্ক ও বাবল-র‍্যাপ', desc: 'বইয়ের কোণা অক্ষত রাখতে নিরাপদ প্যাকিং' },
+        { title: 'সারাদেশে ক্যাশ অন ডেলিভারি', desc: '৬৪ জেলায় বই হাতে পেয়ে টাকা পরিশোধ করুন' },
+        { title: 'ত্রুটিপূর্ণ বইয়ে ফ্রি রিপ্লেসমেন্ট', desc: 'ছাপা বা বাঁধাইয়ে সমস্যা থাকলে বিনামূল্যে বদল' },
+      ],
+      en: [
+        { title: '100% Original Publisher Copy', desc: 'Direct from verified Bangladeshi publishers' },
+        { title: 'Damage-Free Bubble Packing', desc: 'Zero bent corners + complimentary bookmark' },
+        { title: '64-District Cash on Delivery', desc: 'Inspect your books & pay at doorstep' },
+        { title: 'Instant Misprint Replacement', desc: 'Free exchange for any binding or print defect' },
+      ],
+    },
+    warrantyNote: {
+      bn: '১০০% অরিজিনাল প্রকাশনী কপি • ছেঁড়া বা ছাপার ত্রুটিতে ৭ দিনে ফ্রি রিপ্লেসমেন্ট',
+      en: '100% Authentic Publisher Edition • 7-Day Free Replacement on Defects',
+    },
+    variantLabel: { bn: 'বইয়ের সংস্করণ (Edition) বেছে নিন:', en: 'Select Book Edition:' },
+    addBtnLabel: { bn: 'বইটি কার্টে নিন', en: 'Add Book' },
+    catalogTitle: { bn: 'আকাশ বুক শপ — সেরা ৫০টি বইয়ের তাক', en: 'Akash Book Shop — Curated 50-Book Shelf' },
     catalogSubtitle: {
-      bn: 'ইসলামিক, উপন্যাস, গল্প ও আত্ম-উন্নয়ন — প্রতি পেজে ১২টি করে সুন্দরভাবে সাজানো',
-      en: 'Islamic, Novels, Stories & Self-Growth — neatly paginated at 12 books per page',
+      bn: 'ইসলামিক, উপন্যাস, গল্প ও আত্ম-উন্নয়ন — লেখক, প্রকাশনী ও পৃষ্ঠা সংখ্যাসহ প্রতি পেজে ১২টি বই',
+      en: 'Islamic, Novels, Stories & Self-Help — with author, publisher & page details at 12 books/page',
     },
     aiPromptHint: {
       bn: '"৫০০ টাকার নিচে সেরা ইসলামিক বা উপন্যাস বই দেখাও"',
       en: '"Suggest bestselling Islamic or Bengali novels under ৳500"',
     },
+    aiQuickPrompts: {
+      bn: ['৫০০ টাকার নিচে জনপ্রিয় বই', 'ইসলামিক বই সাজেস্ট করো', 'হুমায়ূন আহমেদের উপন্যাস', 'ডিসকাউন্ট কোড কী আছে?'],
+      en: ['Popular books under ৳500', 'Recommend Islamic books', 'Best Bengali novels', 'Any discount codes?'],
+    },
+    footer: {
+      about: {
+        bn: 'আকাশ বুক শপ — পাঠকদের জন্য খাঁটি ও অরিজিনাল বইয়ের নির্ভরযোগ্য অনলাইন লাইব্রেরি। ইসলামিক, সাহিত্য, উপন্যাস ও ক্যারিয়ার বইয়ে ঢাকা ও সারাদেশে দ্রুততম হোম ডেলিভারি।',
+        en: 'Akash Book Shop — Your trusted online bookstore for authentic Bengali & English books with damage-free packaging and 64-district COD.',
+      },
+      address: { bn: '৩৮ বাংলাবাজার ও রোড ২৭, ধানমন্ডি, ঢাকা-১২০৯', en: '38 Banglabazar & Road 27, Dhanmondi, Dhaka-1209' },
+      phone: '+880 1711-505050',
+      email: 'books@akashbookshop.com',
+      rights: { bn: '© ২০২৭ আকাশ বুক শপ। সর্বস্বত্ব সংরক্ষিত।', en: '© 2027 Akash Book Shop. All rights reserved.' },
+    },
     fallbackImages: {
-      islamic: './images/shop-art/book-islamic.svg',
-      novel: './images/shop-art/book-novel.svg',
-      story: './images/shop-art/book-story.svg',
-      'self-help': './images/shop-art/book-selfhelp.svg',
+      islamic: './images/books/islamic-4.jpg',
+      novel: './images/books/novel-1.jpg',
+      story: './images/books/book-open-1.jpg',
+      'self-help': './images/books/book-desk-1.jpg',
     },
     categories: [
       { id: 'all', bn: 'সব বই (৫০)', en: 'All Books (50)' },
-      { id: 'islamic', bn: 'ইসলামিক বই', en: 'Islamic Books' },
-      { id: 'novel', bn: 'উপন্যাস', en: 'Novels' },
-      { id: 'story', bn: 'গল্প ও সাহিত্য', en: 'Stories & Classics' },
-      { id: 'self-help', bn: 'আত্ম-উন্নয়ন ও ব্যবসা', en: 'Self-Help & Business' },
+      { id: 'islamic', bn: 'ইসলামিক বই (১৪)', en: 'Islamic Books (14)' },
+      { id: 'novel', bn: 'উপন্যাস (১৪)', en: 'Novels (14)' },
+      { id: 'story', bn: 'গল্প ও সাহিত্য (১২)', en: 'Stories & Classics (12)' },
+      { id: 'self-help', bn: 'আত্ম-উন্নয়ন ও ব্যবসা (১০)', en: 'Self-Help & Business (10)' },
     ],
   },
 
   fashion: {
     id: 'fashion',
     name: { bn: 'উইমেন্স ফ্যাশন হাউস', en: "Women's Fashion House" },
-    heroImage: './images/shop-art/hero-fashion.svg',
-    heroBadge: {
-      bn: 'প্রিমিয়াম প্রো শপ • মেয়েদের ৫০টি এক্সক্লুসিভ ফ্যাশন কালেকশন',
-      en: "Premium Pro Store • 50 Exclusive Women's Fashion Picks",
+    heroImage: './images/fashion/hero-fashion.jpg',
+    announcement: {
+      bn: 'ঈদ ও উৎসব কালেকশন ২০২৭: "LAUNCH2027" কোডে ১৫% ছাড় + ডেলিভারি ম্যানের সামনে কাপড় চেক করে নেওয়ার সুবিধা!',
+      en: 'Festive Collection 2027: Use "LAUNCH2027" for 15% OFF + Open-Box Quality Check at Delivery!',
     },
-    heroTitleStart: { bn: 'আভিজাত্য ও আধুনিক স্টাইল —', en: 'Timeless Elegance & Style —' },
+    searchPlaceholder: {
+      bn: 'জামদানি শাড়ি, থ্রি-পিস, দুবাই আবায়া, হ্যান্ডব্যাগ বা গহনা খুঁজুন...',
+      en: 'Search Jamdani saree, 3-piece, Dubai abaya, bags or jewelry...',
+    },
+    heroBadge: {
+      bn: 'লাক্সারি উইমেন্স বুটিক কালেকশন • ৫০টি এক্সক্লুসিভ ডিজাইন স্টকে আছে',
+      en: "Luxury Women's Boutique Collection • 50 Exclusive Pieces in Stock",
+    },
+    heroTitleStart: { bn: 'আভিজাত্য ও আধুনিক স্টাইল —', en: 'Timeless Grace & Style —' },
     heroTitleHighlight: { bn: 'আকাশ ফ্যাশন হাউস', en: 'Akash Fashion House' },
     heroSubtitle: {
-      bn: 'ঢাকাই জামদানি, রাজকীয় কাতান, পাকিস্তানি লন থ্রি-পিস, দুবাই চেরি আবায়া ও ডিজাইনার ব্যাগ-জুয়েলারি — ৫০টি প্রিমিয়াম কালেকশন এখন হাতের মুঠোয়।',
-      en: 'Dhakai Jamdani, Royal Katan, Pakistani Lawn 3-Piece, Dubai Cherry Abaya & Designer Bags/Jewelry — 50 curated women’s fashion pieces ready to ship.',
+      bn: 'ঐতিহ্যবাহী ঢাকাই জামদানি, মিরপুর কাতান, অরিজিনাল পাকিস্তানি লন থ্রি-পিস, দুবাই চেরি আবায়া ও ডিজাইনার ব্যাগ-জুয়েলারি — প্রতিটি পণ্যে ছবির সাথে শতভাগ মিলের নিশ্চয়তা।',
+      en: 'Handwoven Dhakai Jamdani, Mirpur Katan, Original Pakistani Lawn 3-Piece, Dubai Cherry Abayas & Designer Accessories — 100% true-to-photo boutique quality.',
     },
-    catalogTitle: { bn: 'মেয়েদের ৫০টি প্রিমিয়াম ফ্যাশন পণ্য', en: "50 Curated Women's Fashion Picks" },
+    heroChecks: {
+      bn: ['ডেলিভারি ম্যানের সামনে চেক সুবিধা', '৭ দিনের সহজ সাইজ/রঙ এক্সচেঞ্জ', '১০০% রঙপাকা প্রিমিয়াম ফেব্রিক'],
+      en: ['Open-Box Check on Delivery', '7-Day Easy Size/Shade Exchange', '100% Colorfast Premium Fabrics'],
+    },
+    heroStats: [
+      { value: { bn: '৫০+ ডিজাইন', en: '50+ Designs' }, label: { bn: 'এক্সক্লুসিভ স্টক', en: 'Curated Looks' } },
+      { value: { bn: '৯৮% ম্যাচ', en: '98% Match' }, label: { bn: 'ছবির সাথে মিল', en: 'True-to-Photo' } },
+      { value: { bn: '৭ দিন', en: '7 Days' }, label: { bn: 'সহজ এক্সচেঞ্জ', en: 'Size Exchange' } },
+    ],
+    heroTopPill: { bn: 'ওপেন-বক্স চেক করে ডেলিভারি সুবিধা', en: 'Open-Box Check at Doorstep' },
+    heroDropPill: { bn: 'ফেস্টিভ লুকবুক ২০২৭', en: 'Festive Lookbook 2027' },
+    trust: {
+      bn: [
+        { title: 'ডেলিভারি ম্যানের সামনে চেক', desc: 'কাপড় ও কালার পছন্দ হলে তবেই টাকা পরিশোধ' },
+        { title: '১০০% প্রিমিয়াম ও রঙপাকা ফেব্রিক', desc: 'তাঁতি ও বুটিক কোয়ালিটি ল্যাব পরীক্ষিত' },
+        { title: '৭ দিনের সহজ সাইজ এক্সচেঞ্জ', desc: 'S/M/L/XL সাইজ ফিট না হলে সহজ বদল' },
+        { title: 'সারাদেশে এক্সপ্রেস হোম ডেলিভারি', desc: 'ঢাকায় ২৪ ঘণ্টা ও সারাদেশে ৪৮ ঘণ্টায় পার্সেল' },
+      ],
+      en: [
+        { title: 'Open-Box Quality Check', desc: 'Verify fabric & color before paying COD' },
+        { title: '100% Boutique-Grade Fabrics', desc: 'Colorfast Jamdani, Swiss Lawn & Dubai Cherry' },
+        { title: '7-Day Easy Size Exchange', desc: 'Hassle-free S/M/L/XL size swaps' },
+        { title: 'Express Home Delivery', desc: '24h inside Dhaka & 48h across 64 districts' },
+      ],
+    },
+    warrantyNote: {
+      bn: 'ডেলিভারি ম্যানের সামনে চেক করে নেওয়ার সুবিধা • ৭ দিনের সহজ সাইজ ও কালার এক্সচেঞ্জ',
+      en: 'Open-Box Verification at Doorstep • 7-Day Easy Size & Color Exchange',
+    },
+    variantLabel: { bn: 'রঙ / শেড নির্বাচন করুন:', en: 'Select Color / Shade:' },
+    addBtnLabel: { bn: 'ব্যাগে যোগ করুন', en: 'Add to Bag' },
+    catalogTitle: { bn: 'আকাশ ফ্যাশন হাউস — ৫০টি এক্সক্লুসিভ কালেকশন', en: "Akash Fashion House — 50 Boutique Picks" },
     catalogSubtitle: {
-      bn: 'শাড়ি, থ্রি-পিস ও কুর্তি, হিজাব-আবায়া এবং ব্যাগ ও জুয়েলারি — প্রতি পেজে ১২টি করে সাজানো',
-      en: 'Sarees, 3-Piece & Kurtis, Hijab & Abaya, Bags & Jewelry — 12 cards per page',
+      bn: 'শাড়ি, থ্রি-পিস ও কুর্তি, হিজাব-আবায়া এবং ব্যাগ ও জুয়েলারি — সাইজ ও ফেব্রিকসহ প্রতি পেজে ১২টি পণ্য',
+      en: 'Sarees, 3-Piece & Kurtis, Hijab & Abaya, Bags & Jewelry — 12 curated pieces per page',
     },
     aiPromptHint: {
       bn: '"২৫০০ টাকার মধ্যে সুন্দর শাড়ি বা থ্রি-পিস দেখাও"',
       en: '"Find elegant sarees or 3-piece outfits under ৳2,500"',
     },
+    aiQuickPrompts: {
+      bn: ['২৫০০ টাকার মধ্যে শাড়ি দেখাও', 'পার্টি থ্রি-পিস ও কুর্তি', 'দুবাই চেরি আবায়া ও হিজাব', 'হ্যান্ডব্যাগ ও গহনা দেখাও'],
+      en: ['Sarees under ৳2,500', 'Party 3-piece & kurtis', 'Dubai cherry abaya & hijab', 'Handbags & jewelry'],
+    },
+    footer: {
+      about: {
+        bn: 'আকাশ ফ্যাশন হাউস — আধুনিক নারীর আভিজাত্য ও ঐতিহ্যের মেলবন্ধন। ঢাকাই জামদানি, বুটিক থ্রি-পিস, দুবাই আবায়া ও লাক্সারি জুয়েলারির বিশ্বস্ত ফ্যাশন স্টুডিও।',
+        en: 'Akash Fashion House — Luxury women’s boutique blending Bengali heritage Jamdani, festive 3-piece ensembles, modest abayas & statement accessories.',
+      },
+      address: { bn: 'রোড ১১, বনানী ও যমুনা ফিউচার পার্ক (লেভেল ২), ঢাকা', en: 'Road 11, Banani & Jamuna Future Park (L2), Dhaka' },
+      phone: '+880 1819-606060',
+      email: 'care@akashfashionhouse.com',
+      rights: { bn: '© ২০২৭ আকাশ ফ্যাশন হাউস। সর্বস্বত্ব সংরক্ষিত।', en: '© 2027 Akash Fashion House. All rights reserved.' },
+    },
     fallbackImages: {
-      saree: './images/shop-art/fashion-saree.svg',
-      'salwar-kurti': './images/shop-art/fashion-kurti.svg',
-      'hijab-abaya': './images/shop-art/fashion-abaya.svg',
-      'bags-jewelry': './images/shop-art/fashion-jewelry.svg',
+      saree: './images/fashion/saree-3.jpg',
+      'salwar-kurti': './images/fashion/saree-5.jpg',
+      'hijab-abaya': './images/fashion/abaya-1.jpg',
+      'bags-jewelry': './images/fashion/bags-1.jpg',
     },
     categories: [
       { id: 'all', bn: 'সব কালেকশন (৫০)', en: 'All Fashion (50)' },
-      { id: 'saree', bn: 'শাড়ি কালেকশন', en: 'Saree Collection' },
-      { id: 'salwar-kurti', bn: 'থ্রি-পিস ও কুর্তি', en: '3-Piece & Kurti' },
-      { id: 'hijab-abaya', bn: 'হিজাব ও আবায়া', en: 'Hijab & Abaya' },
-      { id: 'bags-jewelry', bn: 'ব্যাগ ও জুয়েলারি', en: 'Bags & Jewelry' },
+      { id: 'saree', bn: 'শাড়ি কালেকশন (১৪)', en: 'Saree Collection (14)' },
+      { id: 'salwar-kurti', bn: 'থ্রি-পিস ও কুর্তি (১৪)', en: '3-Piece & Kurti (14)' },
+      { id: 'hijab-abaya', bn: 'হিজাব ও আবায়া (১১)', en: 'Hijab & Abaya (11)' },
+      { id: 'bags-jewelry', bn: 'ব্যাগ ও জুয়েলারি (১১)', en: 'Bags & Jewelry (11)' },
     ],
   },
 };
 
-/* ==================== BOOK SHOP FACTORY (EXACTLY 50 BOOKS) ==================== */
+/* ==================== REALISTIC 50-BOOK CATALOG (UNIQUE 3D COVERS + REAL PHOTOGRAPHY) ==================== */
 
+const BOOK_COVER_PALETTES = {
+  islamic: [
+    { bg: '#064E3B', bg2: '#022C22', accent: '#F59E0B', text: '#FEF3C7' },
+    { bg: '#115E59', bg2: '#042F2E', accent: '#FBBF24', text: '#ECFDF5' },
+    { bg: '#1E3A5F', bg2: '#0F172A', accent: '#EAB308', text: '#F8FAFC' },
+    { bg: '#3B1D38', bg2: '#1C0D1B', accent: '#F59E0B', text: '#FDF2F8' },
+  ],
+  novel: [
+    { bg: '#7C2D12', bg2: '#431407', accent: '#FDBA74', text: '#FFF7ED' },
+    { bg: '#881337', bg2: '#4C0519', accent: '#FDA4AF', text: '#FFF1F2' },
+    { bg: '#312E81', bg2: '#1E1B4B', accent: '#C7D2FE', text: '#EEF2FF' },
+    { bg: '#92400E', bg2: '#451A03', accent: '#FDE68A', text: '#FFFBEB' },
+  ],
+  story: [
+    { bg: '#1E293B', bg2: '#0F172A', accent: '#38BDF8', text: '#F8FAFC' },
+    { bg: '#581C87', bg2: '#3B0764', accent: '#E9D5FF', text: '#FAF5FF' },
+    { bg: '#0F766E', bg2: '#134E4A', accent: '#99F6E4', text: '#F0FDFA' },
+    { bg: '#9A3412', bg2: '#431407', accent: '#FDBA74', text: '#FFF7ED' },
+  ],
+  'self-help': [
+    { bg: '#1D4ED8', bg2: '#1E3A8A', accent: '#FACC15', text: '#EFF6FF' },
+    { bg: '#0F172A', bg2: '#020617', accent: '#F97316', text: '#F8FAFC' },
+    { bg: '#047857', bg2: '#064E3B', accent: '#A7F3D0', text: '#ECFDF5' },
+    { bg: '#4338CA', bg2: '#1E1B4B', accent: '#FDE047', text: '#EEF2FF' },
+  ],
+};
+
+const BOOK_PHOTO_POOLS = {
+  islamic: ['./images/books/islamic-4.jpg', './images/books/islamic-1.jpg', './images/books/islamic-2.jpg', './images/books/islamic-3.jpg'],
+  novel: ['./images/books/novel-1.jpg', './images/books/book-stack-1.jpg', './images/books/novel-4.jpg', './images/books/novel-3.jpg'],
+  story: ['./images/books/book-open-1.jpg', './images/books/story-1.jpg', './images/books/story-2.jpg', './images/books/story-3.jpg'],
+  'self-help': ['./images/books/book-desk-1.jpg', './images/books/book-shelf-1.jpg', './images/books/selfhelp-1.jpg', './images/books/novel-2.jpg'],
+};
+
+// [cat, titleBn, titleEn, authorBn, authorEn, publisherBn, pages, price, originalPrice, badgeBn, badgeEn]
 const BOOK_RAW = [
   // ---- ISLAMIC BOOKS (14) ----
-  ['islamic', 'আর-রাহীকুল মাখতূম (সীরাত গ্রন্থ)', 'Ar-Raheequl Makhtum (Seerah)', 'আল্লামা সফিউর রহমান মোবারকপুরী • হার্ডকভার', 'Allama Safiur Rahman Mubarakpuri • Hardcover', 420, 520, 'বেস্টসেলার', 'Bestseller'],
-  ['islamic', 'প্যারাডক্সিক্যাল সাজিদ (সমগ্র)', 'Paradoxical Sajid (Complete)', 'আরিফ আজাদ • সমকালীন ইসলামী সাহিত্য', 'Arif Azad • Contemporary Islamic Literature', 340, 420, 'জনপ্রিয়', 'Top Rated'],
-  ['islamic', 'বেলা ফুরাবার আগে', 'Bela Furabar Age', 'আরিফ আজাদ • জীবনঘনিষ্ঠ ইসলামী প্রবন্ধ', 'Arif Azad • Reflective Islamic Essays', 290, 360, 'হট পিক', 'Hot Pick'],
-  ['islamic', 'সহীহ বুখারী শরীফ (নির্বাচিত সংকলন)', 'Sahih Al-Bukhari (Selected Volume)', 'ইমাম বুখারী (রহ.) • বঙ্গানুবাদ ও ব্যাখ্যা', 'Imam Bukhari (RA) • Bengali Translation', 680, 820, 'ক্লাসিক', 'Classic'],
-  ['islamic', 'রিয়াদুস সালেহীন (হাদীস সংকলন)', 'Riyadus Saliheen (Hadith Anthology)', 'ইমাম নববী (রহ.) • ১ম ও ২য় খণ্ড একত্রে', 'Imam Nawawi (RA) • Combined Edition', 590, 720, 'প্রিমিয়াম', 'Premium'],
-  ['islamic', 'প্রোডাক্টিভ মুসলিম (বাংলা অনুবাদ)', 'The Productive Muslim (Bangla)', 'মোহাম্মদ ফারিস • সময় ও আমলের সমন্বয়', 'Mohammed Faris • Faith & Productivity', 360, 450, 'বেস্টসেলার', 'Bestseller'],
-  ['islamic', 'সীরাতে ইবনে হিশাম (সংক্ষিপ্ত)', 'Seerat Ibn Hisham (Abridged)', 'ইবনে হিশাম • রাসূল (সা.)-এর পূর্ণাঙ্গ জীবনী', 'Ibn Hisham • Authentic Prophetic Biography', 490, 600, 'প্রিমিয়াম', 'Premium'],
-  ['islamic', 'কুরআনের আলোয় জীবন গড়ি', 'Building Life in the Light of Quran', 'তাফসীর ও আমলভিত্তিক প্রেরণাদায়ী গাইড', 'Tafsir & Practical Daily Islamic Guide', 260, 330, 'নতুন', 'New'],
-  ['islamic', 'তাফসীরে ইবনে কাসীর (নির্বাচিত সূরা)', 'Tafsir Ibn Kathir (Selected Surahs)', 'ইমাম ইবনে কাসীর • সহজ বাংলা ব্যাখ্যাসহ', 'Imam Ibn Kathir • Clear Bengali Commentary', 740, 890, 'কালেক্টর', 'Collector'],
-  ['islamic', 'সহীহ নামাজ ও মাসনূন দোয়া গাইড', 'Sahih Salah & Masnoon Dua Guide', 'চিত্রসহ ওযু, নামাজ ও দৈনন্দিন দোয়ার বই', 'Illustrated Prayer & Daily Sunnah Duas', 210, 270, 'আবশ্যক', 'Essential'],
-  ['islamic', 'আসহাবে রাসূলের জীবনকথা (সমগ্র)', 'Lives of the Sahabah (Anthology)', 'ড. মুহাম্মদ আবদুল মাবুদ • প্রেরণাদায়ী জীবনী', 'Dr. M. Abdul Mabud • Inspiring Biographies', 540, 660, 'বেস্টসেলার', 'Bestseller'],
-  ['islamic', 'হিসনুল মুসলিম ও হাদীস সম্ভার', 'Hisnul Muslim & Hadith Treasury', 'সকাল-সন্ধ্যার যিকির ও প্রামাণ্য হাদীস', 'Morning-Evening Adhkar & Authentic Hadith', 230, 290, 'পকেট এডিশন', 'Pocket Ed.'],
-  ['islamic', 'ফিরে এসো রবের পথে', 'Return to Your Lord', 'হৃদয়ছোঁয়া আত্মশুদ্ধি ও তাওবার বয়ান', 'Heartfelt Reflections on Spiritual Renewal', 280, 350, 'জনপ্রিয়', 'Popular'],
-  ['islamic', 'ইসলামী অর্থনীতি ও হালাল ব্যবসা গাইড', 'Islamic Economics & Halal Business', 'ব্যবসায়ীদের জন্য শরিয়াহসম্মত লেনদেন নির্দেশিকা', 'Shariah-Compliant Trade & Finance Guide', 390, 480, '২০২৭ এডিশন', '2027 Ed.'],
+  ['islamic', 'আর-রাহীকুল মাখতূম', 'Ar-Raheequl Makhtum', 'আল্লামা সফিউর রহমান মোবারকপুরী', 'Allama Safiur Rahman', 'তাওহীদ পাবলিকেশন্স', 592, 420, 520, 'বেস্টসেলার', 'Bestseller'],
+  ['islamic', 'প্যারাডক্সিক্যাল সাজিদ (সমগ্র)', 'Paradoxical Sajid (Complete)', 'আরিফ আজাদ', 'Arif Azad', 'সমকালীন প্রকাশন', 344, 340, 420, 'জনপ্রিয় #১', 'Top #1'],
+  ['islamic', 'বেলা ফুরাবার আগে', 'Bela Furabar Age', 'আরিফ আজাদ', 'Arif Azad', 'সমকালীন প্রকাশন', 224, 290, 360, 'হট পিক', 'Hot Pick'],
+  ['islamic', 'সহীহ বুখারী শরীফ (নির্বাচিত)', 'Sahih Al-Bukhari (Selected)', 'ইমাম মুহাম্মদ ইবনে ইসমাঈল বুখারী (রহ.)', 'Imam Bukhari (RA)', 'তাওহীদ পাবলিকেশন্স', 780, 680, 820, 'ক্লাসিক', 'Classic'],
+  ['islamic', 'রিয়াদুস সালেহীন (১ম ও ২য় খণ্ড)', 'Riyadus Saliheen (Vol 1 & 2)', 'ইমাম আবু যাকারিয়া নববী (রহ.)', 'Imam Nawawi (RA)', 'মাকতাবাতুল আসলাফ', 640, 590, 720, 'প্রিমিয়াম', 'Premium'],
+  ['islamic', 'প্রোডাক্টিভ মুসলিম (বাংলা)', 'The Productive Muslim (Bangla)', 'মোহাম্মদ ফারিস', 'Mohammed Faris', 'গার্ডিয়ান পাবলিকেশন্স', 312, 360, 450, 'বেস্টসেলার', 'Bestseller'],
+  ['islamic', 'সীরাতে ইবনে হিশাম', 'Seerat Ibn Hisham', 'আব্দুল মালিক ইবনে হিশাম', 'Ibn Hisham', 'বাংলাদেশ ইসলামিক সেন্টার', 624, 490, 600, 'প্রিমিয়াম', 'Premium'],
+  ['islamic', 'কুরআনের আলোয় জীবন গড়ি', 'Life in the Light of Quran', 'শায়খ আহমাদুল্লাহ', 'Shaykh Ahmadullah', 'আস-সুন্নাহ প্রকাশন', 240, 260, 330, 'নতুন', 'New'],
+  ['islamic', 'তাফসীরে ইবনে কাসীর (নির্বাচিত)', 'Tafsir Ibn Kathir (Selected)', 'হাফিজ ইবনে কাসীর (রহ.)', 'Imam Ibn Kathir', 'হুসাইন আল-মাদানী প্রকাশনী', 820, 740, 890, 'কালেক্টর', 'Collector'],
+  ['islamic', 'সহীহ নামাজ ও মাসনূন দোয়া', 'Sahih Salah & Masnoon Dua', 'ড. খোন্দকার আব্দুল্লাহ জাহাঙ্গীর', 'Dr. Abdullah Jahangir', 'আস-সুন্নাহ ট্রাস্ট', 208, 210, 270, 'আবশ্যক', 'Essential'],
+  ['islamic', 'আসহাবে রাসূলের জীবনকথা', 'Lives of the Sahabah', 'ড. মুহাম্মদ আবদুল মাবুদ', 'Dr. M. Abdul Mabud', 'বাংলাদেশ ইসলামিক সেন্টার', 560, 540, 660, 'বেস্টসেলার', 'Bestseller'],
+  ['islamic', 'হিসনুল মুসলিম ও হাদীস সম্ভার', 'Hisnul Muslim & Hadith Guide', 'ড. সাঈদ ইবনে আলী আল-কাহতানী', 'Dr. Saeed Al-Qahtani', 'ওয়াহিদিয়া ইসলামিয়া লাইব্রেরী', 256, 230, 290, 'পকেট এডিশন', 'Pocket Ed.'],
+  ['islamic', 'ফিরে এসো রবের পথে', 'Return to Your Lord', 'মিজানুর রহমান আজহারী', 'Mizanur Rahman Azhari', 'সত্যয়ন প্রকাশন', 216, 280, 350, 'জনপ্রিয়', 'Popular'],
+  ['islamic', 'ইসলামী অর্থনীতি ও হালাল ব্যবসা', 'Islamic Finance & Halal Business', 'মুফতী তাকী উসমানী', 'Mufti Taqi Usmani', 'মাকতাবাতুল আশরাফ', 368, 390, 480, '২০২৭ এডিশন', '2027 Ed.'],
 
   // ---- NOVELS (14) ----
-  ['novel', 'হিমু সমগ্র (বিশেষ সংস্করণ)', 'Himu Somogro (Special Edition)', 'হুমায়ূন আহমেদ • চিরসবুজ বাংলা উপন্যাস', 'Humayun Ahmed • Iconic Bengali Novel Series', 690, 850, 'বেস্টসেলার', 'Bestseller'],
-  ['novel', 'মিসির আলি সমগ্র', 'Misir Ali Somogro', 'হুমায়ূন আহমেদ • রহস্য ও মনস্তাত্ত্বিক উপন্যাস', 'Humayun Ahmed • Psychological Mystery', 650, 790, 'জনপ্রিয়', 'Top Rated'],
-  ['novel', 'শেষের কবিতা', 'Shesher Kobita', 'রবীন্দ্রনাথ ঠাকুর • চিরায়ত রোমান্টিক উপন্যাস', 'Rabindranath Tagore • Classic Romantic Novel', 220, 280, 'চিরায়ত', 'Classic'],
-  ['novel', 'পদ্মা নদীর মাঝি', 'Padma Nadir Majhi', 'মানিক বন্দ্যোপাধ্যায় • কালজয়ী বাংলা উপন্যাস', 'Manik Bandopadhyay • Literary Masterpiece', 240, 310, 'ক্লাসিক', 'Classic'],
-  ['novel', 'লালসালু', 'Lalsalu', 'সৈয়দ ওয়ালীউল্লাহ • বাংলা সাহিত্যের অনন্য সৃষ্টি', 'Syed Waliullah • Timeless Social Novel', 210, 270, 'ক্লাসিক', 'Classic'],
-  ['novel', 'পথের পাঁচালী', 'Pather Panchali', 'বিভূতিভূষণ বন্দ্যোপাধ্যায় • হার্ডকভার সংস্করণ', 'Bibhutibhushan Bandyopadhyay • Hardcover', 320, 400, 'বেস্টসেলার', 'Bestseller'],
-  ['novel', 'শঙ্খনীল কারাগার', 'Shonkhonil Karagar', 'হুমায়ূন আহমেদ • মধ্যবিত্ত জীবনের হৃদয়স্পর্শী গল্প', 'Humayun Ahmed • Beloved Family Novel', 260, 330, 'হট পিক', 'Hot Pick'],
-  ['novel', 'জোছনা ও জননীর গল্প', 'Jochona O Jononir Golpo', 'হুমায়ূন আহমেদ • মুক্তিযুদ্ধভিত্তিক মহাকাব্যিক উপন্যাস', 'Humayun Ahmed • Epic Liberation War Novel', 560, 690, 'প্রিমিয়াম', 'Premium'],
-  ['novel', 'নন্দিত নরকে', 'Nondito Noroke', 'হুমায়ূন আহমেদ • বাংলা উপন্যাসের মাইলফলক', 'Humayun Ahmed • Debut Literary Gem', 230, 290, 'জনপ্রিয়', 'Popular'],
-  ['novel', 'দেয়াল (ঐতিহাসিক উপন্যাস)', 'Deyal (Historical Novel)', 'হুমায়ূন আহমেদ • বাংলাদেশের ইতিহাসভিত্তিক উপন্যাস', 'Humayun Ahmed • Historical Fiction', 350, 440, 'বেস্টসেলার', 'Bestseller'],
-  ['novel', 'মা (সত্য ঘটনা অবলম্বনে)', 'Maa (Based on True Events)', 'আনিসুল হক • মুক্তিযুদ্ধের অবিস্মরণীয় উপন্যাস', 'Anisul Hoque • Unforgettable War Novel', 310, 390, 'বেস্টসেলার', 'Bestseller'],
-  ['novel', 'চিলেকোঠার সেপাই', 'Chilekothar Sepai', 'আখতারুজ্জামান ইলিয়াস • কালজয়ী সাহিত্যকর্ম', 'Akhtaruzzaman Elias • Modern Classic', 440, 540, 'কালেক্টর', 'Collector'],
-  ['novel', 'সাতকাহন (অখণ্ড সংস্করণ)', 'Satkahon (Unabridged)', 'সমরেশ মজুমদার • দীপাবলির সংগ্রামী জীবনের উপন্যাস', 'Samaresh Majumdar • Inspiring Saga', 520, 650, 'প্রিমিয়াম', 'Premium'],
-  ['novel', 'অরণ্যের দিনরাত্রি', 'Aranyer Dinratri', 'সুনীল গঙ্গোপাধ্যায় • বন্ধুত্ব ও জীবনের উপন্যাস', 'Sunil Gangopadhyay • Classic Fiction', 280, 350, 'জনপ্রিয়', 'Popular'],
+  ['novel', 'হিমু সমগ্র (বিশেষ সংস্করণ)', 'Himu Somogro (Special Ed.)', 'হুমায়ূন আহমেদ', 'Humayun Ahmed', 'অনন্যা প্রকাশনী', 720, 690, 850, 'বেস্টসেলার', 'Bestseller'],
+  ['novel', 'মিসির আলি সমগ্র', 'Misir Ali Somogro', 'হুমায়ূন আহমেদ', 'Humayun Ahmed', 'অনন্যা প্রকাশনী', 688, 650, 790, 'টপ রেটেড', 'Top Rated'],
+  ['novel', 'শেষের কবিতা', 'Shesher Kobita', 'রবীন্দ্রনাথ ঠাকুর', 'Rabindranath Tagore', 'বিশ্বসাহিত্য কেন্দ্র', 168, 220, 280, 'চিরায়ত', 'Classic'],
+  ['novel', 'পদ্মা নদীর মাঝি', 'Padma Nadir Majhi', 'মানিক বন্দ্যোপাধ্যায়', 'Manik Bandopadhyay', 'ঐতিহ্য প্রকাশনী', 192, 240, 310, 'ক্লাসিক', 'Classic'],
+  ['novel', 'লালসালু', 'Lalsalu', 'সৈয়দ ওয়ালীউল্লাহ', 'Syed Waliullah', 'আহমদ পাবলিশিং হাউস', 152, 210, 270, 'ক্লাসিক', 'Classic'],
+  ['novel', 'পথের পাঁচালী', 'Pather Panchali', 'বিভূতিভূষণ বন্দ্যোপাধ্যায়', 'Bibhutibhushan', 'বিশ্বসাহিত্য ভবন', 304, 320, 400, 'বেস্টসেলার', 'Bestseller'],
+  ['novel', 'শঙ্খনীল কারাগার', 'Shonkhonil Karagar', 'হুমায়ূন আহমেদ', 'Humayun Ahmed', 'অন্যপ্রকাশ', 144, 260, 330, 'হট পিক', 'Hot Pick'],
+  ['novel', 'জোছনা ও জননীর গল্প', 'Jochona O Jononir Golpo', 'হুমায়ূন আহমেদ', 'Humayun Ahmed', 'অন্যপ্রকাশ', 536, 560, 690, 'প্রিমিয়াম', 'Premium'],
+  ['novel', 'নন্দিত নরকে', 'Nondito Noroke', 'হুমায়ূন আহমেদ', 'Humayun Ahmed', 'অন্যপ্রকাশ', 128, 230, 290, 'জনপ্রিয়', 'Popular'],
+  ['novel', 'দেয়াল (ঐতিহাসিক উপন্যাস)', 'Deyal (Historical Novel)', 'হুমায়ূন আহমেদ', 'Humayun Ahmed', 'অন্যপ্রকাশ', 288, 350, 440, 'বেস্টসেলার', 'Bestseller'],
+  ['novel', 'মা (সত্য ঘটনা অবলম্বনে)', 'Maa (Liberation War Novel)', 'আনিসুল হক', 'Anisul Hoque', 'সময় প্রকাশন', 264, 310, 390, 'বেস্টসেলার', 'Bestseller'],
+  ['novel', 'চিলেকোঠার সেপাই', 'Chilekothar Sepai', 'আখতারুজ্জামান ইলিয়াস', 'Akhtaruzzaman Elias', 'মাওলা ব্রাদার্স', 416, 440, 540, 'কালেক্টর', 'Collector'],
+  ['novel', 'সাতকাহন (অখণ্ড সংস্করণ)', 'Satkahon (Unabridged)', 'সমরেশ মজুমদার', 'Samaresh Majumdar', 'আনন্দ পাবলিশার্স', 612, 520, 650, 'প্রিমিয়াম', 'Premium'],
+  ['novel', 'অরণ্যের দিনরাত্রি', 'Aranyer Dinratri', 'সুনীল গঙ্গোপাধ্যায়', 'Sunil Gangopadhyay', 'প্রথমা প্রকাশন', 216, 280, 350, 'জনপ্রিয়', 'Popular'],
 
   // ---- STORIES & CLASSICS (12) ----
-  ['story', 'রবীন্দ্রনাথের গল্পগুচ্ছ (অখণ্ড)', 'Rabindranath Golpoguchchho', 'রবীন্দ্রনাথ ঠাকুর • বাংলা ছোটগল্পের স্বর্ণভাণ্ডার', 'Rabindranath Tagore • Complete Short Stories', 580, 720, 'চিরায়ত', 'Classic'],
-  ['story', 'ঠাকুরমার ঝুলি (সচিত্র সংস্করণ)', 'Thakurmar Jhuli (Illustrated)', 'দক্ষিণারঞ্জন মিত্র মজুমদার • রঙিন ছবি ও হার্ডকভার', 'Dakshinaranjan Mitra • Illustrated Hardcover', 340, 430, 'শিশু-কিশোর', 'Kids Classic'],
-  ['story', 'তিন গোয়েন্দা ভলিউম ১', 'Tin Goyenda Volume 1', 'রকিব হাসান • কিশোর-রহস্য ও অ্যাডভেঞ্চার সমগ্র', 'Rakib Hasan • Iconic Teen Detective Series', 380, 470, 'বেস্টসেলার', 'Bestseller'],
-  ['story', 'ফেলুদা সমগ্র (১ম খণ্ড)', 'Feluda Somogro (Vol. 1)', 'সত্যজিৎ রায় • মগজাস্ত্র ও রোমাঞ্চকর গোয়েন্দা গল্প', 'Satyajit Ray • Legendary Detective Anthology', 620, 760, 'বেস্টসেলার', 'Bestseller'],
-  ['story', 'শার্লক হোমস সমগ্র (বাংলা অনুবাদ)', 'Sherlock Holmes Complete (Bangla)', 'আর্থার কোনান ডয়েল • বিশ্বসেরা গোয়েন্দা কাহিনি', 'Arthur Conan Doyle • Classic Mystery', 590, 740, 'প্রিমিয়াম', 'Premium'],
-  ['story', 'টেনিদা সমগ্র', 'Tenida Somogro', 'নারায়ণ গঙ্গোপাধ্যায় • হাস্যরস ও অ্যাডভেঞ্চার গল্প', 'Narayan Gangopadhyay • Humorous Stories', 410, 510, 'জনপ্রিয়', 'Popular'],
-  ['story', 'ব্যোমকেশ বক্সী সমগ্র', 'Byomkesh Bakshi Somogro', 'শরদিন্দু বন্দ্যোপাধ্যায় • সত্যান্বেষীর রহস্য গল্প', 'Sharadindu Bandyopadhyay • Thriller Classics', 560, 690, 'ক্লাসিক', 'Classic'],
-  ['story', 'মুক্তিযুদ্ধের সেরা ২৫ গল্প', '25 Best Liberation War Stories', 'বাংলাদেশের বরেণ্য লেখকদের নির্বাচিত গল্প সংকলন', 'Curated Anthology by Eminent Authors', 330, 420, 'বিশেষ সংকলন', 'Special'],
-  ['story', 'কিশোর ক্লাসিক রোমাঞ্চ সমগ্র', 'Youth Adventure Classics', 'বিশ্বসাহিত্যের সেরা রোমাঞ্চকর কিশোর গল্পসমূহ', 'World Adventure Classics in Bangla', 290, 360, 'কিশোর প্রিয়', 'Youth Pick'],
-  ['story', 'অদ্ভুতুড়ে ও ভৌতিক গল্প সংকলন', 'Supernatural & Mystery Tales', 'শীর্ষেন্দু ও জনপ্রিয় লেখকদের রোমাঞ্চকর গল্প', 'Thrilling Supernatural Short Stories', 310, 390, 'রহস্য', 'Mystery'],
-  ['story', 'চিরায়ত বাংলা ছোটগল্প সম্ভার', 'Timeless Bengali Short Stories', 'শরৎচন্দ্র, তারাশঙ্কর ও বিভূতিভূষণের সেরা গল্প', 'Best Stories of Classic Bengali Masters', 420, 520, 'সংগ্রহযোগ্য', 'Collector'],
-  ['story', 'আরব্য রজনীর সেরা গল্প (সচিত্র)', 'Best of Arabian Nights (Bangla)', 'আলাদিন, সিন্দবাদ ও আলীবাবার চিরসবুজ কাহিনি', 'Aladdin, Sinbad & Timeless Folk Tales', 350, 440, 'সচিত্র', 'Illustrated'],
+  ['story', 'রবীন্দ্রনাথের গল্পগুচ্ছ (অখণ্ড)', 'Rabindranath Golpoguchchho', 'রবীন্দ্রনাথ ঠাকুর', 'Rabindranath Tagore', 'বিশ্বসাহিত্য ভবন', 760, 580, 720, 'চিরায়ত', 'Classic'],
+  ['story', 'ঠাকুরমার ঝুলি (সচিত্র)', 'Thakurmar Jhuli (Illustrated)', 'দক্ষিণারঞ্জন মিত্র মজুমদার', 'Dakshinaranjan Mitra', 'কাকলী প্রকাশনী', 240, 340, 430, 'শিশু-কিশোর', 'Kids Classic'],
+  ['story', 'তিন গোয়েন্দা ভলিউম ১', 'Tin Goyenda Volume 1', 'রকিব হাসান', 'Rakib Hasan', 'সেবা প্রকাশনী', 352, 380, 470, 'বেস্টসেলার', 'Bestseller'],
+  ['story', 'ফেলুদা সমগ্র (১ম খণ্ড)', 'Feluda Somogro (Vol. 1)', 'সত্যজিৎ রায়', 'Satyajit Ray', 'ঐতিহ্য প্রকাশনী', 648, 620, 760, 'বেস্টসেলার', 'Bestseller'],
+  ['story', 'শার্লক হোমস সমগ্র (বাংলা)', 'Sherlock Holmes Complete', 'স্যার আর্থার কোনান ডয়েল', 'Arthur Conan Doyle', 'সেবা প্রকাশনী', 680, 590, 740, 'প্রিমিয়াম', 'Premium'],
+  ['story', 'টেনিদা সমগ্র', 'Tenida Somogro', 'নারায়ণ গঙ্গোপাধ্যায়', 'Narayan Gangopadhyay', 'বিশ্বসাহিত্য কেন্দ্র', 432, 410, 510, 'জনপ্রিয়', 'Popular'],
+  ['story', 'ব্যোমকেশ বক্সী সমগ্র', 'Byomkesh Bakshi Somogro', 'শরদিন্দু বন্দ্যোপাধ্যায়', 'Sharadindu Bandyopadhyay', 'ঐতিহ্য প্রকাশনী', 592, 560, 690, 'ক্লাসিক', 'Classic'],
+  ['story', 'মুক্তিযুদ্ধের সেরা ২৫ গল্প', '25 Best Liberation War Stories', 'সম্পাদনা: হাসনাত আবদুল হাই', 'Ed. Hasnat Abdul Hye', 'প্রথমা প্রকাশন', 320, 330, 420, 'বিশেষ সংকলন', 'Special'],
+  ['story', 'কিশোর ক্লাসিক রোমাঞ্চ সমগ্র', 'Youth Adventure Classics', 'কাজী আনোয়ার হোসেন', 'Qazi Anwar Husain', 'সেবা প্রকাশনী', 296, 290, 360, 'কিশোর প্রিয়', 'Youth Pick'],
+  ['story', 'অদ্ভুতুড়ে ও রহস্য গল্প', 'Supernatural & Mystery Tales', 'শীর্ষেন্দু মুখোপাধ্যায়', 'Shirshendu Mukhopadhyay', 'অনন্যা প্রকাশনী', 272, 310, 390, 'রহস্য', 'Mystery'],
+  ['story', 'চিরায়ত বাংলা ছোটগল্প সম্ভার', 'Timeless Bengali Short Stories', 'শরৎচন্দ্র ও বিভূতিভূষণ', 'Sarat & Bibhutibhushan', 'বিশ্বসাহিত্য কেন্দ্র', 464, 420, 520, 'সংগ্রহযোগ্য', 'Collector'],
+  ['story', 'আরব্য রজনীর সেরা গল্প', 'Best of Arabian Nights', 'অনুবাদ: আবু জাফর', 'Tr. Abu Zafar', 'কাকলী প্রকাশনী', 312, 350, 440, 'সচিত্র', 'Illustrated'],
 
   // ---- SELF-HELP & BUSINESS (10) ----
-  ['self-help', 'অ্যাটমিক হ্যাবিটস (বাংলা সংস্করণ)', 'Atomic Habits (Bangla Edition)', 'জেমস ক্লিয়ার • ভালো অভ্যাস গড়ে তোলার বৈজ্ঞানিক সূত্র', 'James Clear • Proven System for Tiny Habits', 340, 440, 'বিশ্বসেরা', 'Global #1'],
-  ['self-help', 'রিচ ড্যাড পুওর ড্যাড (বাংলা)', 'Rich Dad Poor Dad (Bangla)', 'রবার্ট কিয়োসাকি • আর্থিক স্বাধীনতা ও বিনিয়োগ শিক্ষা', 'Robert Kiyosaki • Financial Literacy Classic', 310, 390, 'বেস্টসেলার', 'Bestseller'],
-  ['self-help', 'দ্য সাইকোলজি অব মানি (বাংলা)', 'The Psychology of Money (Bangla)', 'মরগান হাউসেল • সম্পদ ও অর্থ ব্যবস্থাপনার দর্শন', 'Morgan Housel • Timeless Wealth Lessons', 330, 420, 'টপ রেটেড', 'Top Rated'],
-  ['self-help', 'ডিপ ওয়ার্ক (Deep Work বাংলা)', 'Deep Work (Bangla Edition)', 'ক্যাল নিউপোর্ট • গভীর মনোযোগে অসাধারণ সাফল্য', 'Cal Newport • Rules for Focused Success', 320, 400, 'প্রোডাক্টিভিটি', 'Productivity'],
-  ['self-help', 'ইকিগাই — দীর্ঘ ও সুখী জীবনের জাপানি রহস্য', 'Ikigai (Bangla Edition)', 'হেক্টর গার্সিয়া • আনন্দময় ও অর্থবহ জীবনের গাইড', 'Hector Garcia • Japanese Secret to Happy Life', 280, 360, 'জনপ্রিয়', 'Popular'],
-  ['self-help', 'জিরো টু ওয়ান — স্টার্টআপ গাইড', 'Zero to One (Startup Guide)', 'পিটার থিয়েল • নতুন ব্যবসা ও উদ্ভাবনের রোডম্যাপ', 'Peter Thiel • Notes on Startups & Future', 350, 440, 'উদ্যোক্তা', 'Startup'],
-  ['self-help', 'স্মার্ট ই-কমার্স ও অনলাইন ব্যবসা ২০২৭', 'Smart E-Commerce Business 2027', 'বাংলাদেশে আধুনিক অনলাইন ব্যবসা গড়ার পূর্ণাঙ্গ গাইড', 'Complete Playbook for BD Online Founders', 390, 490, '২০২৭ নতুন', '2027 New'],
-  ['self-help', 'টাইম ম্যানেজমেন্ট মাস্টারি', 'Time Management Mastery', 'ব্রায়ান ট্রেসি • প্রতিদিন ২ ঘণ্টা বাড়তি সময় বাঁচান', 'Brian Tracy • Double Your Daily Output', 260, 330, 'হট পিক', 'Hot Pick'],
-  ['self-help', 'সফল মানুষের ৭টি অভ্যাস (বাংলা)', 'The 7 Habits of Highly Effective People', 'স্টিফেন কোভি • ব্যক্তিত্ব ও নেতৃত্ব বিকাশের বাইবেল', 'Stephen Covey • Personal Leadership Classic', 410, 520, 'ক্লাসিক', 'Classic'],
-  ['self-help', 'থিংক অ্যান্ড গ্রো রিচ (বাংলা অনুবাদ)', 'Think and Grow Rich (Bangla)', 'নেপোলিয়ন হিল • লক্ষ্য অর্জন ও সাফল্যের সূত্র', 'Napoleon Hill • Classic Mindset Blueprint', 290, 370, 'বেস্টসেলার', 'Bestseller'],
+  ['self-help', 'অ্যাটমিক হ্যাবিটস (বাংলা)', 'Atomic Habits (Bangla)', 'জেমস ক্লিয়ার', 'James Clear', 'আদর্শ প্রকাশনী', 320, 340, 440, 'বিশ্বসেরা #১', 'Global #1'],
+  ['self-help', 'রিচ ড্যাড পুওর ড্যাড (বাংলা)', 'Rich Dad Poor Dad (Bangla)', 'রবার্ট টি. কিয়োসাকি', 'Robert Kiyosaki', 'আদর্শ প্রকাশনী', 288, 310, 390, 'বেস্টসেলার', 'Bestseller'],
+  ['self-help', 'দ্য সাইকোলজি অব মানি', 'The Psychology of Money', 'মরগান হাউসেল', 'Morgan Housel', 'সমকালীন প্রকাশন', 256, 330, 420, 'টপ রেটেড', 'Top Rated'],
+  ['self-help', 'ডিপ ওয়ার্ক (Deep Work)', 'Deep Work (Bangla Edition)', 'ক্যাল নিউপোর্ট', 'Cal Newport', 'আদর্শ প্রকাশনী', 296, 320, 400, 'প্রোডাক্টিভিটি', 'Productivity'],
+  ['self-help', 'ইকিগাই — সুখী জীবনের জাপানি রহস্য', 'Ikigai (Bangla Edition)', 'হেক্টর গার্সিয়া ও ফ্রান্সেস মিরালেস', 'Hector Garcia', 'গার্ডিয়ান পাবলিকেশন্স', 208, 280, 360, 'জনপ্রিয়', 'Popular'],
+  ['self-help', 'জিরো টু ওয়ান (Zero to One)', 'Zero to One (Startup Guide)', 'পিটার থিয়েল', 'Peter Thiel', 'প্রথমা প্রকাশন', 240, 350, 440, 'উদ্যোক্তা', 'Startup'],
+  ['self-help', 'স্মার্ট ই-কমার্স ব্যবসা ২০২৭', 'Smart E-Commerce Business 2027', 'আকাশ ডিজিটাল রিসার্চ টিম', 'Akash Business Press', 'আকাশ পাবলিকেশন্স', 280, 390, 490, '২০২৭ নতুন', '2027 New'],
+  ['self-help', 'টাইম ম্যানেজমেন্ট মাস্টারি', 'Time Management Mastery', 'ব্রায়ান ট্রেসি', 'Brian Tracy', 'বাতিঘর প্রকাশনী', 192, 260, 330, 'হট পিক', 'Hot Pick'],
+  ['self-help', 'সফল মানুষের ৭টি অভ্যাস', 'The 7 Habits of Effective People', 'স্টিফেন আর. কোভি', 'Stephen R. Covey', 'আদর্শ প্রকাশনী', 416, 410, 520, 'ক্লাসিক', 'Classic'],
+  ['self-help', 'থিংক অ্যান্ড গ্রো রিচ (বাংলা)', 'Think and Grow Rich (Bangla)', 'নেপোলিয়ন হিল', 'Napoleon Hill', 'বাতিঘর প্রকাশনী', 304, 290, 370, 'বেস্টসেলার', 'Bestseller'],
 ];
 
 export const bookShopProducts = BOOK_RAW.map((item, idx) => {
-  const [category, nameBn, nameEn, tagBn, tagEn, price, originalPrice, badgeBn, badgeEn] = item;
-  const imgMap = NICHE_CONFIG.books.fallbackImages;
+  const [category, nameBn, nameEn, authorBn, authorEn, publisherBn, pages, price, originalPrice, badgeBn, badgeEn] = item;
+  const photos = BOOK_PHOTO_POOLS[category];
+  const palettes = BOOK_COVER_PALETTES[category];
+  const photo = photos[idx % photos.length];
+  const coverPalette = palettes[idx % palettes.length];
   const rating = Number((4.7 + ((idx * 7) % 4) * 0.08).toFixed(1));
-  const reviewCount = 45 + ((idx * 29) % 210);
-  const stock = 12 + ((idx * 5) % 35);
+  const reviewCount = 64 + ((idx * 37) % 280);
+  const stock = 14 + ((idx * 5) % 40);
+
   return {
     id: `book-${String(idx + 1).padStart(2, '0')}`,
     category,
@@ -194,118 +392,137 @@ export const bookShopProducts = BOOK_RAW.map((item, idx) => {
     rating: Math.min(5.0, rating),
     reviewCount,
     stock,
-    image: imgMap[category],
+    image: photo,
     badge: { bn: badgeBn, en: badgeEn },
-    tags: ['book', category, 'akash-book-shop', '2027'],
+    tags: ['book', category, authorBn, authorEn, publisherBn, 'akash-book-shop'],
+    bookMeta: {
+      authorBn,
+      authorEn,
+      publisherBn,
+      pages,
+      isbn: `978-984-${String(4100 + idx).padStart(4, '0')}-${(idx % 9) + 1}`,
+      coverPalette,
+    },
     colors: [
-      { id: 'hardcover', name: { bn: 'হার্ডকভার এডিশন', en: 'Hardcover Edition' }, hex: '#065F46' },
-      { id: 'paperback', name: { bn: 'পেপারব্যাক এডিশন', en: 'Paperback Edition' }, hex: '#D97706' },
+      { id: 'hardcover', name: { bn: 'হার্ডকভার (বোর্ড বাঁধাই)', en: 'Hardcover Edition' }, hex: coverPalette.bg },
+      { id: 'paperback', name: { bn: 'পেপারব্যাক (সফট কভার)', en: 'Paperback Edition' }, hex: '#D97706' },
+      { id: 'giftbox', name: { bn: 'গিফট র‍্যাপিং + বুকমার্ক', en: 'Gift Wrap + Bookmark' }, hex: '#059669' },
     ],
     name: { bn: nameBn, en: nameEn },
-    tagline: { bn: tagBn, en: tagEn },
+    tagline: {
+      bn: `লেখক: ${authorBn} • ${publisherBn} (${pages} পৃষ্ঠা)`,
+      en: `By ${authorEn} • ${pages} pages • Authentic Print`,
+    },
     description: {
-      bn: `${nameBn} — ${tagBn}। উন্নতমানের অফসেট কাগজ, ঝকঝকে ছাপা ও টেকসই বাঁধাইসহ আকাশ বুক শপের অথেনটিক অরিজিনাল কপি। সারাদেশে দ্রুত ক্যাশ অন ডেলিভারি ও গিফট র‍্যাপিং সুবিধা।`,
-      en: `${nameEn} — ${tagEn}. Printed on premium acid-free cream paper with durable binding. 100% authentic edition from Akash Book Shop with fast nationwide Cash on Delivery.`,
+      bn: `"${nameBn}" — লেখক ${authorBn}-এর পাঠকনন্দিত গ্রন্থ (${publisherBn}, ${pages} পৃষ্ঠা)। উন্নতমানের ৮০ গ্রাম ক্রিম অফসেট কাগজে ঝকঝকে ছাপা ও মজবুত বাঁধাইসহ আকাশ বুক শপের ১০০% অরিজিনাল কপি। প্রতিটি অর্ডারে ফ্রি বুকমার্ক ও বাবল-র‍্যাপ সুরক্ষা থাকছে।`,
+      en: `"${nameEn}" by ${authorEn} (${pages} pages). Printed on 80gsm eye-friendly cream offset paper with sturdy spine binding. 100% original edition sourced directly from the publisher by Akash Book Shop.`,
     },
     highlights: {
       bn: [
-        '১০০% অরিজিনাল ও ঝকঝকে অফসেট প্রিন্ট',
-        'উন্নত বাঁধাই ও ফ্রি প্রিমিয়াম বুকমার্ক',
-        'ঢাকায় ২৪ ঘণ্টা ও সারাদেশে ৪৮ ঘণ্টায় ক্যাশ অন ডেলিভারি',
+        `লেখক: ${authorBn} • প্রকাশনী: ${publisherBn}`,
+        `${pages} পৃষ্ঠা • ৮০ গ্রাম চোখের জন্য আরামদায়ক ক্রিম অফসেট কাগজ`,
+        'ফ্রি প্রিমিয়াম বুকমার্ক ও বাবল-র‍্যাপ সুরক্ষিত হোম ডেলিভারি',
       ],
       en: [
-        '100% Authentic Publisher Edition & Crisp Offset Print',
-        'Durable Binding + Complimentary Bookmark Included',
-        '24h Dhaka & 48h Nationwide Cash on Delivery',
+        `Author: ${authorEn} • Verified Publisher Edition`,
+        `${pages} Pages • 80gsm Acid-Free Cream Offset Paper`,
+        'Damage-Free Bubble Packing + Free Bookmark Included',
       ],
     },
     specs: [
-      { label: { bn: 'বাঁধাই', en: 'Binding' }, value: idx % 2 === 0 ? 'Hardcover' : 'Premium Paperback' },
-      { label: { bn: 'কাগজ', en: 'Paper' }, value: '80gsm Cream Offset' },
-      { label: { bn: 'ভাষা', en: 'Language' }, value: 'Bangla / Bilingual' },
-      { label: { bn: 'ডেলিভারি', en: 'Delivery' }, value: '24-48h Nationwide' },
+      { label: { bn: 'লেখক', en: 'Author' }, value: authorBn },
+      { label: { bn: 'প্রকাশনী', en: 'Publisher' }, value: publisherBn },
+      { label: { bn: 'পৃষ্ঠা সংখ্যা', en: 'Pages' }, value: `${pages} পৃষ্ঠা` },
+      { label: { bn: 'ISBN', en: 'ISBN' }, value: `978-984-${4100 + idx}-${(idx % 9) + 1}` },
     ],
     reviews: [
       {
-        user: idx % 2 === 0 ? 'তানভীর হাসান' : 'মালিহা রহমান',
+        user: idx % 2 === 0 ? 'তানভীর হাসান (ঢাকা)' : 'মালিহা রহমান (চট্টগ্রাম)',
         date: '2026-12-20',
         comment: {
-          bn: 'কাগজের মান ও বাঁধাই অসাধারণ ছিল! অর্ডার করার পরদিনই হাতে পেয়েছি।',
-          en: 'Crisp print quality and sturdy binding! Arrived the very next day.',
+          bn: 'একদম অরিজিনাল প্রকাশনীর বই পেয়েছি! বাবল-র‍্যাপ করা থাকায় বইয়ের একটা কোণাও ভাঁজ হয়নি। সাথে সুন্দর বুকমার্কও দিয়েছে।',
+          en: '100% authentic publisher copy! Bubble-wrapped cleanly with zero bent corners and a lovely bookmark.',
         },
       },
     ],
   };
 });
 
-/* ==================== WOMEN'S FASHION HOUSE FACTORY (EXACTLY 50 PRODUCTS) ==================== */
+/* ==================== REALISTIC 50-ITEM WOMEN'S FASHION CATALOG (REAL STUDIO PHOTOGRAPHY) ==================== */
 
+// [cat, nameBn, nameEn, fabricBn, fabricEn, tagBn, tagEn, price, originalPrice, badgeBn, badgeEn, photoPath]
 const FASHION_RAW = [
   // ---- SAREE COLLECTION (14) ----
-  ['saree', 'রয়্যাল ঢাকাই জামদানি শাড়ি (হাফ সিল্ক)', 'Royal Dhakai Jamdani Saree', 'হাতে বোনা ঐতিহ্যবাহী নকশা ও সোনালি জরি পাড়', 'Handwoven Heritage Motif with Golden Zari Border', 4850, 5800, 'সিগনেচার', 'Signature'],
-  ['saree', 'মিরপুর কাতান বেনারসি শাড়ি (ব্রাইডাল)', 'Mirpur Katan Banarasi Saree', 'উৎসব ও বিয়ের জন্য রাজকীয় জরি বুননের কাতান', 'Regal Festive & Bridal Gold Zari Weave', 6500, 7900, 'ব্রাইডাল', 'Bridal'],
-  ['saree', 'পিওর সিল্ক মসলিন জামদানি শাড়ি', 'Pure Silk Muslin Jamdani', 'হালকা, কোমল ও অভিজাত পার্টি লুকের মসলিন', 'Featherlight Luxury Party Muslin Saree', 5400, 6500, 'প্রিমিয়াম', 'Premium'],
-  ['saree', 'টাঙ্গাইল তাঁত কটন শাড়ি (ডেইলি এলিগ্যান্ট)', 'Tangail Tant Cotton Saree', 'গরমে আরামদায়ক ১০০% পিওর কটন হ্যান্ডলুম', 'Breathable 100% Pure Cotton Handloom', 1450, 1850, 'বেস্টসেলার', 'Bestseller'],
-  ['saree', 'ফ্লোরাল প্যাস্টেল অর্গানজা শাড়ি', 'Floral Pastel Organza Saree', 'সফট পিঙ্ক ফ্লোরাল প্রিন্ট ও ম্যাচিং ব্লাউজ পিস', 'Soft Pink Floral Organza with Blouse Piece', 2650, 3200, 'ট্রেন্ডিং', 'Trending'],
-  ['saree', 'কাঞ্জিভরম গোল্ডেন বর্ডার সিল্ক শাড়ি', 'Kanjivaram Golden Border Silk', 'উজ্জ্বল মেরুন ও গোল্ডেন টেম্পল পাড়ের শাড়ি', 'Rich Maroon Silk with Golden Temple Border', 5900, 7200, 'রয়্যাল', 'Royal'],
-  ['saree', 'হ্যান্ড-পেইন্টেড হাফ-সিল্ক শাড়ি', 'Hand-Painted Half-Silk Saree', 'আর্টিস্টিক পদ্ম ফুলের হাতে আঁকা ডিজাইনার শাড়ি', 'Artisan Lotus Hand-Painted Designer Saree', 2350, 2900, 'আর্টিসান', 'Artisan'],
-  ['saree', 'মণিপুরী ঐতিহ্যবাহী হ্যান্ডলুম শাড়ি', 'Manipuri Heritage Handloom Saree', 'সিলেটের ঐতিহ্যবাহী মোইরাং ফী পাড়ের শাড়ি', 'Authentic Sylhet Moirangphee Temple Border', 1850, 2300, 'ঐতিহ্য', 'Heritage'],
-  ['saree', 'টিস্যু জরি পার্টি শিমার শাড়ি', 'Tissue Zari Party Shimmer Saree', 'সন্ধ্যার পার্টির জন্য গ্ল্যামারাস রোজ-গোল্ড শিমার', 'Glamorous Rose-Gold Shimmer Evening Saree', 3600, 4400, 'পার্টি স্পেশাল', 'Party'],
-  ['saree', 'ব্লক-প্রিন্ট সফট লিনেন কটন শাড়ি', 'Block-Print Soft Linen Saree', 'অফিস ও ক্যাজুয়াল ওয়্যারের জন্য স্মার্ট লিনেন', 'Smart Casual & Office Wear Breathable Linen', 1650, 2100, 'অফিস লুক', 'Office Chic'],
-  ['saree', 'এমব্রয়ডারি সিকুইন জর্জেট শাড়ি', 'Embroidered Sequin Georgette Saree', 'ফ্লোয়ি জর্জেটের ওপর সূক্ষ্ম সিকুইন ওয়ার্ক', 'Flowy Georgette with Delicate Sequin Work', 3250, 3950, 'হট পিক', 'Hot Pick'],
-  ['saree', 'পিওর তসর সিল্ক হ্যান্ডলুম শাড়ি', 'Pure Tussar Silk Handloom Saree', 'প্রাকৃতিক সোনালি আভা ও কনট্রাস্ট আঁচল', 'Natural Golden Sheen with Contrast Pallu', 4200, 5100, 'লাক্সারি', 'Luxury'],
-  ['saree', 'বাটিক ডাই সফট মলমল কটন শাড়ি', 'Batik Dyed Soft Mulmul Saree', 'নরম মলমল কাপড়ে আকর্ষণীয় ডুয়েল-টোন বাটিক', 'Ultra-Soft Mulmul Cotton Dual-Tone Batik', 1350, 1700, 'বাজেট ফ্রেন্ডলি', 'Value Pick'],
-  ['saree', 'মিরর-ওয়ার্ক ফেস্টিভ শিফন শাড়ি', 'Mirror-Work Festive Chiffon Saree', 'ঈদ ও উৎসবের জন্য ঝলমলে মিরর বর্ডার শিফন', 'Sparkling Mirror-Border Festive Chiffon', 2950, 3600, 'ফেস্টিভ', 'Festive'],
+  ['saree', 'রয়্যাল পার্পল গোল্ডেন জরি কাতান শাড়ি', 'Royal Purple Gold Zari Katan Saree', 'পিওর মিরপুর কাতান', 'Pure Mirpur Katan', 'ডিপ পার্পল ও গোল্ডেন টেম্পল পাড়ের রাজকীয় কাতান', 'Deep Purple Silk Katan with Gold Temple Zari', 4850, 5800, 'সিগনেচার', 'Signature', './images/fashion/saree-3.jpg'],
+  ['saree', 'ঐতিহ্যবাহী ঢাকাই জামদানি শাড়ি (হাফ সিল্ক)', 'Heritage Dhakai Jamdani Saree', '৮০ কাউন্ট ঢাকাই জামদানি', '80-Count Jamdani', 'সোনারগাঁওয়ের হাতে বোনা আসল ঢাকাই জামদানি ও বুটি', 'Handwoven Sonargaon Jamdani Floral Buti Weave', 5400, 6500, 'বেস্টসেলার', 'Bestseller', './images/fashion/saree-1.jpg'],
+  ['saree', 'এমেরাল্ড ও গোল্ড ব্রোকেড বেনারসি শাড়ি', 'Emerald & Gold Brocade Banarasi', 'পিওর বেনারসি সিল্ক', 'Pure Banarasi Silk', 'বিয়ে ও উৎসবের জন্য সূক্ষ্ম গোল্ডেন জরি ব্রোকেড', 'Fine Gold-Wrapped Zari Brocade Festive Saree', 6500, 7900, 'ব্রাইডাল', 'Bridal', './images/fashion/saree-4.jpg'],
+  ['saree', 'রয়্যাল রেড ব্রাইডাল মিরর-ওয়ার্ক শাড়ি', 'Royal Red Bridal Mirror-Work Saree', 'সিল্ক জর্জেট ও কারচুপি', 'Silk Georgette', 'ব্রাইডাল ও গায়ে হলুদের জমকালো লাল-সবুজ কারচুপি', 'Regal Crimson & Emerald Bridal Embroidered Saree', 5900, 7200, 'ব্রাইডাল হিট', 'Bridal Hit', './images/fashion/kurti-4.jpg'],
+  ['saree', 'টাঙ্গাইল তাঁত মাল্টি-কালার হ্যান্ডলুম শাড়ি', 'Tangail Handloom Festive Saree', '১০০% পিওর তাঁত কটন', '100% Pure Tant Cotton', 'গরমে আরামদায়ক ও রঙপাকা ঐতিহ্যবাহী তাঁত শাড়ি', 'Breathable Handloom Cotton with Vibrant Motifs', 1650, 2100, 'ডেইলি এলিগ্যান্ট', 'Daily Chic', './images/fashion/saree-6.jpg'],
+  ['saree', 'রোজ পিঙ্ক গোল্ডেন বুটি পার্টি শাড়ি', 'Rose Pink Golden Buti Party Saree', 'হাফ সিল্ক ও জরি', 'Half Silk & Zari', 'উৎসবের জন্য উজ্জ্বল রানি গোলাপি ও গোল্ডেন পাড়', 'Vibrant Rani Pink with Handwoven Gold Border', 3600, 4400, 'ট্রেন্ডিং', 'Trending', './images/fashion/saree-2.jpg'],
+  ['saree', 'মসলিন জামদানি গোল্ডেন পাড় শাড়ি', 'Muslin Jamdani Golden Border', 'সফট মসলিন জামদানি', 'Soft Muslin Jamdani', 'হালকা, কোমল ও অভিজাত পার্টি লুকের মসলিন শাড়ি', 'Featherlight Luxury Party Muslin Jamdani', 4950, 5950, 'প্রিমিয়াম', 'Premium', './images/fashion/saree-1.jpg'],
+  ['saree', 'অ্যান্টিক গোল্ডেন বর্ডার কাঞ্জিভরম সিল্ক', 'Antique Gold Kanjivaram Silk', 'পিওর কাঞ্জিভরম সিল্ক', 'Pure Kanjivaram', 'দীর্ঘস্থায়ী সোনালি জরি ও কনট্রাস্ট ব্লাউজ পিস', 'Lustrous Temple Zari Silk with Blouse Piece', 6200, 7500, 'রয়্যাল', 'Royal', './images/fashion/saree-4.jpg'],
+  ['saree', 'ডিপ ওয়াইন ভেলভেট-ব্লাউজ কাতান শাড়ি', 'Deep Wine Velvet-Blouse Katan', 'সিল্ক কাতান + ভেলভেট', 'Katan + Velvet', 'সন্ধ্যার পার্টির জন্য ম্যাচিং ভেলভেট ব্লাউজসহ কাতান', 'Evening Party Katan Paired with Velvet Blouse', 4450, 5400, 'পার্টি স্পেশাল', 'Party', './images/fashion/saree-3.jpg'],
+  ['saree', 'মণিপুরী ঐতিহ্যবাহী মোইরাং ফী শাড়ি', 'Manipuri Heritage Moirangphee', 'হ্যান্ডলুম মণিপুরী কটন', 'Manipuri Handloom', 'সিলেটের ঐতিহ্যবাহী টেম্পল পাড়ের আরামদায়ক শাড়ি', 'Authentic Sylhet Temple-Border Handloom Saree', 1850, 2300, 'ঐতিহ্য', 'Heritage', './images/fashion/saree-6.jpg'],
+  ['saree', 'রয়্যাল মেরুন ব্রাইডাল বেনারসি শাড়ি', 'Royal Maroon Bridal Banarasi', 'বেনারসি ব্রোকেড', 'Banarasi Brocade', 'অভিজাত মেরুন ও গোল্ডেন ফ্লোরাল জরি বুনন', 'Opulent Maroon Bridal Saree with Floral Weave', 6800, 8200, 'লাক্সারি', 'Luxury', './images/fashion/kurti-4.jpg'],
+  ['saree', 'প্যাস্টেল পীচ অর্গানজা ফ্লোরাল শাড়ি', 'Pastel Peach Organza Saree', 'শিয়ার অর্গানজা', 'Sheer Organza', 'সফট প্যাস্টেল শেডে সূক্ষ্ম এমব্রয়ডারি পাড়', 'Delicate Pastel Organza with Scallop Border', 2850, 3500, 'হট পিক', 'Hot Pick', './images/fashion/saree-2.jpg'],
+  ['saree', 'হলুদ-সবুজ বাসন্তী ঢাকাই জামদানি', 'Basanti Yellow-Green Jamdani', 'কটন সিল্ক জামদানি', 'Cotton-Silk Jamdani', 'ফাল্গুন ও গায়ে হলুদের জন্য স্পেশাল বাসন্তী জামদানি', 'Festive Mustard & Emerald Handwoven Jamdani', 3850, 4700, 'ফেস্টিভ', 'Festive', './images/fashion/saree-1.jpg'],
+  ['saree', 'মিডনাইট ব্ল্যাক গোল্ডেন জরি সিল্ক', 'Midnight Black Gold Zari Silk', 'র-সিল্ক ও জরি', 'Raw Silk & Zari', 'রাতের রিসেপশনের জন্য অনন্য কালো-সোনালি শাড়ি', 'Statement Midnight Black Silk with Gold Motifs', 5250, 6400, 'সিগনেচার', 'Signature', './images/fashion/saree-4.jpg'],
 
   // ---- SALWAR & KURTI (14) ----
-  ['salwar-kurti', 'পাকিস্তানি প্রিমিয়াম লন থ্রি-পিস (অরিজিনাল)', 'Original Pakistani Lawn 3-Piece', 'সফট সুইস লন কামিজ, শিফন ওড়না ও ম্যাচিং সালোয়ার', 'Swiss Lawn Kameez, Chiffon Dupatta & Trouser', 2850, 3500, 'বেস্টসেলার', 'Bestseller'],
-  ['salwar-kurti', 'লাক্সারি জর্জেট এমব্রয়ডারি পার্টি থ্রি-পিস', 'Luxury Embroidered Party 3-Piece', 'কারচুপি ও স্টোন-ওয়ার্ক করা রাজকীয় পার্টি ড্রেস', 'Intricate Karchupi & Stone-Work Party Set', 4450, 5400, 'পার্টি হিট', 'Party Hit'],
-  ['salwar-kurti', 'লখনৌ চিকনকারি প্যাস্টেল কুর্তি', 'Lucknowi Chikankari Pastel Kurti', 'হাতে করা সূক্ষ্ম চিকনকারি কাজ ও আরামদায়ক কটন', 'Delicate Hand-Done Chikankari Soft Cotton', 1550, 1950, 'ট্রেন্ডিং', 'Trending'],
-  ['salwar-kurti', 'ফ্লোর-টাচ রয়েল আনারকলি গাউন', 'Floor-Touch Royal Anarkali Gown', 'ঘেরওয়ালা ফ্লোয়ি জর্জেট গাউন ও জরি ওড়না', 'Flared Flowy Georgette Gown with Zari Dupatta', 3850, 4700, 'রয়্যাল', 'Royal'],
-  ['salwar-kurti', 'জয়পুরী কটন ব্লক-প্রিন্ট থ্রি-পিস', 'Jaipuri Cotton Block-Print 3-Piece', 'প্রতিদিনের ব্যবহারের জন্য রঙপাকা পিওর কটন', 'Colorfast Pure Cotton Everyday 3-Piece', 1690, 2150, 'জনপ্রিয়', 'Popular'],
-  ['salwar-kurti', 'মসলিন অর্গানজা ওড়না ফেস্টিভ সেট', 'Muslin & Organza Dupatta Set', 'মসলিন কামিজের সাথে ডিজিটাল প্রিন্ট অর্গানজা ওড়না', 'Muslin Kameez with Digital Organza Dupatta', 3450, 4200, 'প্রিমিয়াম', 'Premium'],
-  ['salwar-kurti', 'স্মার্ট ইন্দো-ওয়েস্টার্ন লং কুর্তি', 'Smart Indo-Western Long Kurti', 'ভার্সিটি ও অফিসের জন্য স্টাইলিশ এ-লাইন কুর্তি', 'Stylish A-Line Kurti for Campus & Office', 1290, 1650, 'ক্যাম্পাস হিট', 'Campus Hit'],
-  ['salwar-kurti', 'ঈদ স্পেশাল সারারা ও শর্ট কামিজ সেট', 'Eid Special Sharara & Kurti Set', 'জমকালো ঘেরওয়ালা সারারা ও এমব্রয়ডারি টপ', 'Festive Flared Sharara with Embroidered Top', 4200, 5100, 'ফেস্টিভ', 'Festive'],
-  ['salwar-kurti', 'প্যাস্টেল মিন্ট কো-অর্ড সেট (২-পিস)', 'Pastel Mint Co-Ord Set (2-Piece)', 'মডার্ন লিনেন টপ ও ওয়াইড-লেগ প্যান্ট সেট', 'Modern Linen Top & Wide-Leg Pants Combo', 1950, 2450, '২০২৭ ট্রেন্ড', '2027 Trend'],
-  ['salwar-kurti', 'হ্যান্ড-ওয়ার্ক কটন ফ্লোরাল কুর্তি', 'Hand-Work Cotton Floral Kurti', 'গলায় সূক্ষ্ম হাতের কাজ ও ব্রেথেবল ফ্যাব্রিক', 'Artisanal Neckline Embroidery Breathable Cotton', 1180, 1500, 'ডেইলি ওয়্যার', 'Daily Wear'],
-  ['salwar-kurti', 'ভেলভেট উইন্টার পার্টি থ্রি-পিস', 'Velvet Evening Party 3-Piece', 'মাইক্রো ভেলভেট ও সোনালি সুতার রাজকীয় কাজ', 'Plush Micro-Velvet with Gold Threadwork', 4950, 5950, 'লাক্সারি', 'Luxury'],
-  ['salwar-kurti', 'ফ্লোরাল জর্জেট সামার ম্যাক্সি ড্রেস', 'Floral Georgette Summer Maxi', 'বেল্টযুক্ত এলিগ্যান্ট ফুল-স্লিভ লং ম্যাক্সি', 'Belted Full-Sleeve Flowy Maxi Dress', 2150, 2650, 'হট পিক', 'Hot Pick'],
-  ['salwar-kurti', 'পিওর কটন চুনরি প্রিন্ট থ্রি-পিস', 'Pure Cotton Chunri Print 3-Piece', 'উৎসবমুখর চুনরি প্রিন্ট ও ম্যাচিং কটন ওড়না', 'Vibrant Chunri Print with Soft Cotton Dupatta', 1750, 2200, 'বেস্টসেলার', 'Bestseller'],
-  ['salwar-kurti', 'ডিজাইনার কাফতান স্টাইল কুর্তি', 'Designer Kaftan Style Kurti', 'রিল্যাক্সড ফিট ও ট্যাসেল বর্ডার স্টাইলিশ কাফতান', 'Relaxed-Fit Tassel-Trim Stylish Kaftan', 1450, 1850, 'নতুন', 'New'],
+  ['salwar-kurti', 'প্যাস্টেল মিন্ট চিকনকারি ও সারারা থ্রি-পিস', 'Pastel Mint Chikankari Sharara Set', 'সুইস লন ও অর্গানজা', 'Swiss Lawn & Organza', 'সূক্ষ্ম চিকনকারি কামিজ, ঘেরওয়ালা সারারা ও ওড়না', 'Mint Chikankari Kameez, Flared Sharara & Dupatta', 3450, 4200, 'বেস্টসেলার', 'Bestseller', './images/fashion/saree-5.jpg'],
+  ['salwar-kurti', 'রয়্যাল সিলভার-গ্রে এমব্রয়ডারি লেহেঙ্গা সেট', 'Royal Silver-Grey Embroidered Lehenga', 'র-সিল্ক ও জারদৌসি', 'Raw Silk & Zardozi', 'বিয়ে ও রিসেপশনের জন্য রাজকীয় হ্যান্ড-এমব্রয়ডারি', 'Intricate Zardozi & Sequin Couture Party Ensemble', 6900, 8400, 'রয়্যাল লাক্সারি', 'Luxury', './images/fashion/kurti-5.jpg'],
+  ['salwar-kurti', 'এমেরাল্ড রানওয়ে ডিজাইনার পার্টি গাউন', 'Emerald Runway Designer Gown', 'জর্জেট ও গোল্ডেন জরি', 'Georgette & Zari', 'ফ্যাশন উইক স্টাইলে গোল্ডেন ফ্লোরাল এমব্রয়ডারি গাউন', 'Runway-Inspired Emerald Gold-Embroidered Gown', 5800, 7100, 'রানওয়ে হিট', 'Runway Hit', './images/fashion/kurti-6.jpg'],
+  ['salwar-kurti', 'পিঙ্ক ও অলিভ ফেস্টিভ লেহেঙ্গা-কুর্তি সেট', 'Pink & Olive Festive Lehenga Set', 'ব্যানারসি ও নেট ওড়না', 'Silk & Net Dupatta', 'ময়ূর নকশা ও সোনালি পাড়ের উৎসবমুখর পার্টি সেট', 'Peacock-Motif Artisan Embroidery with Organza Veil', 5400, 6600, 'ফেস্টিভ', 'Festive', './images/fashion/kurti-3.jpg'],
+  ['salwar-kurti', 'ক্রিমসন রেড ফ্লোর-টাচ ইভিনিং গাউন', 'Crimson Red Floor-Touch Gown', 'প্রিমিয়াম স্যাটিন সিল্ক', 'Premium Satin Silk', 'পার্টি ও ডিনার নাইটের জন্য ফ্লোয়ি রেড লং গাউন', 'Flowy Full-Flare Crimson Evening Satin Gown', 3950, 4850, 'পার্টি হিট', 'Party Hit', './images/fashion/kurti-1.jpg'],
+  ['salwar-kurti', 'ডিপ মেরুন কর্ডুরয় লং ফ্লেয়ার্ড কুর্তি', 'Deep Maroon Corduroy Long Kurti', 'সফট কটন কর্ডুরয়', 'Soft Cotton Corduroy', 'অফিস, ভার্সিটি ও ক্যাজুয়াল লুকের স্মার্ট লং কুর্তি', 'Structured Button-Front Modest Midi Kurti', 1850, 2300, 'অফিস চিক', 'Office Chic', './images/fashion/abaya-2.jpg'],
+  ['salwar-kurti', 'পাকিস্তানি অরিজিনাল লন থ্রি-পিস (মিন্ট)', 'Pakistani Original Lawn 3-Piece', 'অরিজিনাল সুইস লন', 'Original Swiss Lawn', 'গরমে সুপার কমফোর্ট প্রিমিয়াম লন ও শিফন ওড়না', 'Breathable Swiss Lawn Kameez & Chiffon Dupatta', 2850, 3500, 'জনপ্রিয়', 'Popular', './images/fashion/saree-5.jpg'],
+  ['salwar-kurti', 'সামার ফ্লোরাল এলিগ্যান্ট মিডি ড্রেস', 'Summer Floral Elegant Midi Dress', 'সফট জর্জেট ক্রেপ', 'Soft Georgette Crepe', 'আধুনিক ওয়েস্টার্ন-বুটিক ফিউশন সামার ড্রেস', 'Breezy Boutique-Cut Contemporary Fusion Dress', 2150, 2650, 'ট্রেন্ডিং', 'Trending', './images/fashion/kurti-2.jpg'],
+  ['salwar-kurti', 'রানি পিঙ্ক গোল্ডেন ট্যাসেল গাউন স্কার্ট', 'Rani Pink Gold Tassel Festive Skirt', 'হ্যান্ডলুম সিল্ক ও জরি', 'Handloom Silk & Zari', 'ফিউশন কুর্তি ও টপসের সাথে পরার উৎসবমুখর স্কার্ট', 'Embroidered Festive Flared Skirt with Tassels', 2650, 3250, 'নতুন ২০২৭', '2027 New', './images/fashion/saree-2.jpg'],
+  ['salwar-kurti', 'বাটিক প্রিন্ট ডিজাইনার কোটি কুর্তি', 'Batik Print Designer Koti Kurti', 'হ্যান্ড-ডাই কটন বাটিক', 'Hand-Dyed Batik', 'ইনার কুর্তি ও ফ্রন্ট-ওপেন ডিজাইনার কোটি ২-পিস', 'Artisanal Earth-Tone Batik Overlay 2-Piece Set', 1950, 2450, 'আর্টিসান', 'Artisan', './images/fashion/abaya-4.jpg'],
+  ['salwar-kurti', 'ব্রাইডাল সিলভার-পিঙ্ক জারদৌসি থ্রি-পিস', 'Bridal Silver-Pink Zardozi 3-Piece', 'টিস্যু সিল্ক ও জারদৌসি', 'Tissue Silk Zardozi', 'আকদ ও বিয়ের দাওয়াতের জন্য এক্সক্লুসিভ ডিজাইনার সেট', 'Hand-Embellished Pastel Bridal Party 3-Piece', 6400, 7800, 'এক্সক্লুসিভ', 'Exclusive', './images/fashion/kurti-5.jpg'],
+  ['salwar-kurti', 'প্যাস্টেল আনারকলি ও অর্গানজা ওড়না সেট', 'Pastel Anarkali & Organza Set', 'পিওর কটন অর্গানজা', 'Cotton & Organza', 'হালকা ও আরামদায়ক ঘেরওয়ালা আনারকলি থ্রি-পিস', 'Flared Pastel Anarkali with Zari Organza Dupatta', 3250, 3950, 'হট পিক', 'Hot Pick', './images/fashion/saree-5.jpg'],
+  ['salwar-kurti', 'রয়েল অলিভ ও গোল্ডেন পার্টি আনারকলি', 'Royal Olive & Gold Party Anarkali', 'সিল্ক জর্জেট', 'Silk Georgette', 'নিখুঁত কারচুপি কাজ ও ম্যাচিং পালাজ্জো-ওড়না', 'Rich Olive Embroidered Anarkali with Palazzo', 4650, 5600, 'প্রিমিয়াম', 'Premium', './images/fashion/kurti-3.jpg'],
+  ['salwar-kurti', 'রুবী রেড ম্যাক্সি গাউন (পার্টি এডিশন)', 'Ruby Red Maxi Gown (Party Ed.)', 'ক্রিম্পড সিল্ক স্যাটিন', 'Silky Satin Blend', 'বিশেষ সন্ধ্যার জন্য ফ্লোয়ি রুবী রেড ম্যাক্সি গাউন', 'Statement Ruby Red Full-Length Party Gown', 3750, 4550, 'বেস্টসেলার', 'Bestseller', './images/fashion/kurti-1.jpg'],
 
   // ---- HIJAB & ABAYA (11) ----
-  ['hijab-abaya', 'দুবাই চেরি অরিজিনাল প্রিমিয়াম আবায়া', 'Original Dubai Cherry Abaya', 'অরিজিনাল দুবাই চেরি কাপড়ে পার্ল ও স্টোন কাজ', 'Authentic Dubai Cherry Fabric with Pearl Trim', 2650, 3300, 'বেস্টসেলার', 'Bestseller'],
-  ['hijab-abaya', 'জর্জেট স্টোন-ওয়ার্ক পার্টি বোরকা সেট', 'Georgette Stone-Work Party Borka', 'ম্যাচিং হিজাব ও কোটিসহ ২-পার্ট পার্টি বোরকা', '2-Part Party Borka with Matching Hijab', 3450, 4200, 'পার্টি স্পেশাল', 'Party'],
-  ['hijab-abaya', 'বাটারফ্লাই কাফতান মডেস্ট আবায়া', 'Butterfly Kaftan Modest Abaya', 'প্রশস্ত ঘের ও ফ্লোয়ি সিলুয়েটের আরামদায়ক আবায়া', 'Flowy Wide-Drape Modest Kaftan Abaya', 2350, 2900, 'জনপ্রিয়', 'Popular'],
-  ['hijab-abaya', 'প্রিমিয়াম মালয়েশিয়ান শিফন হিজাব (৩-পিস)', 'Malaysian Chiffon Hijab Pack (3)', 'সফট নন-স্লিপ শিফন হিজাবের ৩টি প্যাস্টেল শেড', '3 Soft Non-Slip Pastel Chiffon Hijabs', 990, 1300, 'কম্বো অফার', 'Combo'],
-  ['hijab-abaya', 'পিন-ফ্রি রেডি ইনস্ট্যান্ট হিজাব', 'Pin-Free Ready Instant Hijab', '১ মিনিটে পরা যায় — অফিস ও ভ্রমণের সেরা সঙ্গী', 'Wear in 10 Seconds — Travel & Office Friendly', 550, 720, 'স্মার্ট পিক', 'Smart Pick'],
-  ['hijab-abaya', 'মদিনা সিল্ক প্রিমিয়াম লং হিজাব', 'Medina Silk Premium Long Hijab', 'কুঁচকায় না ও সারাদিন আরামদায়ক মদিনা সিল্ক', 'Wrinkle-Free Breathable Medina Silk Hijab', 620, 800, 'টপ রেটেড', 'Top Rated'],
-  ['hijab-abaya', 'ফ্রন্ট-ওপেন কিমোনো শেরওয়ানি আবায়া', 'Front-Open Kimono Abaya', 'ইনার গাউন, বেল্ট ও ওপেন কোটিসহ ৩-পিস সেট', '3-Piece Set with Inner Dress, Belt & Kimono', 3150, 3850, 'প্রিমিয়াম', 'Premium'],
-  ['hijab-abaya', 'এমব্রয়ডারি সফট নোজ-পিস নিকাব সেট', 'Embroidered Soft Niqab & Hijab', 'ব্রেথেবল জর্জেট ফ্যাব্রিকে আরামদায়ক ৩-লেয়ার নিকাব', 'Breathable 3-Layer Georgette Niqab Set', 780, 980, 'আরামদায়ক', 'Comfort'],
-  ['hijab-abaya', 'কটন টিউব আন্ডার-ক্যাপ ও ম্যাগনেট পিন বক্স', 'Cotton Undercap & Magnet Pin Box', '৪টি সফট ক্যাপ + ৬টি নো-স্ন্যাগ ম্যাগনেটিক পিন', '4 Soft Undercaps + 6 Snag-Free Magnet Pins', 490, 650, 'আবশ্যক', 'Essential'],
-  ['hijab-abaya', 'ডাবল-লেয়ার ইসলামিক লং খিমার সেট', 'Double-Layer Long Khimar Set', 'সম্পূর্ণ পর্দা ও নামাজের উপযোগী ফ্লোয়ি খিমার', 'Full-Coverage Flowy Prayer & Modest Khimar', 1950, 2450, 'মডেস্ট', 'Modest'],
-  ['hijab-abaya', 'ডাস্টি রোজ পার্ল-ওয়ার্ক ফ্রক আবায়া', 'Dusty Rose Pearl-Work Frock Abaya', 'কুঁচিযুক্ত ফ্লেয়ারড ডাস্টি রোজ পার্টি আবায়া', 'Pleated Flared Dusty Rose Pearl Abaya', 2890, 3550, 'ট্রেন্ডিং', 'Trending'],
+  ['hijab-abaya', 'রয়্যাল নেভি প্রিমিয়াম শিফন ও স্টোন হিজাব', 'Royal Navy Premium Stone Hijab', 'মালয়েশিয়ান প্রিমিয়াম কটন-শিফন', 'Malaysian Chiffon', 'প্যারিস রানওয়ে স্টাইলের নন-স্লিপ পার্ল বর্ডার হিজাব', 'Runway-Inspired Breathable Non-Slip Designer Hijab', 890, 1150, 'বেস্টসেলার', 'Bestseller', './images/fashion/abaya-1.jpg'],
+  ['hijab-abaya', 'ফ্রন্ট-ওপেন বাটিক কিমোনো আবায়া সেট', 'Front-Open Batik Kimono Abaya', 'দুবাই চেরি + বাটিক কোটি', 'Dubai Cherry + Batik', 'ব্ল্যাক ইনার, বেল্ট ও ডিজাইনার কোটিসহ ৩-পিস আবায়া', '3-Piece Modest Set with Black Inner & Designer Kimono', 2950, 3650, 'প্রিমিয়াম', 'Premium', './images/fashion/abaya-4.jpg'],
+  ['hijab-abaya', 'বুরগান্ডি ভেলভেট-টাচ মডেস্ট ফ্রক আবায়া', 'Burgundy Modest Pleated Frock Abaya', 'সফট দুবাই নিদা ও কটন', 'Soft Dubai Nida', 'কুঁচিযুক্ত ফ্লেয়ারড বুরগান্ডি মডেস্ট লং আবায়া', 'Flowy Pleated Burgundy Modest Long Dress Abaya', 2450, 3050, 'ট্রেন্ডিং', 'Trending', './images/fashion/abaya-2.jpg'],
+  ['hijab-abaya', 'প্যাস্টেল মিন্ট পার্টি কাফতান আবায়া', 'Pastel Mint Party Kaftan Abaya', 'শিয়ার অর্গানজা + ইনার', 'Organza + Inner', 'ঈদ ও দাওয়াতের জন্য মিন্ট এমব্রয়ডারি পার্টি আবায়া', 'Festive Mint Embroidered Modest Kaftan Abaya', 3350, 4100, 'ফেস্টিভ', 'Festive', './images/fashion/saree-5.jpg'],
+  ['hijab-abaya', 'মদিনা সিল্ক প্রিমিয়াম লং হিজাব (৩ প্যাক)', 'Medina Silk Long Hijab (3-Pack)', 'অরিজিনাল মদিনা সিল্ক', 'Original Medina Silk', 'কুঁচকায় না ও সারাদিন আরামদায়ক ৩টি ক্লাসিক রঙ', 'Wrinkle-Free Breathable 3-Piece Luxury Hijab Pack', 1150, 1450, 'কম্বো অফার', 'Combo', './images/fashion/abaya-1.jpg'],
+  ['hijab-abaya', 'অরিজিনাল দুবাই চেরি ফ্রন্ট-ওপেন আবায়া', 'Original Dubai Cherry Open Abaya', 'অরিজিনাল দুবাই চেরি', 'Original Dubai Cherry', 'গোল্ডেন হিজাব ও ম্যাচিং ইনারসহ কমপ্লিট মডেস্ট সেট', 'Authentic Dubai Cherry Fabric with Matching Scarf', 2750, 3400, 'টপ রেটেড', 'Top Rated', './images/fashion/abaya-4.jpg'],
+  ['hijab-abaya', 'মেরুন বাটন-ডাউন অফিস মডেস্ট আবায়া', 'Maroon Button-Down Office Abaya', 'ব্রেথেবল লিনেন কটন', 'Breathable Linen', 'ভার্সিটি ও অফিসের জন্য স্মার্ট ফুল-স্লিভ আবায়া', 'Smart Tailored Modest Abaya for Work & Campus', 2250, 2800, 'অফিস লুক', 'Office Pick', './images/fashion/abaya-2.jpg'],
+  ['hijab-abaya', 'মিডনাইট ব্লু পার্ল-বর্ডার পার্টি হিজাব', 'Midnight Blue Pearl-Border Hijab', 'জর্জেট শিফন', 'Georgette Chiffon', 'পার্টি ও বিয়ের দাওয়াতের জন্য গ্ল্যামারাস পার্ল হিজাব', 'Shimmering Pearl-Trimmed Evening Chiffon Hijab', 750, 950, 'পার্টি লুক', 'Party Chic', './images/fashion/abaya-1.jpg'],
+  ['hijab-abaya', 'ডাবল-লেয়ার ইসলামিক লং খিমার সেট', 'Double-Layer Long Khimar Set', 'অরিজিনাল চেরি জর্জেট', 'Cherry Georgette', 'সম্পূর্ণ পর্দা ও নামাজের জন্য ফ্লোয়ি লং খিমার', 'Full-Coverage Breathable 2-Layer Modest Khimar', 1950, 2450, 'মডেস্ট', 'Modest', './images/fashion/abaya-4.jpg'],
+  ['hijab-abaya', 'বাটারফ্লাই কাফতান ডেইলি বোরকা সেট', 'Butterfly Kaftan Daily Borka', 'সফট জর্জেট নিদা', 'Soft Georgette Nida', 'প্রশস্ত ঘের ও ম্যাচিং নিকাব-হিজাবসহ ডেইলি বোরকা', 'Wide-Drape Butterfly Cut with Matching Hijab', 2350, 2900, 'জনপ্রিয়', 'Popular', './images/fashion/abaya-2.jpg'],
+  ['hijab-abaya', 'মাস্টার্ড গোল্ড ইনস্ট্যান্ট স্কার্ফ ও ক্যাপ', 'Mustard Gold Instant Scarf Combo', 'কটন ভয়েল ও জর্জেট', 'Cotton Voile', '১ মিনিটে পরা যায় — ম্যাগনেটিক পিন ও ক্যাপসহ', 'Pin-Free Ready Hijab with Matching Undercap', 680, 880, 'স্মার্ট পিক', 'Smart Pick', './images/fashion/abaya-4.jpg'],
 
   // ---- BAGS & JEWELRY (11) ----
-  ['bags-jewelry', 'প্রিমিয়াম ভগান লেদার টোট হ্যান্ডব্যাগ', 'Premium Vegan Leather Tote Bag', 'ল্যাপটপ ও প্রতিদিনের জিনিস রাখার স্মার্ট লেডিস ব্যাগ', 'Spacious Structured Everyday & Office Tote', 2250, 2850, 'বেস্টসেলার', 'Bestseller'],
-  ['bags-jewelry', 'গোল্ডেন পার্ল পার্টি ক্লাচ ব্যাগ', 'Golden Pearl Party Clutch Bag', 'বিয়ে ও পার্টির জন্য চেইন-স্ট্র্যাপ ডিজাইনার ক্লাচ', 'Bridal & Evening Chain-Strap Pearl Clutch', 1650, 2100, 'পার্টি লুক', 'Party Chic'],
-  ['bags-jewelry', 'মুক্তার নেকলেস ও ঝুমকা কানের দুল সেট', 'Pearl Necklace & Jhumka Set', 'আসল ফ্রেশওয়াটার পার্ল লুকের অভিজাত গহনা সেট', 'Elegant Freshwater-Style Pearl Jewelry Set', 1450, 1850, 'এলিগ্যান্ট', 'Elegant'],
-  ['bags-jewelry', 'অক্সিডাইজড সিলভার বোহো গহনা সেট', 'Oxidized Silver Boho Jewelry Set', 'শাড়ি ও কুর্তির সাথে দারুণ মানানসই ট্রাইবাল চোকার', 'Artisan Tribal Choker & Matching Earrings', 890, 1150, 'ট্রেন্ডিং', 'Trending'],
-  ['bags-jewelry', 'গোল্ড-প্লেটেড কুন্দন চুড়ি সেট (৬ পিস)', 'Gold-Plated Kundan Bangle Set (6)', 'স্টোন বসানো রঙ-টেকসই গোল্ড প্লেটেড চুড়ি', 'Tarnish-Resistant Stone-Studded Bangles', 1250, 1600, 'ফেস্টিভ', 'Festive'],
-  ['bags-jewelry', 'রয়্যাল ব্রাইডাল কুন্দন চোকার সেট', 'Royal Bridal Kundan Choker Set', 'চোকার, কানের দুল ও টিকলিসহ সম্পূর্ণ ব্রাইডাল সেট', 'Complete Choker, Earrings & Maang Tikka Set', 3650, 4500, 'ব্রাইডাল', 'Bridal'],
-  ['bags-jewelry', 'মিনি ক্রসবডি রোজ-গোল্ড শোল্ডার ব্যাগ', 'Mini Crossbody Shoulder Bag', 'হালকা ও স্টাইলিশ চেইন-স্ট্র্যাপ ডেইলি স্লিং ব্যাগ', 'Compact Quilted Chain-Strap Sling Bag', 1490, 1900, 'হট পিক', 'Hot Pick'],
-  ['bags-jewelry', 'ক্যাট-আই UV400 ডিজাইনার সানগ্লাস', 'Cat-Eye UV400 Designer Sunglasses', 'পোলারাইজড রোজ-টিন্ট লেন্স ও প্রিমিয়াম কেস', 'Polarized Rose-Tint Lenses with Hard Case', 950, 1250, 'সামার হিট', 'Summer Hit'],
-  ['bags-jewelry', 'রোজ ভ্যানিলা লাক্সারি বডি মিস্ট ও পারফিউম', 'Rose Vanilla Luxury Eau de Parfum', 'দীর্ঘস্থায়ী ১২ ঘণ্টার মিষ্টি ফ্লোরাল সুবাস (100ml)', '12-Hour Long-Lasting Floral Fragrance (100ml)', 1590, 1990, 'সিগনেচার', 'Signature'],
-  ['bags-jewelry', 'ক্রিস্টাল ডায়াল রোজ-গোল্ড লেডিস ঘড়ি', 'Crystal Dial Rose-Gold Ladies Watch', 'মেশ-স্ট্র্যাপ ওয়াটার-রেজিস্ট্যান্ট ডিজাইনার ঘড়ি', 'Mesh-Strap Water-Resistant Dress Watch', 2450, 3100, 'গিফট চয়েস', 'Gift Pick'],
-  ['bags-jewelry', 'প্রিমিয়াম ভেলভেট জুয়েলারি ও হেয়ার-ক্লিপ বক্স', 'Velvet Jewelry & Hair-Clip Organizer', 'ভ্রমণ উপযোগী ট্রাভেল অর্গানাইজার + ৬টি পার্ল ক্লিপ', 'Travel Organizer Box + 6 Pearl Hair Clips', 1150, 1450, 'কম্বো গিফট', 'Gift Box'],
+  ['bags-jewelry', 'কোরাল রেড লাক্সারি লেদার টোট হ্যান্ডব্যাগ', 'Coral Red Structured Leather Handbag', 'প্রিমিয়াম ভগান লেদার', 'Premium Vegan Leather', 'মেটাল লক ও শোল্ডার স্ট্র্যাপসহ আইকনিক লাক্সারি ব্যাগ', 'Structured Top-Handle Designer Bag with Clasp Lock', 2850, 3550, 'বেস্টসেলার', 'Bestseller', './images/fashion/bags-1.jpg'],
+  ['bags-jewelry', 'ব্ল্যাক কুইল্টেড গোল্ড-চেইন ক্রসবডি ব্যাগ', 'Black Quilted Gold-Chain Crossbody', 'শেভরন কুইল্টেড লেদার', 'Chevron Quilted Leather', 'পার্টি ও ক্যাজুয়াল লুকের জন্য গোল্ড-চেইন স্লিং ব্যাগ', 'Timeless Quilted Leather Crossbody with Gold Chain', 2450, 3100, 'হট পিক', 'Hot Pick', './images/fashion/bags-3.jpg'],
+  ['bags-jewelry', 'হ্যান্ড-বিডেড ডিজাইনার পার্টি ক্লাচ ব্যাগ', 'Hand-Beaded Designer Party Clutch', 'আর্টিসান বিডস ও ফেব্রিক', 'Artisan Beaded Clutch', 'শাড়ি ও ওয়েস্টার্ন ড্রেসের সাথে দারুণ মানানসই ক্লাচ', 'Intricately Beaded Statement Evening Clutch Bag', 1650, 2100, 'পার্টি লুক', 'Party Chic', './images/fashion/bags-2.jpg'],
+  ['bags-jewelry', 'গোল্ডেন ক্রিসেন্ট ও ক্রিস্টাল লেয়ার্ড নেকলেস', 'Gold Crescent & Crystal Layered Necklace', '১৮কে গোল্ড-প্লেটেড', '18K Gold-Plated', 'নন-টার্নিশ ডাবল-লেয়ার ক্রিস্টাল ও চাঁদ পেন্ডেন্ট', 'Tarnish-Free Dual-Layer Gemstone & Crescent Pendant', 1450, 1850, 'ট্রেন্ডিং', 'Trending', './images/fashion/jewelry-1.jpg'],
+  ['bags-jewelry', 'রয়্যাল ট্র্যাডিশনাল গোল্ড-প্লেটেড সীতাহার', 'Royal Traditional Gold-Plated Necklace', 'অ্যান্টিক গোল্ড-প্লেটেড', 'Antique Gold-Plated', 'বিয়ে ও গায়ে হলুদের জন্য ঐতিহ্যবাহী কারুকাজের গহনা', 'Heritage Handcrafted Festive Bridal Necklace', 3250, 4100, 'ব্রাইডাল', 'Bridal', './images/fashion/jewelry-2.jpg'],
+  ['bags-jewelry', 'মিনিমালিস্ট গোল্ডেন ঝালর লং চেইন হার', 'Minimalist Golden Drop Chain Necklace', 'গোল্ড-প্লেটেড ব্রাস', 'Gold-Plated Brass', 'শাড়ি ও থ্রি-পিসের সাথে প্রতিদিনের আভিজাত্য', 'Delicate Gold-Drop Handcrafted Everyday Necklace', 1850, 2350, 'এলিগ্যান্ট', 'Elegant', './images/fashion/jewelry-3.jpg'],
+  ['bags-jewelry', 'ল্যাব্রাডোরাইট জেমস্টোন গোল্ড পেন্ডেন্ট', 'Labradorite Gemstone Gold Pendant', 'ন্যাচারাল স্টোন + গোল্ড', 'Natural Gemstone', 'হাতে পেঁচানো গোল্ড ওয়্যার ও প্রাকৃতিক রত্নপাথর', 'Artisan Wire-Wrapped Natural Gemstone Pendant', 1290, 1650, 'আর্টিসান', 'Artisan', './images/fashion/jewelry-4.jpg'],
+  ['bags-jewelry', 'রোজ পিচ লাক্সারি অ-ডি-পারফিউম (100ml)', 'Rose Peach Luxury Eau de Parfum', 'ফ্রেঞ্চ ফ্লোরাল অয়েল', 'French Floral EDP', '১২ ঘণ্টা স্থায়ী মিষ্টি ফ্লোরাল ও ভ্যানিলা সুবাস', '12-Hour Long-Lasting Floral & Amber Eau de Parfum', 2150, 2700, 'সিগনেচার', 'Signature', './images/fashion/perfume-1.jpg'],
+  ['bags-jewelry', 'মিনিমালিস্ট রোজ-গোল্ড লেডিস রিস্টওয়াচ', 'Minimalist Rose-Gold Ladies Watch', 'রোজ-গোল্ড + লেদার স্ট্র্যাপ', 'Rose-Gold + Leather', 'ক্লিন হোয়াইট ডায়াল ও সফট টাউপ লেদার স্ট্র্যাপ ঘড়ি', 'Ultra-Slim Rose-Gold Case with Soft Leather Strap', 2450, 3100, 'গিফট চয়েস', 'Gift Pick', './images/fashion/watch-1.jpg'],
+  ['bags-jewelry', 'রোজ-গোল্ড UV400 ডিজাইনার সানগ্লাস', 'Rose-Gold UV400 Designer Sunglasses', 'পোলারাইজড UV400 লেন্স', 'Polarized UV400', 'রোদ ও ভ্রমণের জন্য স্টাইলিশ অ্যাভিয়েটর সানগ্লাস', 'UV400 Glare-Protection Boutique Sunglasses + Case', 1150, 1490, 'সামার হিট', 'Summer Hit', './images/fashion/sunglasses-1.jpg'],
+  ['bags-jewelry', 'ব্রাইডাল কুন্দন টিকলি ও ঝুমকা গহনা সেট', 'Bridal Kundan Tikli & Jhumka Set', 'কুন্দন ও পার্ল স্টোন', 'Kundan & Pearl', 'বিয়ে ও উৎসবের জন্য সম্পূর্ণ কুন্দন টিকলি-দুল সেট', 'Complete Festive Kundan Maang Tikka & Earrings', 2650, 3300, 'ফেস্টিভ', 'Festive', './images/fashion/kurti-4.jpg'],
 ];
 
 export const fashionHouseProducts = FASHION_RAW.map((item, idx) => {
-  const [category, nameBn, nameEn, tagBn, tagEn, price, originalPrice, badgeBn, badgeEn] = item;
-  const imgMap = NICHE_CONFIG.fashion.fallbackImages;
+  const [category, nameBn, nameEn, fabricBn, fabricEn, tagBn, tagEn, price, originalPrice, badgeBn, badgeEn, image] = item;
   const rating = Number((4.7 + ((idx * 5) % 4) * 0.08).toFixed(1));
-  const reviewCount = 38 + ((idx * 31) % 190);
-  const stock = 8 + ((idx * 7) % 28);
+  const reviewCount = 42 + ((idx * 31) % 210);
+  const stock = 8 + ((idx * 7) % 26);
+  const sizes =
+    category === 'saree'
+      ? ['১২ হাত + ব্লাউজ']
+      : category === 'bags-jewelry'
+        ? ['স্ট্যান্ডার্ড']
+        : ['S', 'M', 'L', 'XL'];
+
   return {
     id: `fash-${String(idx + 1).padStart(2, '0')}`,
     category,
@@ -314,45 +531,54 @@ export const fashionHouseProducts = FASHION_RAW.map((item, idx) => {
     rating: Math.min(5.0, rating),
     reviewCount,
     stock,
-    image: imgMap[category],
+    image,
     badge: { bn: badgeBn, en: badgeEn },
-    tags: ['fashion', 'women', category, 'akash-fashion-house', '2027'],
+    tags: ['fashion', 'women', category, fabricBn, fabricEn, 'akash-fashion-house'],
+    fashionMeta: {
+      fabricBn,
+      fabricEn,
+      sizes,
+      fit: category === 'saree' ? 'Full 12 Haat + Unstitched Blouse' : 'Tailored Boutique Fit',
+    },
     colors: [
-      { id: 'rose', name: { bn: 'ডাস্টি রোজ', en: 'Dusty Rose' }, hex: '#E11D48' },
+      { id: 'signature', name: { bn: 'ছবির অরিজিনাল শেড', en: 'As Shown (Original)' }, hex: '#E11D48' },
       { id: 'maroon', name: { bn: 'রয়্যাল মেরুন', en: 'Royal Maroon' }, hex: '#881337' },
-      { id: 'champagne', name: { bn: 'শ্যাম্পেইন গোল্ড', en: 'Champagne Gold' }, hex: '#D97706' },
+      { id: 'gold', name: { bn: 'শ্যাম্পেইন গোল্ড', en: 'Champagne Gold' }, hex: '#D97706' },
     ],
     name: { bn: nameBn, en: nameEn },
-    tagline: { bn: tagBn, en: tagEn },
+    tagline: {
+      bn: `${fabricBn} • ${tagBn}`,
+      en: `${fabricEn} • ${tagEn}`,
+    },
     description: {
-      bn: `${nameBn} — ${tagBn}। আকাশ ফ্যাশন হাউসের এক্সক্লুসিভ ২০২৭ কালেকশন। নিখুঁত ফিনিশিং, আরামদায়ক প্রিমিয়াম ফ্যাব্রিক ও ৭ দিনের সহজ এক্সচেঞ্জ গ্যারান্টিসহ সারাদেশে হোম ডেলিভারি।`,
-      en: `${nameEn} — ${tagEn}. Exclusive 2027 arrival at Akash Fashion House featuring fine craftsmanship, skin-friendly premium fabrics, and 7-day easy size/color exchange.`,
+      bn: `${nameBn} (${fabricBn}) — ${tagBn}। আকাশ ফ্যাশন হাউসের এক্সক্লুসিভ ২০২৭ কালেকশন। ডেলিভারি ম্যানের সামনে কাপড় ও কালার যাচাই করে নেওয়ার সুবিধা এবং ৭ দিনের সহজ সাইজ এক্সচেঞ্জ গ্যারান্টি।`,
+      en: `${nameEn} (${fabricEn}) — ${tagEn}. Exclusive 2027 arrival at Akash Fashion House with open-box doorstep check and 7-day easy size/color exchange.`,
     },
     highlights: {
       bn: [
-        '১০০% কোয়ালিটি চেকড প্রিমিয়াম ফ্যাব্রিক ও ফিনিশিং',
-        'ছবির সাথে হুবহু মিল ও ৭ দিনের সহজ এক্সচেঞ্জ গ্যারান্টি',
-        'ডেলিভারি ম্যানের সামনে চেক করে ক্যাশ অন ডেলিভারি সুবিধা',
+        `ফেব্রিক / ম্যাটেরিয়াল: ${fabricBn} (১০০% রঙপাকা গ্যারান্টি)`,
+        `উপলব্ধ সাইজ: ${sizes.join(', ')}`,
+        'ডেলিভারি ম্যানের সামনে চেক করে ক্যাশ অন ডেলিভারি + ৭ দিনে সহজ এক্সচেঞ্জ',
       ],
       en: [
-        '100% Quality-Checked Premium Fabric & Finishing',
-        'True-to-Photo Guarantee + 7-Day Easy Exchange',
-        'Open-Box Verification & Cash on Delivery Nationwide',
+        `Fabric / Material: ${fabricEn} (100% Colorfast)`,
+        `Available Sizes: ${sizes.join(', ')}`,
+        'Open-Box Doorstep Verification + 7-Day Easy Size Exchange',
       ],
     },
     specs: [
-      { label: { bn: 'সাইজ', en: 'Sizes' }, value: category === 'saree' ? '12 Haat + Blouse' : 'S / M / L / XL / Free' },
-      { label: { bn: 'কালেকশন', en: 'Collection' }, value: 'Akash Fashion 2027' },
-      { label: { bn: 'এক্সচেঞ্জ', en: 'Exchange' }, value: '7 Days Easy Return' },
-      { label: { bn: 'ডেলিভারি', en: 'Shipping' }, value: '24-48h Home Delivery' },
+      { label: { bn: 'ফেব্রিক', en: 'Fabric' }, value: fabricBn },
+      { label: { bn: 'সাইজ', en: 'Sizes' }, value: sizes.join(' / ') },
+      { label: { bn: 'চেক সুবিধা', en: 'Delivery Check' }, value: 'Open-Box Verified' },
+      { label: { bn: 'এক্সচেঞ্জ', en: 'Exchange' }, value: '7 Days Easy Swap' },
     ],
     reviews: [
       {
-        user: idx % 2 === 0 ? 'নুসরাত জাহান' : 'ফারজানা আক্তার',
+        user: idx % 2 === 0 ? 'নুসরাত জাহান (ধানমন্ডি)' : 'ফারজানা আক্তার (উত্তরা)',
         date: '2026-12-21',
         comment: {
-          bn: 'কাপড়ের মান ও কালার ছবির চেয়েও সুন্দর হয়েছে! প্যাকেজিংও খুব প্রিমিয়াম ছিল।',
-          en: 'The fabric quality and shade look even better in person! Super neat packaging.',
+          bn: 'ছবির সাথে হুবহু মিল পেয়েছি! কাপড়ের মান ও ফিনিশিং একদম বুটিক লেভেলের। ডেলিভারি ম্যানের সামনে চেক করে নিয়েছি।',
+          en: '100% identical to the photo! Boutique-grade fabric & stitching—checked right at doorstep.',
         },
       },
     ],

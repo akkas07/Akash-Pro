@@ -1,13 +1,18 @@
 import React, { useState } from 'react';
-import { Check, Eye, Heart, ShieldCheck, ShoppingBag, Star } from 'lucide-react';
+import { BookOpen, Check, Eye, Heart, ShieldCheck, ShoppingBag, Star } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import BookCover3D from './BookCover3D';
 
 export default function ProductCard({ product }) {
-  const { lang, t, themeConfig, addToCart, wishlist, toggleWishlist, setActiveProduct, getCategoryLabel } = useStore();
+  const { lang, t, themeConfig, addToCart, wishlist, toggleWishlist, setActiveProduct, getCategoryLabel, activeShopConfig } = useStore();
   const [justAdded, setJustAdded] = useState(false);
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] || null);
+  const [selectedSize, setSelectedSize] = useState(product.fashionMeta?.sizes?.[0] || null);
   const [isSelectedFlash, setIsSelectedFlash] = useState(false);
+  const isBook = Boolean(product.bookMeta);
+  const isFashion = Boolean(product.fashionMeta);
+  const addLabel = activeShopConfig?.addBtnLabel?.[lang] || t.catalog.addToCart;
 
   const isWishlisted = wishlist.includes(product.id);
   const savePercent = product.originalPrice
@@ -44,12 +49,16 @@ export default function ProductCard({ product }) {
         }`}
       >
         <div className="relative sm:w-44 md:w-48 aspect-square sm:aspect-auto bg-brand-soft overflow-hidden shrink-0">
-          <img
-            src={product.image}
-            alt={product.name[lang]}
-            loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500"
-          />
+          {isBook ? (
+            <BookCover3D product={product} lang={lang} size="card" />
+          ) : (
+            <img
+              src={product.image}
+              alt={product.name[lang]}
+              loading="lazy"
+              className={`w-full h-full object-cover ${isFashion ? 'object-top' : ''} group-hover:scale-106 transition-transform duration-500`}
+            />
+          )}
           {themeConfig.showBadges && savePercent > 0 && (
             <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-brand text-white text-[10px] font-extrabold">
               {t.catalog.saveBadge.replace('{percent}', savePercent)}
@@ -143,16 +152,20 @@ export default function ProductCard({ product }) {
 
       {/* Product Media Stage */}
       <div
-        className={`relative aspect-square overflow-hidden ${
+        className={`relative ${isFashion ? 'aspect-[4/5]' : 'aspect-square'} overflow-hidden ${
           isEditorial ? 'm-0' : 'm-2.5 mb-0 rounded-2xl'
         } ${isDark ? 'bg-slate-900' : 'bg-brand-soft'}`}
       >
-        <img
-          src={product.image}
-          alt={product.name[lang]}
-          loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
-        />
+        {isBook ? (
+          <BookCover3D product={product} lang={lang} size="card" />
+        ) : (
+          <img
+            src={product.image}
+            alt={product.name[lang]}
+            loading="lazy"
+            className={`w-full h-full object-cover ${isFashion ? 'object-top' : ''} group-hover:scale-108 transition-transform duration-500 ease-out`}
+          />
+        )}
 
         {/* Top Badges */}
         {themeConfig.showBadges && (
@@ -213,8 +226,20 @@ export default function ProductCard({ product }) {
         )}
         {product.stock > 6 && !isEditorial && (
           <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-emerald-50/95 border border-emerald-200/80 text-emerald-700 text-[10px] font-extrabold inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
-            <ShieldCheck className="w-3 h-3" />
-            <span>{lang === 'bn' ? 'সেফ COD রেডি' : 'Safe COD Ready'}</span>
+            {isBook ? <BookOpen className="w-3 h-3" /> : <ShieldCheck className="w-3 h-3" />}
+            <span>
+              {isBook
+                ? lang === 'bn'
+                  ? 'অরিজিনাল প্রিন্ট'
+                  : 'Original Print'
+                : isFashion
+                  ? lang === 'bn'
+                    ? 'চেক করে ডেলিভারি'
+                    : 'Open-Box COD'
+                  : lang === 'bn'
+                    ? 'সেফ COD রেডি'
+                    : 'Safe COD Ready'}
+            </span>
           </div>
         )}
         {product.stock === 0 && (
@@ -256,16 +281,49 @@ export default function ProductCard({ product }) {
         >
           {product.name[lang]}
         </h3>
-        <p
-          className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
-            isDark ? 'text-slate-400' : 'text-slate-500'
-          }`}
-        >
-          {product.tagline[lang]}
-        </p>
+        {isBook ? (
+          <div className="mt-1 space-y-0.5">
+            <p className={`text-xs font-bold truncate ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>
+              {lang === 'bn' ? product.bookMeta.authorBn : product.bookMeta.authorEn}
+            </p>
+            <p className={`text-[11px] truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+              {product.bookMeta.publisherBn} • {product.bookMeta.pages} {lang === 'bn' ? 'পৃষ্ঠা' : 'pages'}
+            </p>
+          </div>
+        ) : (
+          <p
+            className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
+              isDark ? 'text-slate-400' : 'text-slate-500'
+            }`}
+          >
+            {product.tagline[lang]}
+          </p>
+        )}
 
-        {/* Color Swatches */}
-        {themeConfig.showSwatches && product.colors?.length > 0 && (
+        {/* Fashion Boutique Size Chips OR Color Swatches */}
+        {isFashion && product.fashionMeta?.sizes?.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-1.5 mt-3">
+            {product.fashionMeta.sizes.map((sz) => (
+              <button
+                type="button"
+                key={sz}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setSelectedSize(sz);
+                }}
+                className={`px-2 py-0.5 rounded-md text-[10px] font-extrabold border transition-all cursor-pointer ${
+                  selectedSize === sz
+                    ? 'bg-brand text-white border-brand'
+                    : isDark
+                      ? 'bg-slate-900 border-slate-700 text-slate-300'
+                      : 'bg-slate-50 border-slate-200 text-slate-700 hover:border-brand'
+                }`}
+              >
+                {sz}
+              </button>
+            ))}
+          </div>
+        ) : themeConfig.showSwatches && product.colors?.length > 0 ? (
           <div className="flex items-center gap-2 mt-3">
             {product.colors.map((c) => {
               const active = selectedColor?.id === c.id;
@@ -292,7 +350,7 @@ export default function ProductCard({ product }) {
               </span>
             )}
           </div>
-        )}
+        ) : null}
 
         {/* Editorial Style: Full-width sleek bottom button */}
         {isEditorial ? (
@@ -357,7 +415,7 @@ export default function ProductCard({ product }) {
               ) : (
                 <>
                   <ShoppingBag className="w-3.5 h-3.5" />
-                  <span>{t.catalog.addToCart}</span>
+                  <span>{addLabel}</span>
                 </>
               )}
             </button>

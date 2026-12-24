@@ -37,11 +37,18 @@ export default function Navbar() {
     openTrackerWithId,
     tenants,
     activeTenant,
+    activeShopConfig,
     productsByTenant,
     switchTenantShop,
     getLiveShopUrl,
     showToast,
   } = useStore();
+
+  const isSubStore = activeTenant && activeTenant.id !== 'tenant-main';
+  const liveAnnouncement = isSubStore
+    ? activeShopConfig?.announcement?.[lang]
+    : announcementConfig?.[lang] || t.announcement;
+  const searchPlaceholder = activeShopConfig?.searchPlaceholder?.[lang] || t.nav.searchPlaceholder;
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -61,7 +68,7 @@ export default function Navbar() {
           <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
             <span className="w-2 h-2 rounded-full bg-brand animate-pulse shrink-0" />
             <p className="truncate font-medium">
-              {announcementConfig?.[lang] || t.announcement}
+              {liveAnnouncement}
             </p>
           </div>
         </div>
@@ -85,7 +92,7 @@ export default function Navbar() {
               <span className="text-sm sm:text-base xl:text-lg font-extrabold tracking-tight text-slate-950 truncate max-w-[135px] sm:max-w-[190px] xl:max-w-none">
                 {t.brandName}
               </span>
-              <span className="hidden xl:inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#FFF2EC] text-[#FF5416] border border-orange-200/80 tracking-wider shrink-0">
+              <span className="hidden xl:inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-brand-soft text-brand border border-slate-200/80 tracking-wider shrink-0">
                 {t.brandTag}
               </span>
             </div>
@@ -106,8 +113,8 @@ export default function Navbar() {
                   }, 60);
                 }
               }}
-              placeholder={t.nav.searchPlaceholder}
-              className="w-full pl-10 pr-8 py-2 text-xs sm:text-sm bg-[#FFF9F6] border border-orange-100 rounded-full focus:outline-none focus:ring-2 focus:ring-[#FF5416]/25 focus:border-[#FF5416] focus:bg-white transition-all placeholder:text-slate-400"
+              placeholder={searchPlaceholder}
+              className="w-full pl-10 pr-8 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-full focus:outline-none focus:border-brand focus:bg-white transition-all placeholder:text-slate-400"
             />
             {searchQuery && (
               <button

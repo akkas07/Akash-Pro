@@ -108,18 +108,12 @@ export default function Hero() {
 
           {/* 3 Clean Checkmarks */}
           <div className={`flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm font-medium ${isMinimalHero ? 'text-slate-600' : 'text-white/90'}`}>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="w-4 h-4" />
-              {t.hero.check1}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="w-4 h-4" />
-              {t.hero.check2}
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <Check className="w-4 h-4" />
-              {t.hero.check3}
-            </span>
+            {(activeShopConfig?.heroChecks?.[lang] || [t.hero.check1, t.hero.check2, t.hero.check3]).map((chk, idx) => (
+              <span key={idx} className="inline-flex items-center gap-1.5">
+                <Check className="w-4 h-4" />
+                {chk}
+              </span>
+            ))}
           </div>
         </div>
 
@@ -146,13 +140,13 @@ export default function Hero() {
 
             <div className="flex items-center gap-2.5 text-xs font-semibold">
               {/* Interactive Smart Card Mode Switcher */}
-              <div className="inline-flex p-0.5 rounded-full bg-[#FFF4EE] border border-orange-200/70">
+              <div className="inline-flex p-0.5 rounded-full bg-brand-soft border border-slate-200/70">
                 <button
                   onClick={() => setCardView('showcase')}
                   className={`px-3 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
                     cardView === 'showcase'
-                      ? 'bg-[#FF5416] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-[#FF5416]'
+                      ? 'bg-brand text-white shadow-xs'
+                      : 'text-slate-600 hover:text-brand'
                   }`}
                 >
                   {lang === 'bn' ? 'স্মার্ট শোকেস' : 'Smart View'}
@@ -161,8 +155,8 @@ export default function Hero() {
                   onClick={() => setCardView('telemetry')}
                   className={`px-3 py-1 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
                     cardView === 'telemetry'
-                      ? 'bg-[#FF5416] text-white shadow-xs'
-                      : 'text-slate-600 hover:text-[#FF5416]'
+                      ? 'bg-brand text-white shadow-xs'
+                      : 'text-slate-600 hover:text-brand'
                   }`}
                 >
                   {lang === 'bn' ? 'লাইভ কনসোল' : 'Live Console'}
@@ -180,26 +174,26 @@ export default function Hero() {
             {/* Left Interactive Smart Hero Card */}
             <div className="lg:col-span-7">
               {cardView === 'showcase' ? (
-                <div className="velora-card relative h-full min-h-[280px] sm:min-h-[340px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFF8F4] via-white to-[#FFF0E6] border border-orange-100/90 group">
+                <div className="velora-card relative h-full min-h-[280px] sm:min-h-[340px] max-h-[370px] rounded-2xl overflow-hidden bg-brand-soft border border-slate-200/80 group">
                   <img
                     src={activeShopConfig?.heroImage || './images/hero-smart-2027.jpg'}
                     alt={t.brandName}
-                    className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
+                    className={`w-full h-full object-cover ${activeTenant?.niche === 'fashion' ? 'object-top' : 'object-center'} group-hover:scale-104 transition-transform duration-700 ease-out`}
                   />
 
                   {/* Subtle bottom gradient for crisp interactive chips */}
-                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/65 via-slate-950/20 to-transparent" />
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-slate-950/75 via-slate-950/25 to-transparent" />
 
                   {/* Top Left Verified Badge */}
                   <div className="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold text-emerald-700 border border-emerald-100">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-                    <span>{lang === 'bn' ? '৯৬% নিরাপদ ডেলিভারি রেট' : '96% Safe Delivery Score'}</span>
+                    <span>{activeShopConfig?.heroTopPill?.[lang] || (lang === 'bn' ? '৯৬% নিরাপদ ডেলিভারি রেট' : '96% Safe Delivery Score')}</span>
                   </div>
 
                   {/* Top Right 2027 Live Badge */}
                   <div className="hidden sm:flex absolute top-3.5 right-3.5 bg-slate-950/80 backdrop-blur-md text-white px-3 py-1.5 rounded-full items-center gap-1.5 text-[11px] font-bold border border-white/15">
-                    <Zap className="w-3.5 h-3.5 text-[#FF7A45]" />
-                    <span>{lang === 'bn' ? '২০২৭ ফ্ল্যাগশিপ ড্রপ' : '2027 Flagship Drop'}</span>
+                    <Zap className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{activeShopConfig?.heroDropPill?.[lang] || (lang === 'bn' ? '২০২৭ ফ্ল্যাগশিপ ড্রপ' : '2027 Flagship Drop')}</span>
                   </div>
 
                   {/* Bottom Interactive Quick-Inspect Product Pills */}
@@ -208,18 +202,18 @@ export default function Hero() {
                       <button
                         key={item.id}
                         onClick={() => setActiveProduct(item)}
-                        className="shrink-0 bg-white/95 hover:bg-[#FF5416] text-slate-900 hover:text-white backdrop-blur-md px-3 py-1.5 rounded-xl shadow-md border border-white/70 flex items-center gap-2 text-left transition-all cursor-pointer active:scale-95 group/chip"
+                        className="shrink-0 bg-white/95 hover:bg-brand text-slate-900 hover:text-white backdrop-blur-md px-3 py-1.5 rounded-xl shadow-md border border-white/70 flex items-center gap-2 text-left transition-all cursor-pointer active:scale-95 group/chip"
                       >
                         <img
                           src={item.image}
                           alt={item.name[lang]}
-                          className="w-7 h-7 rounded-lg object-cover shrink-0"
+                          className="w-7 h-7 rounded-lg object-cover object-top shrink-0"
                         />
                         <div className="leading-tight">
                           <p className="text-[11px] font-extrabold max-w-[110px] truncate">
                             {item.name[lang].split('(')[0].trim()}
                           </p>
-                          <p className="text-[10px] font-bold text-[#FF5416] group-hover/chip:text-white/95">
+                          <p className="text-[10px] font-bold text-brand group-hover/chip:text-white/95">
                             {formatCurrency(item.price, lang)}
                           </p>
                         </div>
@@ -300,18 +294,31 @@ export default function Hero() {
             <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
               {/* KPI Mini Row */}
               <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-                <div className="velora-card p-2.5 sm:p-3.5 rounded-2xl bg-[#FFF9F6] border border-orange-100 cursor-pointer">
-                  <p className="text-base sm:text-xl font-extrabold text-slate-950 truncate">{t.hero.stat1Value}</p>
-                  <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight">{t.hero.stat1Label}</p>
-                </div>
-                <div className="velora-card p-2.5 sm:p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100 cursor-pointer">
-                  <p className="text-base sm:text-xl font-extrabold text-emerald-700 truncate">{t.hero.stat2Value}</p>
-                  <p className="text-[10px] sm:text-[11px] font-semibold text-emerald-800/70 mt-0.5 leading-tight">{t.hero.stat2Label}</p>
-                </div>
-                <div className="velora-card p-2.5 sm:p-3.5 rounded-2xl bg-[#FFF9F6] border border-orange-100 cursor-pointer">
-                  <p className="text-base sm:text-xl font-extrabold text-[#FF5416] truncate">{t.hero.stat3Value}</p>
-                  <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight">{t.hero.stat3Label}</p>
-                </div>
+                {(activeShopConfig?.heroStats || [
+                  { value: { bn: t.hero.stat1Value, en: t.hero.stat1Value }, label: { bn: t.hero.stat1Label, en: t.hero.stat1Label } },
+                  { value: { bn: t.hero.stat2Value, en: t.hero.stat2Value }, label: { bn: t.hero.stat2Label, en: t.hero.stat2Label } },
+                  { value: { bn: t.hero.stat3Value, en: t.hero.stat3Value }, label: { bn: t.hero.stat3Label, en: t.hero.stat3Label } },
+                ]).map((st, idx) => (
+                  <div
+                    key={idx}
+                    className={`velora-card p-2.5 sm:p-3.5 rounded-2xl border cursor-pointer ${
+                      idx === 1
+                        ? 'bg-emerald-50/70 border-emerald-100'
+                        : 'bg-brand-soft/80 border-slate-200/70'
+                    }`}
+                  >
+                    <p
+                      className={`text-base sm:text-xl font-extrabold truncate ${
+                        idx === 1 ? 'text-emerald-700' : idx === 2 ? 'text-brand' : 'text-slate-950'
+                      }`}
+                    >
+                      {st.value[lang]}
+                    </p>
+                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight">
+                      {st.label[lang]}
+                    </p>
+                  </div>
+                ))}
               </div>
 
               {/* Clickable Featured Spotlight Card */}
@@ -323,7 +330,7 @@ export default function Hero() {
                   <img
                     src={featured.image}
                     alt={featured.name[lang]}
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover bg-[#FFF6F2] shrink-0 group-hover:scale-105 transition-transform"
+                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top bg-brand-soft shrink-0 group-hover:scale-105 transition-transform"
                   />
                   <div className="min-w-0 flex-1">
                     <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-brand bg-brand-soft px-2.5 py-0.5 rounded-full">
@@ -337,7 +344,7 @@ export default function Hero() {
                       <span className="text-base font-extrabold text-slate-950">
                         {formatCurrency(featured.price, lang)}
                       </span>
-                      <span className="text-xs font-bold text-[#FF5416] inline-flex items-center gap-0.5">
+                      <span className="text-xs font-bold text-brand inline-flex items-center gap-0.5">
                         {lang === 'bn' ? 'বিস্তারিত' : 'Inspect'} <ArrowRight className="w-3.5 h-3.5" />
                       </span>
                     </div>
@@ -348,10 +355,10 @@ export default function Hero() {
               {/* Quick AI Concierge Prompt Bar */}
               <button
                 onClick={() => setIsAiOpen(true)}
-                className="velora-card w-full p-3.5 rounded-2xl bg-gradient-to-r from-[#FFF4EE] to-white border border-orange-200/80 flex items-center justify-between gap-3 text-left cursor-pointer"
+                className="velora-card w-full p-3.5 rounded-2xl bg-brand-soft/60 border border-slate-200/80 flex items-center justify-between gap-3 text-left cursor-pointer"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="w-9 h-9 rounded-xl bg-[#FF5416] text-white flex items-center justify-center shrink-0">
+                  <div className="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center shrink-0">
                     <Bot className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -364,7 +371,7 @@ export default function Hero() {
                     </p>
                   </div>
                 </div>
-                <ArrowRight className="w-4 h-4 text-[#FF5416] shrink-0" />
+                <ArrowRight className="w-4 h-4 text-brand shrink-0" />
               </button>
             </div>
           </div>

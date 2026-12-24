@@ -53,14 +53,14 @@ const STUDIO_GALLERY = [
   { label: 'Smartwatch', src: './images/smartwatch-aura.jpg' },
   { label: 'Desk Lamp', src: './images/desk-lamp.jpg' },
   { label: 'Keyboard', src: './images/mech-keyboard.jpg' },
-  { label: 'Islamic Book', src: './images/shop-art/book-islamic.svg' },
-  { label: 'Novel Book', src: './images/shop-art/book-novel.svg' },
-  { label: 'Story Book', src: './images/shop-art/book-story.svg' },
-  { label: 'Self-Help', src: './images/shop-art/book-selfhelp.svg' },
-  { label: 'Saree Art', src: './images/shop-art/fashion-saree.svg' },
-  { label: '3-Piece/Kurti', src: './images/shop-art/fashion-kurti.svg' },
-  { label: 'Hijab/Abaya', src: './images/shop-art/fashion-abaya.svg' },
-  { label: 'Bags/Jewelry', src: './images/shop-art/fashion-jewelry.svg' },
+  { label: 'Islamic Book', src: './images/books/islamic-4.jpg' },
+  { label: 'Novel Book', src: './images/books/novel-1.jpg' },
+  { label: 'Story Book', src: './images/books/book-open-1.jpg' },
+  { label: 'Self-Help', src: './images/books/book-desk-1.jpg' },
+  { label: 'Katan Saree', src: './images/fashion/saree-3.jpg' },
+  { label: '3-Piece/Kurti', src: './images/fashion/saree-5.jpg' },
+  { label: 'Hijab/Abaya', src: './images/fashion/abaya-1.jpg' },
+  { label: 'Designer Bag', src: './images/fashion/bags-1.jpg' },
 ];
 
 export default function AdminPanelView() {

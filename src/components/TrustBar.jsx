@@ -5,20 +5,21 @@ import { useStore } from '../context/StoreContext';
 const ICONS = [Truck, ShieldCheck, CreditCard, RefreshCw];
 
 export default function TrustBar() {
-  const { t } = useStore();
+  const { lang, t, activeShopConfig } = useStore();
+  const items = activeShopConfig?.trust?.[lang] || t.trust;
 
   return (
-    <section className="py-8 bg-[#FFF9F6]">
+    <section className="py-8" style={{ backgroundColor: 'var(--page-bg)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {t.trust.map((item, idx) => {
-            const Icon = ICONS[idx];
+          {items.map((item, idx) => {
+            const Icon = ICONS[idx % ICONS.length];
             return (
               <div
                 key={idx}
                 className="velora-card bg-white p-4 rounded-2xl border border-slate-200/80 flex items-start gap-3.5 cursor-default"
               >
-                <div className="w-11 h-11 rounded-2xl bg-[#FFF2EC] border border-orange-200/60 text-[#FF5416] flex items-center justify-center shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-brand-soft border border-slate-200/60 text-brand flex items-center justify-center shrink-0">
                   <Icon className="w-5 h-5" />
                 </div>
                 <div>
