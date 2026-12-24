@@ -20,6 +20,7 @@ import OpenShopSaaSView, { SubscriptionPlansSection } from './components/OpenSho
 import DesignCustomizerDrawer from './components/DesignCustomizerDrawer';
 import AiAssistantWidget from './components/AiAssistantWidget';
 import DevicePreviewFrame from './components/DevicePreviewFrame';
+import LegalPoliciesModal from './components/LegalPoliciesModal';
 
 export default function App() {
   const { toast, activeView, activeTenant, viewportMode, isPreviewFrame } = useStore();
@@ -72,6 +73,7 @@ export default function App() {
         <OrderTrackerModal />
         <CustomerAuthModal />
         <DesignCustomizerDrawer />
+        <LegalPoliciesModal />
         <AiAssistantWidget />
       </div>
 

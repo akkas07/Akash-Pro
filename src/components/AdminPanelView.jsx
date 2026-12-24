@@ -9,6 +9,7 @@ import {
   ChevronDown,
   CreditCard,
   Crown,
+  Download,
   Edit3,
   FileText,
   Gift,
@@ -39,6 +40,7 @@ import {
 } from 'lucide-react';
 import { getLoyaltyTier, SUBSCRIPTION_PLANS, useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import { exportOrdersToCsv } from '../lib/integrations';
 import {
   AnnouncementsView,
   CouponsManagerView,
@@ -83,6 +85,7 @@ export default function AdminPanelView() {
     giftBonusPoints,
     storeSettings,
     setStoreSettings,
+    isCloudConfigured,
     financialSummary,
     setIsCustomizerOpen,
     tenants,
@@ -1322,7 +1325,33 @@ export default function AdminPanelView() {
 
             {/* ==================== TAB 4: ORDERS ==================== */}
             {activeTab === 'orders' && (
-              <div className="space-y-3">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-700">
+                    <span>
+                      {lang === 'bn'
+                        ? `মোট ${orders.length}টি অর্ডার • কুরিয়ার বাল্ক আপলোডের জন্য CSV/Excel ডাউনলোড করুন`
+                        : `${orders.length} orders • Export CSV/Excel for Steadfast/Pathao bulk upload`}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      exportOrdersToCsv(orders, `${activeTenant?.slug || 'akash'}-orders.csv`);
+                      showToast(
+                        lang === 'bn'
+                          ? 'অর্ডার লিস্ট CSV (Excel) ফাইল ডাউনলোড হয়েছে!'
+                          : 'Orders CSV (Excel) downloaded!',
+                        'success'
+                      );
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-extrabold cursor-pointer"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    <span>{lang === 'bn' ? 'Excel / CSV ডাউনলোড' : 'Export Orders CSV'}</span>
+                  </button>
+                </div>
+
                 {orders.map((order) => (
                   <div
                     key={order.id}
@@ -1519,6 +1548,107 @@ export default function AdminPanelView() {
                       }
                       className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"
                     />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'WhatsApp বিজনেস নম্বর (সরাসরি অর্ডার)' : 'WhatsApp Business Number'}
+                    </label>
+                    <input
+                      type="text"
+                      value={storeSettings.whatsappNumber || ''}
+                      onChange={(e) =>
+                        setStoreSettings({
+                          ...storeSettings,
+                          whatsappNumber: e.target.value,
+                        })
+                      }
+                      placeholder="01711505050"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'Facebook / Meta Pixel ID (অ্যাড ট্র্যাকিং)' : 'Meta Pixel ID (Facebook Ads)'}
+                    </label>
+                    <input
+                      type="text"
+                      value={storeSettings.metaPixelId || ''}
+                      onChange={(e) =>
+                        setStoreSettings({
+                          ...storeSettings,
+                          metaPixelId: e.target.value.trim(),
+                        })
+                      }
+                      placeholder="e.g. 123456789012345"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl font-mono"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'Google Analytics 4 (GA4 ID)' : 'Google Analytics 4 Measurement ID'}
+                    </label>
+                    <input
+                      type="text"
+                      value={storeSettings.ga4Id || ''}
+                      onChange={(e) =>
+                        setStoreSettings({
+                          ...storeSettings,
+                          ga4Id: e.target.value.trim(),
+                        })
+                      }
+                      placeholder="e.g. G-XXXXXXXXXX"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl font-mono"
+                    />
+                  </div>
+                </div>
+
+                {/* Production Launch Readiness Status */}
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                  <p className="text-xs font-extrabold uppercase tracking-wider text-slate-600">
+                    {lang === 'bn' ? 'প্রোডাকশন বিজনেস ইন্টিগ্রেশন স্ট্যাটাস' : 'Production Business Integrations'}
+                  </p>
+                  <div className="grid sm:grid-cols-2 gap-2 text-xs">
+                    {[
+                      {
+                        label: 'Supabase Cloud DB',
+                        ready: isCloudConfigured,
+                        hint: isCloudConfigured ? 'Live Connected' : 'Add VITE_SUPABASE_URL in .env',
+                      },
+                      {
+                        label: 'WhatsApp Direct Order',
+                        ready: Boolean(storeSettings.whatsappNumber),
+                        hint: storeSettings.whatsappNumber || 'Set number above',
+                      },
+                      {
+                        label: 'Meta Pixel / GA4',
+                        ready: Boolean(storeSettings.metaPixelId || storeSettings.ga4Id),
+                        hint: storeSettings.metaPixelId || storeSettings.ga4Id || 'Enter Pixel/GA4 ID above',
+                      },
+                      {
+                        label: 'Legal Policies & SSLCommerz Ready',
+                        ready: true,
+                        hint: 'Refund, Privacy, Terms, Delivery Ready',
+                      },
+                    ].map((row) => (
+                      <div
+                        key={row.label}
+                        className="p-2.5 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between gap-2"
+                      >
+                        <div className="min-w-0">
+                          <p className="font-extrabold text-slate-900 truncate">{row.label}</p>
+                          <p className="text-[10.5px] text-slate-500 truncate">{row.hint}</p>
+                        </div>
+                        <span
+                          className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold shrink-0 ${
+                            row.ready
+                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              : 'bg-amber-50 text-amber-700 border border-amber-200'
+                          }`}
+                        >
+                          {row.ready ? 'READY' : 'SETUP'}
+                        </span>
+                      </div>
+                    ))}
                   </div>
                 </div>
 

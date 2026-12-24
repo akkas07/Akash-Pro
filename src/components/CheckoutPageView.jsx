@@ -42,6 +42,7 @@ export default function CheckoutPageView() {
     switchView,
     openTrackerWithId,
     storeSettings,
+    setActivePolicyTab,
   } = useStore();
 
   const [error, setError] = useState('');
@@ -738,6 +739,76 @@ export default function CheckoutPageView() {
                 <span>{formatCurrency(total, lang)}</span>
               </div>
             </div>
+
+            {/* Mandatory Payment Gateway Compliance Checkbox (SSLCommerz / bKash Ready) */}
+            <label className="flex items-start gap-2.5 text-[11px] text-slate-600 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                required
+                defaultChecked
+                style={{ accentColor: 'var(--brand-primary)' }}
+                className="mt-0.5 rounded shrink-0"
+              />
+              <span className="leading-relaxed">
+                {lang === 'bn' ? (
+                  <>
+                    আমি{' '}
+                    <button
+                      type="button"
+                      onClick={() => setActivePolicyTab('terms')}
+                      className="text-brand font-bold underline cursor-pointer"
+                    >
+                      শর্তাবলী
+                    </button>
+                    ,{' '}
+                    <button
+                      type="button"
+                      onClick={() => setActivePolicyTab('refund')}
+                      className="text-brand font-bold underline cursor-pointer"
+                    >
+                      রিটার্ন ও রিফান্ড নীতি
+                    </button>{' '}
+                    এবং{' '}
+                    <button
+                      type="button"
+                      onClick={() => setActivePolicyTab('privacy')}
+                      className="text-brand font-bold underline cursor-pointer"
+                    >
+                      গোপনীয়তা নীতিমালা
+                    </button>{' '}
+                    মেনে অর্ডার কনফার্ম করছি।
+                  </>
+                ) : (
+                  <>
+                    I agree to the{' '}
+                    <button
+                      type="button"
+                      onClick={() => setActivePolicyTab('terms')}
+                      className="text-brand font-bold underline cursor-pointer"
+                    >
+                      Terms & Conditions
+                    </button>
+                    ,{' '}
+                    <button
+                      type="button"
+                      onClick={() => setActivePolicyTab('refund')}
+                      className="text-brand font-bold underline cursor-pointer"
+                    >
+                      Return & Refund Policy
+                    </button>{' '}
+                    &{' '}
+                    <button
+                      type="button"
+                      onClick={() => setActivePolicyTab('privacy')}
+                      className="text-brand font-bold underline cursor-pointer"
+                    >
+                      Privacy Policy
+                    </button>
+                    .
+                  </>
+                )}
+              </span>
+            </label>
 
             {/* Single Confirm Order CTA */}
             <button

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
+import { syncNewsletterToCloud } from '../lib/cloudSync';
 
 export default function Footer() {
-  const { lang, t, activeCategories, activeShopConfig, setSelectedCategory, openTrackerWithId, setIsDashboardOpen } = useStore();
+  const { lang, t, activeTenant, activeCategories, activeShopConfig, setSelectedCategory, openTrackerWithId, setIsDashboardOpen, setActivePolicyTab } = useStore();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
   const foot = activeShopConfig?.footer;
@@ -11,6 +12,7 @@ export default function Footer() {
   const handleSubscribe = (e) => {
     e.preventDefault();
     if (!email.trim()) return;
+    syncNewsletterToCloud(email.trim(), activeTenant?.id || 'tenant-main');
     setSubscribed(true);
     setEmail('');
   };
@@ -93,9 +95,36 @@ export default function Footer() {
                 </button>
               </li>
               <li>
-                <a href="#why-us" className="hover:text-[#FF5416] transition-colors">
-                  {t.nav.whyUs}
-                </a>
+                <button
+                  onClick={() => setActivePolicyTab('refund')}
+                  className="hover:text-brand transition-colors cursor-pointer text-left"
+                >
+                  {lang === 'bn' ? 'রিটার্ন ও রিফান্ড নীতি' : 'Return & Refund Policy'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setActivePolicyTab('delivery')}
+                  className="hover:text-brand transition-colors cursor-pointer text-left"
+                >
+                  {lang === 'bn' ? 'ডেলিভারি নীতিমালা' : 'Delivery Policy'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setActivePolicyTab('privacy')}
+                  className="hover:text-brand transition-colors cursor-pointer text-left"
+                >
+                  {lang === 'bn' ? 'গোপনীয়তা নীতি' : 'Privacy Policy'}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setActivePolicyTab('terms')}
+                  className="hover:text-brand transition-colors cursor-pointer text-left"
+                >
+                  {lang === 'bn' ? 'শর্তাবলী' : 'Terms & Conditions'}
+                </button>
               </li>
             </ul>
           </div>
@@ -141,8 +170,21 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
           <p>{foot?.rights?.[lang] || t.footer.rights}</p>
+          <div className="flex flex-wrap items-center justify-center gap-3 text-[11px] font-semibold">
+            <button onClick={() => setActivePolicyTab('privacy')} className="hover:text-brand cursor-pointer">
+              {lang === 'bn' ? 'গোপনীয়তা' : 'Privacy'}
+            </button>
+            <span>•</span>
+            <button onClick={() => setActivePolicyTab('refund')} className="hover:text-brand cursor-pointer">
+              {lang === 'bn' ? 'রিফান্ড নীতি' : 'Refund Policy'}
+            </button>
+            <span>•</span>
+            <button onClick={() => setActivePolicyTab('terms')} className="hover:text-brand cursor-pointer">
+              {lang === 'bn' ? 'শর্তাবলী' : 'Terms'}
+            </button>
+          </div>
           <p>{t.brandName} • Powered by Akash Commerce Cloud</p>
         </div>
       </div>

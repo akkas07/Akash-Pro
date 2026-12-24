@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Minus, Plus, ShieldCheck, ShoppingBag, Star, X, Zap } from 'lucide-react';
+import { Check, Link2, MessageCircle, Minus, Plus, ShieldCheck, ShoppingBag, Star, X, Zap } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import { buildWhatsAppOrderUrl } from '../lib/integrations';
 import BookCover3D from './BookCover3D';
 
 export default function ProductModal() {
@@ -14,6 +15,9 @@ export default function ProductModal() {
     setIsCheckoutOpen,
     getCategoryLabel,
     activeShopConfig,
+    storeSettings,
+    buildProductShareUrl,
+    showToast,
   } = useStore();
 
   const [selectedColor, setSelectedColor] = useState(null);
@@ -256,6 +260,45 @@ export default function ProductModal() {
               >
                 <Zap className="w-4 h-4" />
                 <span>{t.productModal.buyNow}</span>
+              </button>
+            </div>
+
+            {/* Direct WhatsApp Order & Shareable Product URL Row */}
+            <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <a
+                href={buildWhatsAppOrderUrl({
+                  phone: storeSettings?.whatsappNumber || activeShopConfig?.footer?.phone,
+                  product: activeProduct,
+                  qty,
+                  variant: chosenVariant,
+                  shopName: t.brandName,
+                  productUrl: buildProductShareUrl(activeProduct.id),
+                  lang,
+                })}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition-all"
+              >
+                <MessageCircle className="w-4 h-4 shrink-0" />
+                <span>{lang === 'bn' ? 'WhatsApp-এ সরাসরি অর্ডার' : 'Order via WhatsApp'}</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const shareUrl = buildProductShareUrl(activeProduct.id);
+                  navigator.clipboard?.writeText(shareUrl);
+                  showToast(
+                    lang === 'bn'
+                      ? 'প্রোডাক্টের শেয়ার লিংক কপি হয়েছে!'
+                      : 'Direct product link copied!',
+                    'info'
+                  );
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-brand-soft border border-brand/25 text-brand hover:bg-brand hover:text-white text-xs font-extrabold transition-all cursor-pointer"
+              >
+                <Link2 className="w-3.5 h-3.5 shrink-0" />
+                <span>{lang === 'bn' ? 'শেয়ার লিংক কপি করুন' : 'Copy Product Link'}</span>
               </button>
             </div>
 

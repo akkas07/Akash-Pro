@@ -7,6 +7,8 @@ import {
   NICHE_CONFIG,
 } from '../data/tenantCatalogs';
 import { translations } from '../data/translations';
+import { isCloudConfigured, syncOrderToCloud } from '../lib/cloudSync';
+import { initMarketingTrackers, trackCommerceEvent } from '../lib/integrations';
 
 const StoreContext = createContext(null);
 
@@ -224,6 +226,14 @@ function isPreviewIframeUrl() {
   }
 }
 
+function getProductIdFromUrl() {
+  try {
+    return new URLSearchParams(window.location.search).get('product')?.trim() || '';
+  } catch {
+    return '';
+  }
+}
+
 export function buildLiveShopUrl(slug) {
   try {
     const base = `${window.location.origin}${window.location.pathname}`;
@@ -347,6 +357,9 @@ const DEFAULT_SETTINGS = {
   rewardRatePercent: 5,
   signupBonusPoints: 100,
   profitMarginPercent: 28,
+  whatsappNumber: '01711505050',
+  metaPixelId: '',
+  ga4Id: '',
   otpVerification: true,
   autoFlagHighRisk: true,
   requireAdvanceHighRisk: false,
@@ -606,6 +619,52 @@ export function StoreProvider({ children }) {
   const [trackerOrderId, setTrackerOrderId] = useState('');
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
+  const [activePolicyTab, setActivePolicyTab] = useState(null); // 'refund' | 'delivery' | 'privacy' | 'terms' | null
+
+  // Boot Meta Pixel & GA4 if configured in Admin Settings or .env
+  useEffect(() => {
+    initMarketingTrackers({
+      metaPixelId: storeSettings.metaPixelId,
+      ga4Id: storeSettings.ga4Id,
+    });
+  }, [storeSettings.metaPixelId, storeSettings.ga4Id]);
+
+  // Deep-link support: auto-open shared ?product=<id> URL on initial load
+  useEffect(() => {
+    const pid = getProductIdFromUrl();
+    if (!pid || !products?.length) return;
+    const matched = products.find((p) => p.id === pid);
+    if (matched) setActiveProduct(matched);
+  }, [activeTenant?.id]);
+
+  // Track product view + keep shareable ?product= URL in sync
+  useEffect(() => {
+    if (activeProduct) {
+      trackCommerceEvent('view_item', {
+        value: activeProduct.price,
+        content_ids: [activeProduct.id],
+        content_name: activeProduct.name?.en || activeProduct.name?.bn,
+      });
+    }
+    try {
+      const url = new URL(window.location.href);
+      if (activeProduct?.id) url.searchParams.set('product', activeProduct.id);
+      else url.searchParams.delete('product');
+      window.history.replaceState({}, '', url.toString());
+    } catch {
+      // Ignore history API restrictions
+    }
+  }, [activeProduct]);
+
+  const buildProductShareUrl = (productId) => {
+    try {
+      const url = new URL(buildLiveShopUrl(activeTenant?.slug), window.location.href);
+      if (productId) url.searchParams.set('product', productId);
+      return url.toString();
+    } catch {
+      return `?shop=${activeTenant?.slug || 'book-shop'}&product=${productId}`;
+    }
+  };
 
   // Merge active tenant shop name (or custom brand override) cleanly into translations
   const t = useMemo(() => {
@@ -976,6 +1035,11 @@ export function StoreProvider({ children }) {
         ? `"${product.name.bn}" কার্টে যোগ হয়েছে`
         : `Added "${product.name.en}" to cart`
     );
+    trackCommerceEvent('add_to_cart', {
+      value: Math.round(Number(product.price) || 0) * safeQty,
+      content_ids: [product.id],
+      content_name: product.name?.en || product.name?.bn,
+    });
   };
 
   const updateCartQuantity = (cartKey, delta) => {
@@ -1261,6 +1325,16 @@ export function StoreProvider({ children }) {
     setOrders((prev) => [newOrder, ...prev]);
     setCart([]);
     setAppliedPromo(null);
+
+    // Cloud DB sync (automatically runs when Supabase .env keys are configured) + Ads Purchase Event
+    syncOrderToCloud(newOrder, activeTenant?.id || 'tenant-main');
+    trackCommerceEvent('purchase', {
+      value: total,
+      transaction_id: orderId,
+      content_ids: newOrder.items.map((i) => i.id),
+      content_name: newOrder.items.map((i) => i.name?.en || i.name?.bn).join(', '),
+    });
+
     return newOrder;
   };
 
@@ -1671,6 +1745,10 @@ export function StoreProvider({ children }) {
     setIsDashboardOpen: (open) => switchView(open ? 'admin' : 'store'),
     isAiOpen,
     setIsAiOpen,
+    activePolicyTab,
+    setActivePolicyTab,
+    buildProductShareUrl,
+    isCloudConfigured,
     viewportMode,
     setViewportMode,
     isPreviewFrame,
