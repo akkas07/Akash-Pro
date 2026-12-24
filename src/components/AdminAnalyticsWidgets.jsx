@@ -37,14 +37,7 @@ function DonutRing({ segments, centerValue, centerLabel }) {
   return (
     <div className="relative w-36 h-36 shrink-0 flex items-center justify-center">
       <svg viewBox="0 0 144 144" className="w-full h-full -rotate-90">
-        <circle
-          cx="72"
-          cy="72"
-          r={radius}
-          fill="none"
-          stroke="#f1f5f9"
-          strokeWidth="16"
-        />
+        <circle cx="72" cy="72" r={radius} fill="none" stroke="#f1f5f9" strokeWidth="16" />
         {segments.map((seg, i) => {
           const frac = seg.value / total;
           const dash = Math.max(0, frac * circumference);
@@ -81,11 +74,10 @@ function DonutRing({ segments, centerValue, centerLabel }) {
 /* ==================== EXECUTIVE STORE ANALYTICS DASHBOARD ==================== */
 export function StoreAnalyticsView({ onJumpTab }) {
   const { lang, t, products, orders, customers, financialSummary, showToast } = useStore();
-  const [metric, setMetric] = useState('revenue'); // 'revenue' | 'orders' | 'rewards'
-  const [range, setRange] = useState('30d'); // 'today' | '7d' | '30d' | '12m'
+  const [metric, setMetric] = useState('revenue');
+  const [range, setRange] = useState('30d');
   const [hoveredIdx, setHoveredIdx] = useState(null);
 
-  // Build smooth realistic series anchored directly to live revenue/orders
   const chartData = useMemo(() => {
     const baseRev = Math.max(financialSummary.netRevenue, 12000);
     const baseOrders = Math.max(orders.length, 3);
@@ -133,7 +125,6 @@ export function StoreAnalyticsView({ onJumpTab }) {
     return { x, y, ...d };
   });
 
-  // Smooth cubic bezier path
   const linePath = points.reduce((acc, pt, i, arr) => {
     if (i === 0) return `M ${pt.x} ${pt.y}`;
     const prev = arr[i - 1];
@@ -146,7 +137,6 @@ export function StoreAnalyticsView({ onJumpTab }) {
       ? `${linePath} L ${points[points.length - 1].x} ${padY + usableH} L ${points[0].x} ${padY + usableH} Z`
       : '';
 
-  // Order Status Split Donut
   const statusCounts = useMemo(() => {
     const counts = [0, 0, 0, 0];
     orders.forEach((o) => {
@@ -161,7 +151,6 @@ export function StoreAnalyticsView({ onJumpTab }) {
     ];
   }, [orders, t]);
 
-  // Customer Loyalty Split Donut
   const customerSplit = useMemo(() => {
     let vip = 0;
     let regular = 0;
@@ -170,12 +159,11 @@ export function StoreAnalyticsView({ onJumpTab }) {
       else regular += 1;
     });
     return [
-      { label: lang === 'bn' ? 'VIP / à¦¸à¦¿à¦²à¦­à¦¾à¦°+' : 'VIP / Silver+', value: vip, color: '#10B981' },
-      { label: lang === 'bn' ? 'à¦¨à¦¤à§à¦¨ / à¦¬à§à¦°à§‹à¦žà§à¦œ' : 'New / Bronze', value: regular, color: '#94A3B8' },
+      { label: lang === 'bn' ? 'VIP / সিলভার+' : 'VIP / Silver+', value: vip, color: '#10B981' },
+      { label: lang === 'bn' ? 'নতুন / ব্রোঞ্জ' : 'New / Bronze', value: regular, color: '#94A3B8' },
     ];
   }, [customers, lang]);
 
-  // Category Revenue & Inventory Ranked Bars (Screenshot 1 & 3 style)
   const categoryBreakdown = useMemo(() => {
     const keys = ['wearables', 'desk-tech', 'smart-home', 'eco-wellness', 'everyday-carry'];
     const map = {};
@@ -216,45 +204,45 @@ export function StoreAnalyticsView({ onJumpTab }) {
 
   const kpiCards = [
     {
-      label: lang === 'bn' ? 'à¦®à§‹à¦Ÿ à¦†à§Ÿ (REVENUE)' : 'COMBINED REVENUE',
+      label: lang === 'bn' ? 'মোট আয় (REVENUE)' : 'COMBINED REVENUE',
       value: formatCurrency(financialSummary.netRevenue, lang),
-      sub: lang === 'bn' ? 'à¦¸à¦¬ à¦…à¦°à§à¦¡à¦¾à¦°à§‡à¦° à¦¨à¦¿à¦Ÿ à¦†à§Ÿ' : 'Net verified store GMV',
+      sub: lang === 'bn' ? 'সব অর্ডারের নিট আয়' : 'Net verified store GMV',
       icon: Wallet,
       iconColor: 'text-brand',
     },
     {
-      label: lang === 'bn' ? 'à¦†à¦¨à§à¦®à¦¾à¦¨à¦¿à¦• à¦¨à¦¿à¦Ÿ à¦²à¦¾à¦­' : 'EST. NET PROFIT',
+      label: lang === 'bn' ? 'আনুমানিক নিট লাভ' : 'EST. NET PROFIT',
       value: formatCurrency(financialSummary.estimatedProfit, lang),
-      sub: `${financialSummary.marginPct}% ${lang === 'bn' ? 'à¦®à¦¾à¦°à§à¦œà¦¿à¦¨' : 'margin'}`,
+      sub: `${financialSummary.marginPct}% ${lang === 'bn' ? 'মার্জিন' : 'margin'}`,
       subColor: 'text-emerald-600',
       icon: TrendingUp,
       iconColor: 'text-emerald-600',
     },
     {
-      label: lang === 'bn' ? 'à¦®à§‹à¦Ÿ à¦…à¦°à§à¦¡à¦¾à¦°' : 'TOTAL ORDERS',
+      label: lang === 'bn' ? 'মোট অর্ডার' : 'TOTAL ORDERS',
       value: String(orders.length),
-      sub: `${financialSummary.totalUnitsSold} ${lang === 'bn' ? 'à¦ªà¦£à§à¦¯ à¦¬à¦¿à¦•à§à¦°à¦¿' : 'units sold'}`,
+      sub: `${financialSummary.totalUnitsSold} ${lang === 'bn' ? 'পণ্য বিক্রি' : 'units sold'}`,
       icon: ShoppingBag,
       iconColor: 'text-blue-600',
     },
     {
-      label: lang === 'bn' ? 'à¦¸à¦•à§à¦°à¦¿à§Ÿ à¦ªà¦£à§à¦¯ (SKUS)' : 'ACTIVE SKUS',
+      label: lang === 'bn' ? 'সক্রিয় পণ্য (SKUS)' : 'ACTIVE SKUS',
       value: String(products.length),
-      sub: `${financialSummary.totalInventoryUnits} ${lang === 'bn' ? 'à¦‡à¦‰à¦¨à¦¿à¦Ÿ à¦¸à§à¦Ÿà¦•' : 'units in stock'}`,
+      sub: `${financialSummary.totalInventoryUnits} ${lang === 'bn' ? 'ইউনিট স্টক' : 'units in stock'}`,
       icon: Package,
       iconColor: 'text-violet-600',
     },
     {
-      label: lang === 'bn' ? 'à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦° à¦“ à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡' : 'CUSTOMERS',
+      label: lang === 'bn' ? 'কাস্টমার ও রিওয়ার্ড' : 'CUSTOMERS',
       value: String(customers.length),
-      sub: `${financialSummary.outstandingRewardLiability} pts ${lang === 'bn' ? 'à¦¬à¦•à§‡à§Ÿà¦¾' : 'active'}`,
+      sub: `${financialSummary.outstandingRewardLiability} pts ${lang === 'bn' ? 'বকেয়া' : 'active'}`,
       icon: Users,
       iconColor: 'text-amber-600',
     },
     {
-      label: lang === 'bn' ? 'à¦®à§‹à¦Ÿ à¦¸à§à¦Ÿà¦• à¦­à§à¦¯à¦¾à¦²à§' : 'STOCK VALUE',
+      label: lang === 'bn' ? 'মোট স্টক ভ্যালু' : 'STOCK VALUE',
       value: formatCurrency(financialSummary.totalInventoryValue, lang),
-      sub: lang === 'bn' ? 'à¦‡à¦¨à¦­à§‡à¦¨à§à¦Ÿà¦°à¦¿ à¦…à§à¦¯à¦¾à¦¸à§‡à¦Ÿ' : 'Inventory asset value',
+      sub: lang === 'bn' ? 'ইনভেন্টরি অ্যাসেট' : 'Inventory asset value',
       icon: Store,
       iconColor: 'text-rose-600',
     },
@@ -262,7 +250,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
 
   return (
     <div className="space-y-6">
-      {/* Header Row (Screenshot 3 style) */}
+      {/* Header Row */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-2xl bg-brand-soft text-brand flex items-center justify-center shrink-0">
@@ -270,26 +258,26 @@ export function StoreAnalyticsView({ onJumpTab }) {
           </div>
           <div>
             <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
-              {lang === 'bn' ? 'à¦¸à§à¦Ÿà§‹à¦° à¦¡à§‡à¦Ÿà¦¾ à¦…à§à¦¯à¦¾à¦¨à¦¾à¦²à¦¾à¦‡à¦¸à¦¿à¦¸ à¦“ à¦—à§à¦°à§‹à¦¥' : 'Store Data Analyze & Growth'}
+              {lang === 'bn' ? 'স্টোর ডেটা অ্যানালাইসিস ও গ্রোথ' : 'Store Data Analyze & Growth'}
             </h2>
             <p className="text-xs text-slate-500">
               {lang === 'bn'
-                ? 'à¦†à¦•à¦¾à¦¶ à¦—à§à¦¯à¦¾à¦œà§‡à¦Ÿ à¦¹à¦¾à¦‰à¦¸-à¦à¦° à¦°à¦¿à§Ÿà§‡à¦²-à¦Ÿà¦¾à¦‡à¦® à¦¬à¦¿à¦•à§à¦°à¦¿, à¦…à¦°à§à¦¡à¦¾à¦°, à¦²à¦¾à¦­ à¦“ à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦° à¦°à¦¿à¦ªà§‹à¦°à§à¦Ÿ'
+                ? 'আকাশ গ্যাজেট হাউস-এর রিয়েল-টাইম বিক্রি, অর্ডার, লাভ ও কাস্টমার রিপোর্ট'
                 : 'Inspect live store revenue, profit, orders, rewards & category share'}
             </p>
           </div>
         </div>
 
         <button
-          onClick={() => showToast(lang === 'bn' ? 'à¦²à¦¾à¦‡à¦­ à¦¡à§‡à¦Ÿà¦¾ à¦°à¦¿à¦«à§à¦°à§‡à¦¶ à¦¹à§Ÿà§‡à¦›à§‡!' : 'Live telemetry refreshed!', 'info')}
+          onClick={() => showToast(lang === 'bn' ? 'লাইভ ডেটা রিফ্রেশ হয়েছে!' : 'Live telemetry refreshed!', 'info')}
           className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-white border border-slate-200 hover:border-brand text-xs font-bold text-slate-700 hover:text-brand cursor-pointer transition-colors"
         >
           <RefreshCw className="w-3.5 h-3.5" />
-          <span>{lang === 'bn' ? 'à¦°à¦¿à¦«à§à¦°à§‡à¦¶ à¦¡à§‡à¦Ÿà¦¾' : 'Refresh Data'}</span>
+          <span>{lang === 'bn' ? 'রিফ্রেশ ডেটা' : 'Refresh Data'}</span>
         </button>
       </div>
 
-      {/* 6-Card Top KPI Strip (Screenshot 3 style) */}
+      {/* 6-Card Top KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
         {kpiCards.map((card, i) => {
           const Icon = card.icon;
@@ -313,29 +301,27 @@ export function StoreAnalyticsView({ onJumpTab }) {
         })}
       </div>
 
-      {/* Middle Row: Smooth SVG Growth Area Chart + Order Status Donut (Screenshot 1 style) */}
+      {/* Middle Row: Smooth SVG Growth Area Chart + Order Status Donut */}
       <div className="grid xl:grid-cols-12 gap-5">
-        {/* Growth Analytics Chart */}
         <div className="xl:col-span-8 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-2xs space-y-4">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h3 className="text-sm sm:text-base font-extrabold text-slate-950">
-                {lang === 'bn' ? 'à¦¸à§‡à¦²à¦¸ à¦—à§à¦°à§‹à¦¥ à¦…à§à¦¯à¦¾à¦¨à¦¾à¦²à¦¿à¦Ÿà¦¿à¦•à§à¦¸' : 'Store Growth Analytics'}
+                {lang === 'bn' ? 'সেলস গ্রোথ অ্যানালিটিক্স' : 'Store Growth Analytics'}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 {lang === 'bn'
-                  ? `à¦®à§‹à¦Ÿ à¦†à§Ÿ: ${formatCurrency(financialSummary.netRevenue, 'bn')} â€¢ ${orders.length}à¦Ÿà¦¿ à¦…à¦°à§à¦¡à¦¾à¦° â€¢ ${customers.length} à¦œà¦¨ à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦°`
-                  : `Collected: ${formatCurrency(financialSummary.netRevenue, 'en')} â€¢ ${orders.length} orders â€¢ ${customers.length} customers`}
+                  ? `মোট আয়: ${formatCurrency(financialSummary.netRevenue, 'bn')} • ${orders.length}টি অর্ডার • ${customers.length} জন কাস্টমার`
+                  : `Collected: ${formatCurrency(financialSummary.netRevenue, 'en')} • ${orders.length} orders • ${customers.length} customers`}
               </p>
             </div>
 
             <div className="flex flex-col sm:items-end gap-2">
-              {/* Metric Switcher */}
               <div className="inline-flex p-0.5 rounded-xl bg-slate-100 border border-slate-200/70 text-[11px] font-bold">
                 {[
-                  { id: 'revenue', label: lang === 'bn' ? 'à¦†à§Ÿ (à§³)' : 'Revenue (à§³)' },
-                  { id: 'orders', label: lang === 'bn' ? 'à¦…à¦°à§à¦¡à¦¾à¦°' : 'Orders' },
-                  { id: 'rewards', label: lang === 'bn' ? 'à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡' : 'Rewards' },
+                  { id: 'revenue', label: lang === 'bn' ? 'আয় (৳)' : 'Revenue (৳)' },
+                  { id: 'orders', label: lang === 'bn' ? 'অর্ডার' : 'Orders' },
+                  { id: 'rewards', label: lang === 'bn' ? 'রিওয়ার্ড' : 'Rewards' },
                 ].map((m) => (
                   <button
                     key={m.id}
@@ -349,13 +335,12 @@ export function StoreAnalyticsView({ onJumpTab }) {
                 ))}
               </div>
 
-              {/* Timeframe Switcher */}
               <div className="inline-flex p-0.5 rounded-xl bg-slate-50 border border-slate-200/70 text-[11px] font-bold">
                 {[
-                  { id: 'today', label: lang === 'bn' ? 'à¦†à¦œ' : 'Today' },
-                  { id: '7d', label: lang === 'bn' ? 'à§­ à¦¦à¦¿à¦¨' : '7 Days' },
-                  { id: '30d', label: lang === 'bn' ? 'à§©à§¦ à¦¦à¦¿à¦¨' : '30 Days' },
-                  { id: '12m', label: lang === 'bn' ? 'à§§à§¨ à¦®à¦¾à¦¸' : '12 Months' },
+                  { id: 'today', label: lang === 'bn' ? 'আজ' : 'Today' },
+                  { id: '7d', label: lang === 'bn' ? '৭ দিন' : '7 Days' },
+                  { id: '30d', label: lang === 'bn' ? '৩০ দিন' : '30 Days' },
+                  { id: '12m', label: lang === 'bn' ? '১২ মাস' : '12 Months' },
                 ].map((r) => (
                   <button
                     key={r.id}
@@ -371,7 +356,6 @@ export function StoreAnalyticsView({ onJumpTab }) {
             </div>
           </div>
 
-          {/* Smooth SVG Area Curve */}
           <div className="relative w-full overflow-x-auto">
             <svg viewBox={`0 0 ${svgW} ${svgH}`} className="w-full min-w-[420px] h-auto">
               <defs>
@@ -381,15 +365,14 @@ export function StoreAnalyticsView({ onJumpTab }) {
                 </linearGradient>
               </defs>
 
-              {/* Horizontal Gridlines + Y-axis labels */}
               {[0, 0.25, 0.5, 0.75, 1].map((frac, idx) => {
                 const y = padY + usableH - frac * usableH;
                 const val = Math.round(maxChartVal * 1.15 * frac);
                 const shortVal =
                   metric === 'revenue'
                     ? val >= 1000
-                      ? `à§³${(val / 1000).toFixed(1)}k`
-                      : `à§³${val}`
+                      ? `৳${(val / 1000).toFixed(1)}k`
+                      : `৳${val}`
                     : String(val);
                 return (
                   <g key={idx}>
@@ -408,7 +391,6 @@ export function StoreAnalyticsView({ onJumpTab }) {
                 );
               })}
 
-              {/* Area Fill & Stroke */}
               <path d={areaPath} fill="url(#akashAreaGrad)" />
               <path
                 d={linePath}
@@ -418,7 +400,6 @@ export function StoreAnalyticsView({ onJumpTab }) {
                 strokeLinecap="round"
               />
 
-              {/* Interactive Data Points */}
               {points.map((pt, idx) => {
                 const active = hoveredIdx === idx;
                 return (
@@ -483,11 +464,11 @@ export function StoreAnalyticsView({ onJumpTab }) {
         <div className="xl:col-span-4 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-2xs flex flex-col justify-between gap-4">
           <div>
             <h3 className="text-sm sm:text-base font-extrabold text-slate-950">
-              {lang === 'bn' ? 'à¦…à¦°à§à¦¡à¦¾à¦° à¦¸à§à¦Ÿà§à¦¯à¦¾à¦Ÿà¦¾à¦¸ à¦¸à§à¦ªà§à¦²à¦¿à¦Ÿ' : 'Order Status Split'}
+              {lang === 'bn' ? 'অর্ডার স্ট্যাটাস স্প্লিট' : 'Order Status Split'}
             </h3>
             <p className="text-xs text-slate-500 mt-0.5">
               {lang === 'bn'
-                ? 'à¦¡à§‡à¦²à¦¿à¦­à¦¾à¦°à§à¦¡, à¦•à§à¦°à¦¿à§Ÿà¦¾à¦°, à¦ªà§à¦¯à¦¾à¦•à¦¿à¦‚ à¦“ à¦¨à¦¤à§à¦¨ à¦…à¦°à§à¦¡à¦¾à¦°à§‡à¦° à¦…à¦¨à§à¦ªà¦¾à¦¤'
+                ? 'ডেলিভার্ড, কুরিয়ার, প্যাকিং ও নতুন অর্ডারের অনুপাত'
                 : 'Delivered, in-transit, packed & new order distribution'}
             </p>
           </div>
@@ -496,7 +477,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
             <DonutRing
               segments={statusCounts}
               centerValue={orders.length}
-              centerLabel={lang === 'bn' ? 'à¦…à¦°à§à¦¡à¦¾à¦°' : 'ORDERS'}
+              centerLabel={lang === 'bn' ? 'অর্ডার' : 'ORDERS'}
             />
             <div className="flex-1 space-y-2 text-xs">
               {statusCounts.map((s, idx) => {
@@ -519,30 +500,29 @@ export function StoreAnalyticsView({ onJumpTab }) {
           <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
             <span className="text-emerald-700 flex items-center gap-1.5">
               <CheckCircle2 className="w-4 h-4" />
-              {lang === 'bn' ? 'à¦¸à¦•à§à¦°à¦¿à§Ÿ à¦¡à§‡à¦²à¦¿à¦­à¦¾à¦°à¦¿ à¦ªà¦¾à¦‡à¦ªà¦²à¦¾à¦‡à¦¨' : 'Active Fulfillment'}
+              {lang === 'bn' ? 'সক্রিয় ডেলিভারি পাইপলাইন' : 'Active Fulfillment'}
             </span>
             <button
               onClick={() => onJumpTab?.('orders')}
               className="text-brand hover:underline cursor-pointer"
             >
-              {lang === 'bn' ? 'à¦¸à¦¬ à¦…à¦°à§à¦¡à¦¾à¦° â†’' : 'View All â†’'}
+              {lang === 'bn' ? 'সব অর্ডার →' : 'View All →'}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Bottom Row: Ranked Category Revenue Bars + Customer Loyalty Donut (Screenshot 1 & 3 style) */}
+      {/* Bottom Row: Ranked Category Revenue Bars + Customer Loyalty Donut */}
       <div className="grid xl:grid-cols-12 gap-5">
-        {/* Ranked Category Revenue Bars */}
         <div className="xl:col-span-7 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-2xs space-y-4">
           <div className="flex items-center justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-extrabold text-slate-950">
-                {lang === 'bn' ? 'à¦Ÿà¦ª à¦•à§à¦¯à¦¾à¦Ÿà¦¾à¦—à¦°à¦¿ à¦¬à¦¿à¦•à§à¦°à¦¿ à¦“ à¦¶à§‡à§Ÿà¦¾à¦°' : 'Top Categories by Revenue & Stock'}
+                {lang === 'bn' ? 'টপ ক্যাটাগরি বিক্রি ও শেয়ার' : 'Top Categories by Revenue & Stock'}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 {lang === 'bn'
-                  ? 'à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦•à§à¦¯à¦¾à¦Ÿà¦¾à¦—à¦°à¦¿à¦° à¦ªà¦£à§à¦¯ à¦¸à¦‚à¦–à§à¦¯à¦¾, à¦¬à¦¿à¦•à§à¦°à¦¿à¦¤ à¦†à§Ÿ à¦“ à¦¶à§‡à§Ÿà¦¾à¦°'
+                  ? 'প্রতিটি ক্যাটাগরির পণ্য সংখ্যা, বিক্রিত আয় ও শেয়ার'
                   : 'Revenue share, SKU count & stock distribution per category'}
               </p>
             </div>
@@ -550,7 +530,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
               onClick={() => onJumpTab?.('products')}
               className="text-xs font-extrabold text-brand hover:underline cursor-pointer"
             >
-              {lang === 'bn' ? 'à¦ªà¦£à§à¦¯ à¦¦à§‡à¦–à§à¦¨ â€º' : 'Configure SKUs â€º'}
+              {lang === 'bn' ? 'পণ্য দেখুন ›' : 'Configure SKUs ›'}
             </button>
           </div>
 
@@ -572,7 +552,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
 
                   <div className="flex items-center gap-2.5 shrink-0">
                     <span className="text-[11px] text-slate-500">
-                      {row.skuCount} SKUs â€¢ {row.orderUnits} {lang === 'bn' ? 'à¦¬à¦¿à¦•à§à¦°à¦¿' : 'sold'}
+                      {row.skuCount} SKUs • {row.orderUnits} {lang === 'bn' ? 'বিক্রি' : 'sold'}
                     </span>
                     <span className="font-extrabold text-slate-950">
                       {formatCurrency(row.revenue > 0 ? row.revenue : row.stockValue, lang)}
@@ -597,16 +577,15 @@ export function StoreAnalyticsView({ onJumpTab }) {
           </div>
         </div>
 
-        {/* Customer Loyalty & Verification Donut */}
         <div className="xl:col-span-5 bg-white rounded-3xl border border-slate-200/80 p-5 shadow-2xs flex flex-col justify-between gap-4">
           <div className="flex items-start justify-between gap-2">
             <div>
               <h3 className="text-sm sm:text-base font-extrabold text-slate-950">
-                {lang === 'bn' ? 'à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦° à¦“ à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡ à¦²à§Ÿà§à¦¯à¦¾à¦²à¦Ÿà¦¿' : 'Customer Onboarding & Rewards'}
+                {lang === 'bn' ? 'কাস্টমার ও রিওয়ার্ড লয়্যালটি' : 'Customer Onboarding & Rewards'}
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">
                 {lang === 'bn'
-                  ? 'à¦°à§‡à¦œà¦¿à¦¸à§à¦Ÿà¦¾à¦°à§à¦¡ à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦°à¦¦à§‡à¦° à¦²à§Ÿà§à¦¯à¦¾à¦²à¦Ÿà¦¿ à¦“ à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡ à¦¸à§à¦Ÿà§à¦¯à¦¾à¦Ÿà¦¾à¦¸'
+                  ? 'রেজিস্টার্ড কাস্টমারদের লয়্যালটি ও রিওয়ার্ড স্ট্যাটাস'
                   : 'Registered buyer tiers & active reward points status'}
               </p>
             </div>
@@ -614,7 +593,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
               onClick={() => onJumpTab?.('customers')}
               className="text-xs font-extrabold text-brand hover:underline cursor-pointer shrink-0"
             >
-              {lang === 'bn' ? 'à¦¬à¦¿à¦¸à§à¦¤à¦¾à¦°à¦¿à¦¤ â€º' : 'Review â€º'}
+              {lang === 'bn' ? 'বিস্তারিত ›' : 'Review ›'}
             </button>
           </div>
 
@@ -622,7 +601,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
             <DonutRing
               segments={customerSplit}
               centerValue={customers.length}
-              centerLabel={lang === 'bn' ? 'à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦°' : 'BUYERS'}
+              centerLabel={lang === 'bn' ? 'কাস্টমার' : 'BUYERS'}
             />
             <div className="flex-1 space-y-2.5 text-xs">
               {customerSplit.map((s, i) => {
@@ -649,9 +628,9 @@ export function StoreAnalyticsView({ onJumpTab }) {
             >
               <span className="flex items-center gap-1.5">
                 <Award className="w-4 h-4 text-brand" />
-                {lang === 'bn' ? 'à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡ à¦—à¦¿à¦«à¦Ÿ' : 'Gift Points'}
+                {lang === 'bn' ? 'রিওয়ার্ড গিফট' : 'Gift Points'}
               </span>
-              <span className="text-brand font-extrabold">â€º</span>
+              <span className="text-brand font-extrabold">›</span>
             </button>
             <button
               onClick={() => onJumpTab?.('invoices')}
@@ -659,9 +638,9 @@ export function StoreAnalyticsView({ onJumpTab }) {
             >
               <span className="flex items-center gap-1.5">
                 <CreditCard className="w-4 h-4 text-emerald-600" />
-                {lang === 'bn' ? 'à¦‡à¦¨à¦­à§Ÿà§‡à¦¸ à¦¬à¦¿à¦²' : 'Invoices'}
+                {lang === 'bn' ? 'ইনভয়েস বিল' : 'Invoices'}
               </span>
-              <span className="text-emerald-600 font-extrabold">â€º</span>
+              <span className="text-emerald-600 font-extrabold">›</span>
             </button>
           </div>
         </div>
@@ -670,7 +649,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
   );
 }
 
-/* ==================== INVOICES & BILLING TABLE (Screenshot 2 style) ==================== */
+/* ==================== INVOICES & BILLING TABLE ==================== */
 export function InvoicesTableView() {
   const { lang, orders } = useStore();
 
@@ -679,11 +658,11 @@ export function InvoicesTableView() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
-            {lang === 'bn' ? 'à¦‡à¦¨à¦­à§Ÿà§‡à¦¸ à¦“ à¦¬à¦¿à¦²à¦¿à¦‚ à¦¤à¦¾à¦²à¦¿à¦•à¦¾' : 'Invoices & Billing Ledger'}
+            {lang === 'bn' ? 'ইনভয়েস ও বিলিং তালিকা' : 'Invoices & Billing Ledger'}
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             {lang === 'bn'
-              ? 'à¦ªà§à¦°à¦¤à¦¿à¦Ÿà¦¿ à¦…à¦°à§à¦¡à¦¾à¦°à§‡à¦° à¦¸à§à¦¬à§Ÿà¦‚à¦•à§à¦°à¦¿à§Ÿ à¦‡à¦¨à¦­à§Ÿà§‡à¦¸, à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ à¦®à¦¾à¦§à§à¦¯à¦®, à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡ à¦“ à¦¸à§à¦Ÿà§à¦¯à¦¾à¦Ÿà¦¾à¦¸'
+              ? 'প্রতিটি অর্ডারের স্বয়ংক্রিয় ইনভয়েস, পেমেন্ট মাধ্যম, রিওয়ার্ড ও স্ট্যাটাস'
               : 'Auto-generated invoices with payment channel, reward points & paid status'}
           </p>
         </div>
@@ -692,71 +671,71 @@ export function InvoicesTableView() {
           className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-brand text-white text-xs font-bold cursor-pointer transition-colors"
         >
           <Printer className="w-3.5 h-3.5" />
-          <span>{lang === 'bn' ? 'à¦¸à¦¬ à¦‡à¦¨à¦­à§Ÿà§‡à¦¸ à¦ªà§à¦°à¦¿à¦¨à§à¦Ÿ' : 'Print Report'}</span>
+          <span>{lang === 'bn' ? 'সব ইনভয়েস প্রিন্ট' : 'Print Report'}</span>
         </button>
       </div>
 
       <div className="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
-        <table className="w-full text-left border-collapse min-w-[680px]">
+        <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-              <th className="py-3.5 px-4">Invoice #</th>
-              <th className="py-3.5 px-4">{lang === 'bn' ? 'à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦°' : 'Customer'}</th>
-              <th className="py-3.5 px-4">{lang === 'bn' ? 'à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ' : 'Payment'}</th>
-              <th className="py-3.5 px-4">{lang === 'bn' ? 'à¦°à¦¿à¦“à§Ÿà¦¾à¦°à§à¦¡ / à¦†à¦‡à¦Ÿà§‡à¦®' : 'Items & Reward'}</th>
-              <th className="py-3.5 px-4 text-right">{lang === 'bn' ? 'à¦®à§‹à¦Ÿ à¦Ÿà¦¾à¦•à¦¾' : 'Amount'}</th>
-              <th className="py-3.5 px-4 text-center">{lang === 'bn' ? 'à¦¸à§à¦Ÿà§à¦¯à¦¾à¦Ÿà¦¾à¦¸' : 'Status'}</th>
-              <th className="py-3.5 px-4 text-right">{lang === 'bn' ? 'à¦¤à¦¾à¦°à¦¿à¦–' : 'Issued'}</th>
+            <tr className="border-b border-slate-200 bg-slate-50/80 text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+              <th className="py-3 px-3">Invoice #</th>
+              <th className="py-3 px-3">{lang === 'bn' ? 'কাস্টমার' : 'Customer'}</th>
+              <th className="py-3 px-3">{lang === 'bn' ? 'পেমেন্ট' : 'Payment'}</th>
+              <th className="py-3 px-3">{lang === 'bn' ? 'রিওয়ার্ড / আইটেম' : 'Items'}</th>
+              <th className="py-3 px-3 text-right">{lang === 'bn' ? 'টাকা' : 'Amount'}</th>
+              <th className="py-3 px-3 text-center">{lang === 'bn' ? 'স্ট্যাটাস' : 'Status'}</th>
+              <th className="py-3 px-3 text-right hidden md:table-cell">{lang === 'bn' ? 'তারিখ' : 'Issued'}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
+          <tbody className="divide-y divide-slate-100 text-xs">
             {orders.map((order) => {
               const isPaid = order.paymentMethod !== 'cod' || order.statusIndex === 3;
               const invId = order.id.replace('AK-', 'INV-');
               return (
                 <tr key={order.id} className="hover:bg-slate-50/80 transition-colors">
-                  <td className="py-3.5 px-4 font-mono font-extrabold text-slate-900 whitespace-nowrap">
+                  <td className="py-3 px-3 font-mono font-extrabold text-slate-900 whitespace-nowrap">
                     {invId}
                   </td>
-                  <td className="py-3.5 px-4">
+                  <td className="py-3 px-3">
                     <p className="font-bold text-slate-900">{order.customer.name}</p>
                     <p className="text-[11px] text-slate-400">
                       {order.customer.email || order.customer.phone}
                     </p>
                   </td>
-                  <td className="py-3.5 px-4">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-[11px] font-bold uppercase">
+                  <td className="py-3 px-3">
+                    <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-[10px] font-bold uppercase">
                       <Store className="w-3 h-3 text-slate-500" />
                       {order.paymentMethod}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4">
-                    <div className="flex flex-wrap items-center gap-1.5">
+                  <td className="py-3 px-3">
+                    <div className="flex flex-wrap items-center gap-1">
                       <span className="font-semibold text-slate-800">
-                        {order.items.length} {lang === 'bn' ? 'à¦†à¦‡à¦Ÿà§‡à¦®' : 'items'}
+                        {order.items.length} {lang === 'bn' ? 'আইটেম' : 'items'}
                       </span>
                       {order.earnedPoints > 0 && (
-                        <span className="px-2 py-0.5 rounded bg-brand-soft text-brand text-[10px] font-extrabold uppercase">
+                        <span className="px-1.5 py-0.5 rounded bg-brand-soft text-brand text-[10px] font-extrabold uppercase">
                           +{order.earnedPoints} PTS
                         </span>
                       )}
                     </div>
                   </td>
-                  <td className="py-3.5 px-4 text-right font-extrabold text-slate-950 whitespace-nowrap">
+                  <td className="py-3 px-3 text-right font-extrabold text-slate-950 whitespace-nowrap">
                     {formatCurrency(order.total, lang)}
                   </td>
-                  <td className="py-3.5 px-4 text-center">
+                  <td className="py-3 px-3 text-center">
                     <span
-                      className={`inline-block px-3 py-1 rounded-full text-[11px] font-extrabold ${
+                      className={`inline-block px-2.5 py-0.5 rounded-full text-[10px] font-extrabold whitespace-nowrap ${
                         isPaid
                           ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70'
                           : 'bg-amber-50 text-amber-800 border border-amber-200/70'
                       }`}
                     >
-                      {isPaid ? (lang === 'bn' ? 'à¦ªà§‡à¦‡à¦¡' : 'Paid') : lang === 'bn' ? 'COD à¦¬à¦¾à¦•à¦¿' : 'COD Due'}
+                      {isPaid ? (lang === 'bn' ? 'পেইড' : 'Paid') : lang === 'bn' ? 'COD বাকি' : 'COD Due'}
                     </span>
                   </td>
-                  <td className="py-3.5 px-4 text-right text-xs text-slate-500 whitespace-nowrap font-mono">
+                  <td className="py-3 px-3 text-right text-[11px] text-slate-500 whitespace-nowrap font-mono hidden md:table-cell">
                     {new Date(order.createdAt).toLocaleDateString('en-US', {
                       month: 'short',
                       day: '2-digit',
@@ -783,11 +762,11 @@ export function SupportHelpdeskView() {
       <div>
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 flex items-center gap-2">
           <LifeBuoy className="w-5 h-5 text-brand" />
-          {lang === 'bn' ? 'à¦¸à¦¾à¦ªà§‹à¦°à§à¦Ÿ à¦¹à§‡à¦²à§à¦ªà¦¡à§‡à¦¸à§à¦•' : 'Support Helpdesk'}
+          {lang === 'bn' ? 'সাপোর্ট হেল্পডেস্ক' : 'Support Helpdesk'}
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           {lang === 'bn'
-            ? 'à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦°à¦¦à§‡à¦° à¦ªà§à¦°à¦¶à§à¦¨ à¦“ à¦…à¦­à¦¿à¦¯à§‹à¦—à§‡à¦° à¦¦à§à¦°à§à¦¤ à¦‰à¦¤à§à¦¤à¦° à¦¦à¦¿à¦¨ à¦à¦¬à¦‚ à¦¸à§à¦Ÿà§à¦¯à¦¾à¦Ÿà¦¾à¦¸ à¦¸à¦®à¦¾à¦§à¦¾à¦¨ à¦•à¦°à§à¦¨'
+            ? 'কাস্টমারদের প্রশ্ন ও অভিযোগের দ্রুত উত্তর দিন এবং স্ট্যাটাস সমাধান করুন'
             : 'Respond to buyer inquiries and resolve open support tickets'}
         </p>
       </div>
@@ -810,10 +789,10 @@ export function SupportHelpdeskView() {
                 >
                   {tk.status === 'resolved'
                     ? lang === 'bn'
-                      ? 'à¦¸à¦®à¦¾à¦§à¦¾à¦¨ à¦¹à§Ÿà§‡à¦›à§‡'
+                      ? 'সমাধান হয়েছে'
                       : 'Resolved'
                     : lang === 'bn'
-                      ? 'à¦“à¦ªà§‡à¦¨ à¦Ÿà¦¿à¦•à¦¿à¦Ÿ'
+                      ? 'ওপেন টিকিট'
                       : 'Open'}
                 </span>
               </div>
@@ -836,7 +815,7 @@ export function SupportHelpdeskView() {
                 type="text"
                 value={replies[tk.id] || ''}
                 onChange={(e) => setReplies({ ...replies, [tk.id]: e.target.value })}
-                placeholder={lang === 'bn' ? 'à¦°à¦¿à¦ªà§à¦²à¦¾à¦‡ à¦²à¦¿à¦–à§à¦¨...' : 'Type quick reply...'}
+                placeholder={lang === 'bn' ? 'রিপ্লাই লিখুন...' : 'Type quick reply...'}
                 className="flex-1 min-w-[200px] px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-brand"
               />
               <button
@@ -848,10 +827,10 @@ export function SupportHelpdeskView() {
               >
                 {tk.status === 'open'
                   ? lang === 'bn'
-                    ? 'à¦‰à¦¤à§à¦¤à¦° à¦¦à¦¿à¦¨ à¦“ à¦¸à¦®à¦¾à¦§à¦¾à¦¨ à¦•à¦°à§à¦¨'
+                    ? 'উত্তর দিন ও সমাধান করুন'
                     : 'Reply & Resolve'
                   : lang === 'bn'
-                    ? 'à¦ªà§à¦¨à¦°à¦¾à§Ÿ à¦“à¦ªà§‡à¦¨ à¦•à¦°à§à¦¨'
+                    ? 'পুনরায় ওপেন করুন'
                     : 'Re-open'}
               </button>
             </div>
@@ -871,18 +850,18 @@ export function AnnouncementsView() {
       <div>
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 flex items-center gap-2">
           <Megaphone className="w-5 h-5 text-brand" />
-          {lang === 'bn' ? 'à¦²à¦¾à¦‡à¦­ à¦…à§à¦¯à¦¾à¦¨à¦¾à¦‰à¦¨à§à¦¸à¦®à§‡à¦¨à§à¦Ÿ à¦¬à§à¦¯à¦¾à¦¨à¦¾à¦°' : 'Live Storefront Announcements'}
+          {lang === 'bn' ? 'লাইভ অ্যানাউন্সমেন্ট ব্যানার' : 'Live Storefront Announcements'}
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           {lang === 'bn'
-            ? 'à¦à¦–à¦¾à¦¨à§‡ à¦¯à§‡à¦•à§‹à¦¨à§‹ à¦…à¦«à¦¾à¦° à¦¬à¦¾ à¦¨à§‹à¦Ÿà¦¿à¦¶ à¦²à¦¿à¦–à¦²à§‡à¦‡ à¦“à§Ÿà§‡à¦¬à¦¸à¦¾à¦‡à¦Ÿà§‡à¦° à¦à¦•à¦¦à¦® à¦‰à¦ªà¦°à§‡ à¦¸à¦¾à¦¥à§‡ à¦¸à¦¾à¦¥à§‡ à¦²à¦¾à¦‡à¦­ à¦¦à§‡à¦–à¦¾à¦¬à§‡!'
+            ? 'এখানে যেকোনো অফার বা নোটিশ লিখলেই ওয়েবসাইটের একদম উপরে সাথে সাথে লাইভ দেখাবে!'
             : 'Edit or toggle the top promo banner shown live across your entire storefront.'}
         </p>
       </div>
 
       <label className="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200 cursor-pointer">
         <span className="text-sm font-extrabold text-slate-900">
-          {lang === 'bn' ? 'à¦Ÿà¦ª à¦…à§à¦¯à¦¾à¦¨à¦¾à¦‰à¦¨à§à¦¸à¦®à§‡à¦¨à§à¦Ÿ à¦¬à¦¾à¦° à¦šà¦¾à¦²à§ à¦°à¦¾à¦–à§à¦¨' : 'Enable Top Announcement Bar'}
+          {lang === 'bn' ? 'টপ অ্যানাউন্সমেন্ট বার চালু রাখুন' : 'Enable Top Announcement Bar'}
         </span>
         <input
           type="checkbox"
@@ -895,7 +874,7 @@ export function AnnouncementsView() {
       <div className="space-y-3">
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
-            {lang === 'bn' ? 'à¦…à§à¦¯à¦¾à¦¨à¦¾à¦‰à¦¨à§à¦¸à¦®à§‡à¦¨à§à¦Ÿ à¦Ÿà§‡à¦•à§à¦¸à¦Ÿ (à¦¬à¦¾à¦‚à¦²à¦¾)' : 'Announcement Text (Bangla)'}
+            {lang === 'bn' ? 'অ্যানাউন্সমেন্ট টেক্সট (বাংলা)' : 'Announcement Text (Bangla)'}
           </label>
           <input
             type="text"
@@ -907,7 +886,7 @@ export function AnnouncementsView() {
 
         <div>
           <label className="block text-xs font-bold text-slate-700 mb-1.5">
-            {lang === 'bn' ? 'à¦…à§à¦¯à¦¾à¦¨à¦¾à¦‰à¦¨à§à¦¸à¦®à§‡à¦¨à§à¦Ÿ à¦Ÿà§‡à¦•à§à¦¸à¦Ÿ (English)' : 'Announcement Text (English)'}
+            {lang === 'bn' ? 'অ্যানাউন্সমেন্ট টেক্সট (English)' : 'Announcement Text (English)'}
           </label>
           <input
             type="text"
@@ -918,11 +897,11 @@ export function AnnouncementsView() {
         </div>
 
         <button
-          onClick={() => showToast(lang === 'bn' ? 'à¦²à¦¾à¦‡à¦­ à¦…à§à¦¯à¦¾à¦¨à¦¾à¦‰à¦¨à§à¦¸à¦®à§‡à¦¨à§à¦Ÿ à¦†à¦ªà¦¡à§‡à¦Ÿ à¦¹à§Ÿà§‡à¦›à§‡!' : 'Live announcement updated!')}
+          onClick={() => showToast(lang === 'bn' ? 'লাইভ অ্যানাউন্সমেন্ট আপডেট হয়েছে!' : 'Live announcement updated!')}
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-extrabold cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
-          <span>{lang === 'bn' ? 'à¦²à¦¾à¦‡à¦­ à¦†à¦ªà¦¡à§‡à¦Ÿ à¦¹à§Ÿà§‡à¦›à§‡ âœ“' : 'Saved Live âœ“'}</span>
+          <span>{lang === 'bn' ? 'লাইভ আপডেট হয়েছে ✓' : 'Saved Live ✓'}</span>
         </button>
       </div>
     </div>
@@ -951,23 +930,22 @@ export function CouponsManagerView() {
       <div>
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 flex items-center gap-2">
           <Gift className="w-5 h-5 text-brand" />
-          {lang === 'bn' ? 'à¦•à§à¦ªà¦¨ à¦•à§‹à¦¡ à¦“ à¦…à§à¦¯à¦¾à¦«à¦¿à¦²à¦¿à§Ÿà§‡à¦Ÿ à¦¡à¦¿à¦¸à¦•à¦¾à¦‰à¦¨à§à¦Ÿ' : 'Coupons & Promo Codes Manager'}
+          {lang === 'bn' ? 'কুপন কোড ও অ্যাফিলিয়েট ডিসকাউন্ট' : 'Coupons & Promo Codes Manager'}
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           {lang === 'bn'
-            ? 'à¦¨à¦¤à§à¦¨ à¦ªà§à¦°à§‹à¦®à§‹ à¦•à§‹à¦¡ à¦¤à§ˆà¦°à¦¿ à¦•à¦°à§à¦¨ â€” à¦•à¦¾à¦¸à§à¦Ÿà¦®à¦¾à¦°à¦°à¦¾ à¦¸à¦¾à¦¥à§‡ à¦¸à¦¾à¦¥à§‡ à¦•à¦¾à¦°à§à¦Ÿà§‡ à¦¬à§à¦¯à¦¬à¦¹à¦¾à¦° à¦•à¦°à§‡ à¦›à¦¾à§œ à¦ªà¦¾à¦¬à§‡!'
+            ? 'নতুন প্রোমো কোড তৈরি করুন — কাস্টমাররা সাথে সাথে কার্টে ব্যবহার করে ছাড় পাবে!'
             : 'Create instant promo codes that work immediately in your live shopping cart.'}
         </p>
       </div>
 
-      {/* Create Coupon Form */}
       <form
         onSubmit={handleCreate}
         className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid sm:grid-cols-5 gap-3 items-end"
       >
         <div>
           <label className="block text-[11px] font-bold text-slate-600 mb-1">
-            {lang === 'bn' ? 'à¦•à§à¦ªà¦¨ à¦•à§‹à¦¡ *' : 'Code *'}
+            {lang === 'bn' ? 'কুপন কোড *' : 'Code *'}
           </label>
           <input
             type="text"
@@ -980,21 +958,21 @@ export function CouponsManagerView() {
         </div>
         <div>
           <label className="block text-[11px] font-bold text-slate-600 mb-1">
-            {lang === 'bn' ? 'à¦§à¦°à¦¨' : 'Type'}
+            {lang === 'bn' ? 'ধরন' : 'Type'}
           </label>
           <select
             value={couponForm.type}
             onChange={(e) => setCouponForm({ ...couponForm, type: e.target.value })}
             className="w-full px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-xl"
           >
-            <option value="percent">{lang === 'bn' ? 'à¦¶à¦¤à¦¾à¦‚à¦¶ (%)' : 'Percent (%)'}</option>
-            <option value="flat">{lang === 'bn' ? 'à¦¨à¦¿à¦°à§à¦¦à¦¿à¦·à§à¦Ÿ à¦Ÿà¦¾à¦•à¦¾ (à§³)' : 'Flat (à§³)'}</option>
-            <option value="freeship">{lang === 'bn' ? 'à¦«à§à¦°à¦¿ à¦¡à§‡à¦²à¦¿à¦­à¦¾à¦°à¦¿' : 'Free Shipping'}</option>
+            <option value="percent">{lang === 'bn' ? 'শতাংশ (%)' : 'Percent (%)'}</option>
+            <option value="flat">{lang === 'bn' ? 'নির্দিষ্ট টাকা (৳)' : 'Flat (৳)'}</option>
+            <option value="freeship">{lang === 'bn' ? 'ফ্রি ডেলিভারি' : 'Free Shipping'}</option>
           </select>
         </div>
         <div>
           <label className="block text-[11px] font-bold text-slate-600 mb-1">
-            {lang === 'bn' ? 'à¦ªà¦°à¦¿à¦®à¦¾à¦£' : 'Value'}
+            {lang === 'bn' ? 'পরিমাণ' : 'Value'}
           </label>
           <input
             type="number"
@@ -1007,7 +985,7 @@ export function CouponsManagerView() {
         </div>
         <div>
           <label className="block text-[11px] font-bold text-slate-600 mb-1">
-            {lang === 'bn' ? 'à¦¸à¦°à§à¦¬à¦¨à¦¿à¦®à§à¦¨ à¦…à¦°à§à¦¡à¦¾à¦° (à§³)' : 'Min Order (à§³)'}
+            {lang === 'bn' ? 'সর্বনিম্ন অর্ডার (৳)' : 'Min Order (৳)'}
           </label>
           <input
             type="number"
@@ -1022,11 +1000,10 @@ export function CouponsManagerView() {
           className="py-2.5 px-4 rounded-xl bg-brand hover:bg-brand-dark text-white text-xs font-extrabold inline-flex items-center justify-center gap-1 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          <span>{lang === 'bn' ? 'à¦¯à§‹à¦— à¦•à¦°à§à¦¨' : 'Create'}</span>
+          <span>{lang === 'bn' ? 'যোগ করুন' : 'Create'}</span>
         </button>
       </form>
 
-      {/* Active Coupons List */}
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
         {Object.entries(dynamicPromos).map(([code, rule]) => (
           <div
@@ -1041,8 +1018,8 @@ export function CouponsManagerView() {
               <p className="text-xs font-bold text-emerald-700 mt-1">{rule.label}</p>
               <p className="text-[11px] text-slate-400">
                 {lang === 'bn'
-                  ? `à¦¸à¦°à§à¦¬à¦¨à¦¿à¦®à§à¦¨ à¦…à¦°à§à¦¡à¦¾à¦°: à§³${rule.minOrder || 0}`
-                  : `Min order: à§³${rule.minOrder || 0}`}
+                  ? `সর্বনিম্ন অর্ডার: ৳${rule.minOrder || 0}`
+                  : `Min order: ৳${rule.minOrder || 0}`}
               </p>
             </div>
             <button
@@ -1059,7 +1036,7 @@ export function CouponsManagerView() {
   );
 }
 
-/* ==================== PAYMENT GATEWAYS HUB (Screenshot 5 style) ==================== */
+/* ==================== PAYMENT GATEWAYS HUB ==================== */
 const INITIAL_GATEWAYS = [
   {
     id: 'sslcommerz',
@@ -1204,7 +1181,7 @@ export function PaymentGatewaysView() {
   const toggleGateway = (id) => {
     const next = gateways.map((g) => (g.id === id ? { ...g, enabled: !g.enabled } : g));
     persist(next);
-    showToast(lang === 'bn' ? 'à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ à¦—à§‡à¦Ÿà¦“à§Ÿà§‡ à¦¸à§à¦Ÿà§à¦¯à¦¾à¦Ÿà¦¾à¦¸ à¦†à¦ªà¦¡à§‡à¦Ÿ à¦¹à§Ÿà§‡à¦›à§‡' : 'Gateway status updated', 'info');
+    showToast(lang === 'bn' ? 'পেমেন্ট গেটওয়ে স্ট্যাটাস আপডেট হয়েছে' : 'Gateway status updated', 'info');
   };
 
   const testGateway = (id) => {
@@ -1217,7 +1194,7 @@ export function PaymentGatewaysView() {
         : g
     );
     persist(next);
-    showToast(lang === 'bn' ? 'à¦—à§‡à¦Ÿà¦“à§Ÿà§‡ API à¦•à¦¾à¦¨à§‡à¦•à¦¶à¦¨ à¦Ÿà§‡à¦¸à§à¦Ÿ à¦¸à¦«à¦²!' : 'Gateway API test succeeded!');
+    showToast(lang === 'bn' ? 'গেটওয়ে API কানেকশন টেস্ট সফল!' : 'Gateway API test succeeded!');
   };
 
   const handleSaveKeys = (e) => {
@@ -1234,7 +1211,7 @@ export function PaymentGatewaysView() {
     );
     persist(next);
     setEditingGw(null);
-    showToast(lang === 'bn' ? 'à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ API à¦•à§€ à¦¸à§‡à¦­ à¦“ à¦šà¦¾à¦²à§ à¦¹à§Ÿà§‡à¦›à§‡!' : 'Gateway API keys saved & activated!');
+    showToast(lang === 'bn' ? 'পেমেন্ট API কী সেভ ও চালু হয়েছে!' : 'Gateway API keys saved & activated!');
   };
 
   return (
@@ -1242,16 +1219,15 @@ export function PaymentGatewaysView() {
       <div>
         <h2 className="text-lg sm:text-xl font-extrabold text-slate-950 flex items-center gap-2">
           <CreditCard className="w-5 h-5 text-brand" />
-          {lang === 'bn' ? 'à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ à¦—à§‡à¦Ÿà¦“à§Ÿà§‡ à¦“ API à¦‡à¦¨à§à¦Ÿà¦¿à¦—à§à¦°à§‡à¦¶à¦¨' : 'Payment Gateways & API Hub'}
+          {lang === 'bn' ? 'পেমেন্ট গেটওয়ে ও API ইন্টিগ্রেশন' : 'Payment Gateways & API Hub'}
         </h2>
         <p className="text-xs text-slate-500 mt-1">
           {lang === 'bn'
-            ? 'à¦¬à¦¾à¦‚à¦²à¦¾à¦¦à§‡à¦¶ à¦“ à¦†à¦¨à§à¦¤à¦°à§à¦œà¦¾à¦¤à¦¿à¦• à§¯à¦Ÿà¦¿ à¦ªà§‡à¦®à§‡à¦¨à§à¦Ÿ à¦—à§‡à¦Ÿà¦“à§Ÿà§‡ (SSLCommerz, bKash, Nagad, ShurjoPay, UddoktaPay, Stripe) à¦¸à¦¹à¦œà§‡à¦‡ à¦•à¦¨à¦«à¦¿à¦—à¦¾à¦° à¦“ à¦Ÿà§‡à¦¸à§à¦Ÿ à¦•à¦°à§à¦¨'
+            ? 'বাংলাদেশ ও আন্তর্জাতিক ৯টি পেমেন্ট গেটওয়ে (SSLCommerz, bKash, Nagad, ShurjoPay, UddoktaPay, Stripe) সহজেই কনফিগার ও টেস্ট করুন'
             : 'Configure, test & activate 9 Bangladesh & global payment gateways in 1 click'}
         </p>
       </div>
 
-      {/* Configure Keys Modal */}
       {editingGw && (
         <div
           className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4"
@@ -1340,7 +1316,7 @@ export function PaymentGatewaysView() {
                       keys: { ...editingGw.keys, secretKey: e.target.value },
                     })
                   }
-                  placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+                  placeholder="••••••••••••"
                   className="w-full px-3 py-2 text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl"
                 />
               </div>
@@ -1351,13 +1327,12 @@ export function PaymentGatewaysView() {
               className="w-full py-3 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer"
             >
               <KeyRound className="w-4 h-4" />
-              <span>{lang === 'bn' ? 'API à¦•à§€ à¦¸à§‡à¦­ à¦“ à¦šà¦¾à¦²à§ à¦•à¦°à§à¦¨' : 'Save & Activate Gateway'}</span>
+              <span>{lang === 'bn' ? 'API কী সেভ ও চালু করুন' : 'Save & Activate Gateway'}</span>
             </button>
           </form>
         </div>
       )}
 
-      {/* 3-Column Gateway Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
         {gateways.map((gw) => {
           const savedKeysCount = Object.values(gw.keys || {}).filter((v) => String(v).trim()).length;
@@ -1370,7 +1345,6 @@ export function PaymentGatewaysView() {
               }`}
             >
               <div className="space-y-3">
-                {/* Top Row: Icon + Name + Toggle */}
                 <div className="flex items-start justify-between gap-2">
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
@@ -1403,12 +1377,11 @@ export function PaymentGatewaysView() {
                   )}
                 </div>
 
-                {/* Status & Currency Pills */}
                 <div className="flex flex-wrap items-center gap-1.5 text-[10px] font-extrabold">
                   {gw.enabled && isConfigured ? (
                     <>
                       <span className="px-2 py-0.5 rounded-md bg-amber-50 text-amber-800 border border-amber-200">
-                        Active Â· {gw.mode}
+                        Active · {gw.mode}
                       </span>
                       <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700">
                         {savedKeysCount} keys saved
@@ -1431,7 +1404,6 @@ export function PaymentGatewaysView() {
 
                 <p className="text-xs text-slate-600 leading-relaxed">{gw.desc}</p>
 
-                {/* Live Test Verification Pill */}
                 {gw.enabled && gw.testMsg && (
                   <div className="px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-[11px] font-bold flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
@@ -1440,7 +1412,6 @@ export function PaymentGatewaysView() {
                 )}
               </div>
 
-              {/* Bottom Action Bar */}
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                 <span className="text-[11px] font-semibold text-slate-400 inline-flex items-center gap-1">
                   API Docs <ExternalLink className="w-3 h-3" />
