@@ -53,7 +53,7 @@ export const NICHE_CONFIG = {
       en: '12-Month Official Warranty • 7-Day Easy Returns',
     },
     variantLabel: { bn: 'রঙ / এডিশন বেছে নিন:', en: 'Select Finish / Edition:' },
-    addBtnLabel: { bn: 'কার্টে যোগ করুন', en: 'Add to Cart' },
+    addBtnLabel: { bn: 'কার্টে এড করেন', en: 'Add to Cart' },
     catalogTitle: { bn: '২০২৭ ফ্ল্যাগশিপ গ্যাজেট ক্যাটালগ', en: '2027 Flagship Gadget Catalog' },
     catalogSubtitle: {
       bn: '৪৮টি বাছাইকৃত স্মার্ট প্রোডাক্ট — প্রতি পেজে ১২টি করে ৪ পেজে সাজানো',
@@ -146,7 +146,7 @@ export const NICHE_CONFIG = {
       en: '100% Authentic Publisher Edition • 7-Day Free Replacement on Defects',
     },
     variantLabel: { bn: 'বইয়ের সংস্করণ (Edition) বেছে নিন:', en: 'Select Book Edition:' },
-    addBtnLabel: { bn: 'বইটি কার্টে নিন', en: 'Add Book' },
+    addBtnLabel: { bn: 'কার্টে এড করেন', en: 'Add to Cart' },
     catalogTitle: { bn: 'আকাশ বুক শপ — সেরা ৫০টি বইয়ের তাক', en: 'Akash Book Shop — Curated 50-Book Shelf' },
     catalogSubtitle: {
       bn: 'ইসলামিক, উপন্যাস, গল্প ও আত্ম-উন্নয়ন — লেখক, প্রকাশনী ও পৃষ্ঠা সংখ্যাসহ প্রতি পেজে ১২টি বই',
@@ -237,7 +237,7 @@ export const NICHE_CONFIG = {
       en: 'Open-Box Verification at Doorstep • 7-Day Easy Size & Color Exchange',
     },
     variantLabel: { bn: 'রঙ / শেড নির্বাচন করুন:', en: 'Select Color / Shade:' },
-    addBtnLabel: { bn: 'ব্যাগে যোগ করুন', en: 'Add to Bag' },
+    addBtnLabel: { bn: 'কার্টে এড করেন', en: 'Add to Cart' },
     catalogTitle: { bn: 'আকাশ ফ্যাশন হাউস — ৫০টি এক্সক্লুসিভ কালেকশন', en: "Akash Fashion House — 50 Boutique Picks" },
     catalogSubtitle: {
       bn: 'শাড়ি, থ্রি-পিস ও কুর্তি, হিজাব-আবায়া এবং ব্যাগ ও জুয়েলারি — সাইজ ও ফেব্রিকসহ প্রতি পেজে ১২টি পণ্য',

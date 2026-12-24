@@ -122,7 +122,7 @@ export default function ProductCard({ product }) {
                 }`}
               >
                 {justAdded ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
-                <span>{justAdded ? t.catalog.added : t.catalog.addToCart}</span>
+                <span>{justAdded ? t.catalog.added : addLabel}</span>
               </button>
             </div>
           </div>
