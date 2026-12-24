@@ -9,7 +9,7 @@ import WhyUsSection from './components/WhyUsSection';
 import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
 import CartDrawer from './components/CartDrawer';
-import CheckoutModal from './components/CheckoutModal';
+import CheckoutPageView from './components/CheckoutPageView';
 import OrderTrackerModal from './components/OrderTrackerModal';
 import CustomerAuthModal from './components/CustomerAuthModal';
 import CustomerPortalView from './components/CustomerPortalView';
@@ -25,13 +25,17 @@ export default function App() {
       className="min-h-screen flex flex-col text-slate-900 transition-colors duration-300"
       style={{ backgroundColor: 'var(--page-bg)' }}
     >
-      <Navbar />
+      <div className="no-print">
+        <Navbar />
+      </div>
 
       <main className="flex-1">
         {activeView === 'admin' ? (
           <AdminPanelView />
         ) : activeView === 'account' ? (
           <CustomerPortalView />
+        ) : activeView === 'checkout' ? (
+          <CheckoutPageView />
         ) : (
           <>
             <Hero />
@@ -42,16 +46,19 @@ export default function App() {
         )}
       </main>
 
-      <Footer />
+      <div className="no-print">
+        <Footer />
+      </div>
 
       {/* Global Interactive Overlays */}
-      <ProductModal />
-      <CartDrawer />
-      <CheckoutModal />
-      <OrderTrackerModal />
-      <CustomerAuthModal />
-      <DesignCustomizerDrawer />
-      <AiAssistantWidget />
+      <div className="no-print">
+        <ProductModal />
+        <CartDrawer />
+        <OrderTrackerModal />
+        <CustomerAuthModal />
+        <DesignCustomizerDrawer />
+        <AiAssistantWidget />
+      </div>
 
       {/* Toast Notification */}
       {toast && (

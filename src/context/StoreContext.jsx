@@ -1141,8 +1141,16 @@ export function StoreProvider({ children }) {
     setActiveProduct,
     isCartOpen,
     setIsCartOpen,
-    isCheckoutOpen,
-    setIsCheckoutOpen,
+    isCheckoutOpen: activeView === 'checkout',
+    setIsCheckoutOpen: (open) => {
+      if (open) {
+        setIsCartOpen(false);
+        setActiveProduct(null);
+        switchView('checkout');
+      } else if (activeView === 'checkout') {
+        switchView('store');
+      }
+    },
     isTrackerOpen,
     setIsTrackerOpen,
     trackerOrderId,
