@@ -25,11 +25,7 @@ export default function App() {
   const { toast, activeView, activeTenant, viewportMode, isPreviewFrame } = useStore();
   const isSubStore = activeTenant && activeTenant.id !== 'tenant-main';
 
-  if (!isPreviewFrame && viewportMode !== 'desktop') {
-    return <DevicePreviewFrame />;
-  }
-
-  return (
+  const appContent = (
     <div
       className="min-h-screen flex flex-col text-slate-900 transition-colors duration-300"
       style={{ backgroundColor: 'var(--page-bg)' }}
@@ -88,4 +84,10 @@ export default function App() {
       )}
     </div>
   );
+
+  if (!isPreviewFrame && viewportMode !== 'desktop') {
+    return <DevicePreviewFrame>{appContent}</DevicePreviewFrame>;
+  }
+
+  return appContent;
 }

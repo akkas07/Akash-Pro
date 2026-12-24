@@ -316,7 +316,7 @@ export default function Navbar() {
                   </button>
                 )}
 
-                {!isPreviewFrame && (
+                {!isPreviewFrame && viewportMode === 'desktop' && (
                   <div
                     role="tablist"
                     aria-label={lang === 'bn' ? 'রেসপন্সিভ ডিভাইস প্রিভিউ' : 'Responsive device preview'}

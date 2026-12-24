@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   BookOpen,
   Monitor,
@@ -30,60 +31,147 @@ const DEVICE_SPECS = {
   },
 };
 
-export default function DevicePreviewFrame() {
+function darkenHex(hex, percent = 14) {
+  try {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return hex;
+    const num = parseInt(clean, 16);
+    const r = Math.max(0, Math.round(((num >> 16) & 255) * (1 - percent / 100)));
+    const g = Math.max(0, Math.round(((num >> 8) & 255) * (1 - percent / 100)));
+    const b = Math.max(0, Math.round((num & 255) * (1 - percent / 100)));
+    return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+  } catch {
+    return hex;
+  }
+}
+
+function hexToGlow(hex) {
+  try {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, 0.28)`;
+  } catch {
+    return 'rgba(239, 73, 13, 0.28)';
+  }
+}
+
+export default function DevicePreviewFrame({ children }) {
   const {
     lang,
     t,
+    themeConfig,
     viewportMode,
     setViewportMode,
     activeTenant,
-    activeView,
     tenants,
     switchTenantShop,
   } = useStore();
 
+  const iframeRef = useRef(null);
+  const [mountNode, setMountNode] = useState(null);
   const [isLandscape, setIsLandscape] = useState(false);
-  const [windowWidth, setWindowWidth] = useState(() =>
-    typeof window !== 'undefined' ? window.innerWidth : 1440
-  );
+  const [windowDims, setWindowDims] = useState(() => ({
+    w: typeof window !== 'undefined' ? window.innerWidth : 1440,
+    h: typeof window !== 'undefined' ? window.innerHeight : 900,
+  }));
 
   useEffect(() => {
     setIsLandscape(false);
   }, [viewportMode]);
 
   useEffect(() => {
-    const onResize = () => setWindowWidth(window.innerWidth);
+    const onResize = () =>
+      setWindowDims({ w: window.innerWidth, h: window.innerHeight });
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
 
+  // Build self-contained srcDoc with exact <base href> & copied stylesheets/fonts
+  // so Tailwind media queries (390px / 768px) trigger natively with ZERO network reload or frame blocking.
+  const srcDoc = useMemo(() => {
+    if (typeof document === 'undefined') return '';
+    const baseHref = new URL('./', window.location.href).href;
+    const styleNodes = Array.from(
+      document.querySelectorAll('link[rel="stylesheet"], style')
+    )
+      .map((node) => {
+        if (node.tagName === 'LINK' && node.href) {
+          return `<link rel="stylesheet" href="${node.href}" />`;
+        }
+        return node.outerHTML;
+      })
+      .join('\n');
+
+    return `<!doctype html>
+<html lang="${lang}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="${baseHref}" />
+    ${styleNodes}
+  </head>
+  <body class="antialiased" style="margin:0;overflow-x:clip;">
+    <div id="akash-preview-root"></div>
+  </body>
+</html>`;
+  }, []);
+
+  const syncIframeTheme = (doc) => {
+    if (!doc?.documentElement || !themeConfig) return;
+    const root = doc.documentElement;
+    const radiusMap = { sharp: '10px', rounded: '24px', soft: '32px' };
+    root.lang = lang;
+    root.style.setProperty('--brand-primary', themeConfig.primaryColor);
+    root.style.setProperty(
+      '--brand-primary-dark',
+      themeConfig.darkColor || darkenHex(themeConfig.primaryColor)
+    );
+    root.style.setProperty('--brand-soft', themeConfig.softColor);
+    root.style.setProperty('--brand-glow', hexToGlow(themeConfig.primaryColor));
+    root.style.setProperty('--page-bg', themeConfig.pageBg);
+    root.style.setProperty(
+      '--card-radius',
+      radiusMap[themeConfig.cardRadius] || '24px'
+    );
+    if (doc.body) {
+      doc.body.style.backgroundColor = themeConfig.pageBg;
+    }
+  };
+
+  const attachMountNode = () => {
+    const doc = iframeRef.current?.contentDocument;
+    if (!doc) return;
+    syncIframeTheme(doc);
+    const rootEl = doc.getElementById('akash-preview-root');
+    if (rootEl) setMountNode(rootEl);
+  };
+
+  // Sync live theme / language changes into the preview iframe
+  useEffect(() => {
+    const doc = iframeRef.current?.contentDocument;
+    if (doc) syncIframeTheme(doc);
+  }, [themeConfig, lang, mountNode]);
+
+  // Fallback attach if iframe loaded synchronously before React attached onLoad
+  useEffect(() => {
+    const timer = setTimeout(attachMountNode, 60);
+    return () => clearTimeout(timer);
+  }, [srcDoc]);
+
   const spec = DEVICE_SPECS[viewportMode] || DEVICE_SPECS.mobile;
   const frameW = isLandscape ? spec.height : spec.width;
   const frameH = isLandscape ? spec.width : spec.height;
+  const viewportH = Math.min(frameH, Math.max(560, windowDims.h - 155));
 
-  // Gracefully scale down if the user's actual browser window is narrower than the simulated device
-  const availableW = Math.max(300, windowWidth - 48);
-  const scale = frameW + 32 > availableW ? Number((availableW / (frameW + 32)).toFixed(3)) : 1;
-
-  const previewUrl = useMemo(() => {
-    try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('preview', '1');
-      if (activeTenant?.id === 'tenant-main' || activeTenant?.slug === 'akash-gadget-house') {
-        url.searchParams.delete('shop');
-      } else if (activeTenant?.slug) {
-        url.searchParams.set('shop', activeTenant.slug);
-      }
-      if (activeView && activeView !== 'store') {
-        url.searchParams.set('view', activeView);
-      } else {
-        url.searchParams.delete('view');
-      }
-      return url.toString();
-    } catch {
-      return '?preview=1';
-    }
-  }, [activeTenant?.id, activeTenant?.slug, activeView]);
+  // Gracefully scale down if the user's browser window is narrower than the simulated device
+  const availableW = Math.max(300, windowDims.w - 48);
+  const scale =
+    frameW + 32 > availableW
+      ? Number((availableW / (frameW + 32)).toFixed(3))
+      : 1;
 
   const modes = [
     { id: 'desktop', icon: Monitor, bn: 'পিসি', en: 'PC', dim: '100%' },
@@ -105,7 +193,9 @@ export default function DevicePreviewFrame() {
               <Sparkles className="w-4 h-4" />
             </div>
             <div className="hidden md:block leading-tight">
-              <p className="text-xs font-extrabold text-white truncate max-w-[160px]">{t.brandName}</p>
+              <p className="text-xs font-extrabold text-white truncate max-w-[160px]">
+                {t.brandName}
+              </p>
               <p className="text-[10px] text-slate-400">
                 {lang === 'bn' ? 'লাইভ রেসপন্সিভ প্রিভিউ' : 'Live Responsive Preview'}
               </p>
@@ -163,7 +253,9 @@ export default function DevicePreviewFrame() {
                 >
                   <Icon className="w-3.5 h-3.5" />
                   <span>{lang === 'bn' ? m.bn : m.en}</span>
-                  <span className="hidden sm:inline text-[10px] opacity-80 font-mono">({m.dim})</span>
+                  <span className="hidden sm:inline text-[10px] opacity-80 font-mono">
+                    ({m.dim})
+                  </span>
                 </button>
               );
             })}
@@ -176,11 +268,17 @@ export default function DevicePreviewFrame() {
             </span>
             <button
               onClick={() => setIsLandscape((v) => !v)}
-              title={lang === 'bn' ? 'স্ক্রিন ঘোরান (Portrait / Landscape)' : 'Rotate orientation'}
+              title={
+                lang === 'bn'
+                  ? 'স্ক্রিন ঘোরান (Portrait / Landscape)'
+                  : 'Rotate orientation'
+              }
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 hover:bg-brand text-white text-xs font-bold border border-white/15 cursor-pointer"
             >
               <RotateCw className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{lang === 'bn' ? 'ঘোরান' : 'Rotate'}</span>
+              <span className="hidden sm:inline">
+                {lang === 'bn' ? 'ঘোরান' : 'Rotate'}
+              </span>
             </button>
             <button
               onClick={() => setViewportMode('desktop')}
@@ -188,7 +286,9 @@ export default function DevicePreviewFrame() {
               className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white text-slate-950 hover:bg-brand hover:text-white text-xs font-extrabold cursor-pointer"
             >
               <X className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">{lang === 'bn' ? 'বন্ধ করুন' : 'Exit'}</span>
+              <span className="hidden sm:inline">
+                {lang === 'bn' ? 'বন্ধ করুন' : 'Exit'}
+              </span>
             </button>
           </div>
         </div>
@@ -196,7 +296,7 @@ export default function DevicePreviewFrame() {
 
       {/* Studio Preview Canvas with Real Interactive Hardware Frame */}
       <div
-        className="flex-1 overflow-auto py-6 sm:py-8 px-4 flex flex-col items-center justify-start"
+        className="flex-1 overflow-auto py-5 sm:py-7 px-4 flex flex-col items-center justify-start"
         style={{
           backgroundImage:
             'radial-gradient(circle at 50% 0%, rgba(239, 73, 13, 0.22), transparent 52%), linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)',
@@ -231,20 +331,22 @@ export default function DevicePreviewFrame() {
               </div>
             )}
 
-            {/* Real Responsive Iframe Viewport */}
+            {/* Instant Portal Iframe — True Responsive Breakpoints with Zero Frame-Blocking */}
             <div
               className="bg-white overflow-hidden rounded-[22px] sm:rounded-[26px] ring-1 ring-black/20"
               style={{
                 width: `${frameW}px`,
-                height: `${Math.min(frameH, typeof window !== 'undefined' ? Math.max(580, window.innerHeight - 165) : frameH)}px`,
+                height: `${viewportH}px`,
               }}
             >
               <iframe
-                key={previewUrl}
-                src={previewUrl}
+                ref={iframeRef}
+                srcDoc={srcDoc}
+                onLoad={attachMountNode}
                 title={`${t.brandName} — ${spec.labelEn}`}
-                className="w-full h-full border-0 bg-white"
+                className="w-full h-full border-0 bg-white block"
               />
+              {mountNode && createPortal(children, mountNode)}
             </div>
 
             {/* Bottom Home Gesture Pill */}
