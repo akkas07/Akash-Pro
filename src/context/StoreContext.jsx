@@ -411,6 +411,7 @@ export function StoreProvider({ children }) {
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [toast, setToast] = useState(null);
   const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
+  const [preselectedPlanId, setPreselectedPlanId] = useState(null);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -537,6 +538,11 @@ export function StoreProvider({ children }) {
     }
     setActiveView(view);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const openShopWithPlan = (planId = null) => {
+    setPreselectedPlanId(planId);
+    switchView('open-shop');
   };
 
   // ==================== THEME HELPERS ====================
@@ -1380,6 +1386,9 @@ export function StoreProvider({ children }) {
     createTenantShop,
     switchTenantShop,
     upgradeTenantPlan,
+    preselectedPlanId,
+    setPreselectedPlanId,
+    openShopWithPlan,
     calcShipping,
     calcRewardEarn,
     financialSummary,

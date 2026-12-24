@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -29,12 +29,22 @@ export default function OpenShopSaaSView() {
     switchTenantShop,
     switchView,
     setIsCustomizerOpen,
+    preselectedPlanId,
+    setPreselectedPlanId,
     showToast,
   } = useStore();
 
   const [selectedPlanId, setSelectedPlanId] = useState('silver');
   const [launchedTenant, setLaunchedTenant] = useState(null);
   const [step, setStep] = useState('plans'); // 'plans' | 'setup' | 'success'
+
+  useEffect(() => {
+    if (preselectedPlanId) {
+      setSelectedPlanId(preselectedPlanId);
+      setStep('setup');
+      setPreselectedPlanId(null);
+    }
+  }, [preselectedPlanId, setPreselectedPlanId]);
 
   const [shopForm, setShopForm] = useState({
     shopNameBn: '',
@@ -748,6 +758,101 @@ export default function OpenShopSaaSView() {
               );
             })}
           </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ==================== 4-CARD LOW-TO-HIGH PRICING SHOWCASE FOR MAIN STOREFRONT ==================== */
+export function SubscriptionPlansSection() {
+  const { lang, openShopWithPlan } = useStore();
+
+  return (
+    <section id="pricing" className="py-16 sm:py-20" style={{ backgroundColor: 'var(--page-bg)' }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto text-center mb-12 space-y-2.5">
+          <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-brand-soft text-brand text-xs font-extrabold tracking-wider">
+            <Rocket className="w-3.5 h-3.5" />
+            {lang === 'bn' ? 'সাবস্ক্রিপশন প্ল্যান (কম থেকে বেশি)' : 'SUBSCRIPTION PLANS (LOW TO HIGH)'}
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
+            {lang === 'bn'
+              ? 'আমাদের মতো নিজের অনলাইন শপ চালু করুন'
+              : 'Launch Your Own Online Store Today'}
+          </h2>
+          <p className="text-sm sm:text-base text-slate-600">
+            {lang === 'bn'
+              ? 'বেসিক থেকে এন্টারপ্রাইজ — আপনার ব্যবসার সাইজ অনুযায়ী পছন্দের প্ল্যান নিয়ে নিজের নামে শপ খুলুন!'
+              : 'Choose from 4 transparent monthly plans (lowest to highest) and get a complete store under your own brand.'}
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 items-stretch">
+          {SUBSCRIPTION_PLANS.map((plan, index) => (
+            <div
+              key={plan.id}
+              className={`velora-card relative bg-white rounded-3xl p-6 flex flex-col justify-between border-2 ${
+                plan.popular ? 'border-brand shadow-xl' : 'border-slate-200/90 shadow-xs'
+              }`}
+            >
+              {plan.popular && (
+                <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3.5 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold shadow-md whitespace-nowrap inline-flex items-center gap-1">
+                  <Crown className="w-3.5 h-3.5" />
+                  {plan.badge[lang]}
+                </span>
+              )}
+
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className="px-2.5 py-1 rounded-lg text-[11px] font-extrabold text-white"
+                    style={{ backgroundColor: plan.accent }}
+                  >
+                    {plan.maxProducts >= 99999
+                      ? lang === 'bn'
+                        ? 'আনলিমিটেড প্রোডাক্ট'
+                        : 'Unlimited SKUs'
+                      : lang === 'bn'
+                        ? `${plan.maxProducts}টি প্রোডাক্ট`
+                        : `${plan.maxProducts} Products`}
+                  </span>
+                  <span className="text-[11px] font-extrabold text-slate-400">
+                    #{index + 1}
+                  </span>
+                </div>
+
+                <h3 className="text-xl font-extrabold text-slate-950 mt-3">{plan.name[lang]}</h3>
+                <div className="flex items-baseline gap-1 mt-2">
+                  <span className="text-3xl font-extrabold text-slate-950">
+                    {formatCurrency(plan.price, lang)}
+                  </span>
+                  <span className="text-xs text-slate-500">/ {lang === 'bn' ? 'মাস' : 'month'}</span>
+                </div>
+
+                <ul className="mt-5 pt-5 border-t border-slate-100 space-y-2.5 text-xs sm:text-sm text-slate-700">
+                  {plan.features[lang].map((feat, idx) => (
+                    <li key={idx} className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <button
+                onClick={() => openShopWithPlan(plan.id)}
+                className={`mt-6 w-full py-3 rounded-full text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-98 ${
+                  plan.popular
+                    ? 'bg-brand hover:bg-brand-dark text-white shadow-md'
+                    : 'bg-slate-950 hover:bg-brand text-white'
+                }`}
+              >
+                <span>{lang === 'bn' ? 'এই প্ল্যান নিন ও শপ খুলুন' : 'Select Plan & Open Shop'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          ))}
         </div>
       </div>
     </section>
