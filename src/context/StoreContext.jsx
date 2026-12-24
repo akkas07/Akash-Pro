@@ -206,6 +206,24 @@ function getShopSlugFromUrl() {
   }
 }
 
+function getInitialViewFromUrl() {
+  try {
+    const v = new URLSearchParams(window.location.search).get('view')?.trim().toLowerCase();
+    if (['store', 'admin', 'account', 'checkout', 'open-shop'].includes(v)) return v;
+    return 'store';
+  } catch {
+    return 'store';
+  }
+}
+
+function isPreviewIframeUrl() {
+  try {
+    return new URLSearchParams(window.location.search).get('preview') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function buildLiveShopUrl(slug) {
   try {
     const base = `${window.location.origin}${window.location.pathname}`;
@@ -445,7 +463,9 @@ export function getLoyaltyTier(points = 0) {
 
 export function StoreProvider({ children }) {
   const [lang, setLang] = useState(() => readStorage(STORAGE_KEYS.lang, 'bn'));
-  const [activeView, setActiveView] = useState('store'); // 'store' | 'admin' | 'account' | 'checkout' | 'open-shop'
+  const [activeView, setActiveView] = useState(() => getInitialViewFromUrl()); // 'store' | 'admin' | 'account' | 'checkout' | 'open-shop'
+  const isPreviewFrame = isPreviewIframeUrl();
+  const [viewportMode, setViewportMode] = useState('desktop'); // 'desktop' | 'tablet' | 'mobile'
 
   const [tenants, setTenants] = useState(() => {
     const saved = readStorage(STORAGE_KEYS.tenants, INITIAL_TENANTS);
@@ -1651,6 +1671,9 @@ export function StoreProvider({ children }) {
     setIsDashboardOpen: (open) => switchView(open ? 'admin' : 'store'),
     isAiOpen,
     setIsAiOpen,
+    viewportMode,
+    setViewportMode,
+    isPreviewFrame,
     toast,
     showToast,
   };

@@ -7,13 +7,16 @@ import {
   Globe,
   Link2,
   Menu,
+  Monitor,
   PackageSearch,
   Palette,
   Rocket,
   Search,
   ShoppingBag,
+  Smartphone,
   Sparkles,
   Store,
+  Tablet,
   User,
   X,
 } from 'lucide-react';
@@ -42,6 +45,9 @@ export default function Navbar() {
     switchTenantShop,
     getLiveShopUrl,
     showToast,
+    viewportMode,
+    setViewportMode,
+    isPreviewFrame,
   } = useStore();
 
   const isSubStore = activeTenant && activeTenant.id !== 'tenant-main';
@@ -62,14 +68,56 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Announcement Strip (Live controlled from Admin Announcements) */}
-      {announcementConfig?.enabled !== false && (
-        <div className="bg-slate-950 text-white text-xs sm:text-sm py-2 px-4 text-center">
-          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-brand animate-pulse shrink-0" />
-            <p className="truncate font-medium">
-              {liveAnnouncement}
-            </p>
+      {/* Announcement Strip + Live Responsive PC / Tablet / Mobile Preview Switcher */}
+      {(announcementConfig?.enabled !== false || !isPreviewFrame) && (
+        <div className="bg-slate-950 text-white text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4">
+          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
+            {announcementConfig?.enabled !== false ? (
+              <div className="flex items-center gap-2 min-w-0 flex-1 justify-center sm:justify-start">
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse shrink-0" />
+                <p className="truncate font-medium text-[11px] sm:text-xs">
+                  {liveAnnouncement}
+                </p>
+              </div>
+            ) : (
+              <div className="flex-1" />
+            )}
+
+            {/* PC / Tablet / Mobile Responsive Switcher Tab (hidden inside preview iframe) */}
+            {!isPreviewFrame && (
+              <div
+                role="tablist"
+                aria-label={lang === 'bn' ? 'রেসপন্সিভ ডিভাইস প্রিভিউ' : 'Responsive device preview'}
+                className="inline-flex items-center p-0.5 rounded-full bg-white/10 border border-white/15 shrink-0"
+              >
+                {[
+                  { id: 'desktop', icon: Monitor, bn: 'পিসি', en: 'PC', title: 'Desktop / PC (100%)' },
+                  { id: 'tablet', icon: Tablet, bn: 'ট্যাব', en: 'Tab', title: 'Tablet (768px)' },
+                  { id: 'mobile', icon: Smartphone, bn: 'মোবাইল', en: 'Mobile', title: 'Mobile (390px)' },
+                ].map((dev) => {
+                  const Icon = dev.icon;
+                  const active = viewportMode === dev.id;
+                  return (
+                    <button
+                      key={dev.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      title={dev.title}
+                      onClick={() => setViewportMode(dev.id)}
+                      className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-brand text-white shadow-xs'
+                          : 'text-slate-300 hover:text-white hover:bg-white/15'
+                      }`}
+                    >
+                      <Icon className="w-3.5 h-3.5 shrink-0" />
+                      <span className="hidden md:inline">{lang === 'bn' ? dev.bn : dev.en}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
       )}

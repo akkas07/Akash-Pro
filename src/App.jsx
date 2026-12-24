@@ -19,10 +19,15 @@ import AdminPanelView from './components/AdminPanelView';
 import OpenShopSaaSView, { SubscriptionPlansSection } from './components/OpenShopSaaSView';
 import DesignCustomizerDrawer from './components/DesignCustomizerDrawer';
 import AiAssistantWidget from './components/AiAssistantWidget';
+import DevicePreviewFrame from './components/DevicePreviewFrame';
 
 export default function App() {
-  const { toast, activeView, activeTenant } = useStore();
+  const { toast, activeView, activeTenant, viewportMode, isPreviewFrame } = useStore();
   const isSubStore = activeTenant && activeTenant.id !== 'tenant-main';
+
+  if (!isPreviewFrame && viewportMode !== 'desktop') {
+    return <DevicePreviewFrame />;
+  }
 
   return (
     <div
