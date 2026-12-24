@@ -3,14 +3,11 @@ import {
   ArrowLeft,
   Award,
   Banknote,
-  CheckCircle2,
   CreditCard,
   Gift,
   Lock,
-  MapPin,
   Minus,
   PackageCheck,
-  Phone,
   Plus,
   Printer,
   ShieldCheck,
@@ -23,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import SalesReceiptCard from './SalesReceiptCard';
 
 export default function CheckoutPageView() {
   const {
@@ -165,251 +163,59 @@ export default function CheckoutPageView() {
     },
   ];
 
-  // ==================== OFFICIAL 1-PAGE INVOICE RECEIPT AFTER ORDER ====================
+  // ==================== CLEAN 1-PAGE POS SALES RECEIPT AFTER ORDER ====================
   if (confirmedOrder) {
-    const orderDateStr = new Date(confirmedOrder.createdAt).toLocaleString(
-      lang === 'bn' ? 'bn-BD' : 'en-US',
-      { year: 'numeric', month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }
-    );
-    const isPaid = confirmedOrder.paymentMethod !== 'cod';
-
     return (
-      <section className="py-8 sm:py-12 px-4 sm:px-6 lg:px-8 min-h-[75vh]">
-        <div className="max-w-3xl mx-auto space-y-5">
-          {/* Action bar hidden on print */}
-          <div className="no-print flex flex-wrap items-center justify-between gap-3">
+      <section className="py-8 sm:py-12 px-4 min-h-[75vh]">
+        <div className="max-w-md mx-auto space-y-4">
+          {/* Action bar hidden when printing */}
+          <div className="no-print flex flex-wrap items-center justify-center gap-2">
+            <button
+              onClick={() => window.print()}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-brand text-white text-xs font-extrabold cursor-pointer transition-colors"
+            >
+              <Printer className="w-3.5 h-3.5" />
+              <span>{t.checkout.printReceipt}</span>
+            </button>
+            <button
+              onClick={() => openTrackerWithId(confirmedOrder.id)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-extrabold cursor-pointer"
+            >
+              <PackageCheck className="w-3.5 h-3.5" />
+              <span>{t.checkout.trackThisOrder}</span>
+            </button>
+            {currentCustomer && (
+              <button
+                onClick={() => {
+                  setConfirmedOrder(null);
+                  switchView('account');
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer"
+              >
+                <Award className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'রিওয়ার্ড' : 'Rewards'}</span>
+              </button>
+            )}
             <button
               onClick={() => {
                 setConfirmedOrder(null);
                 switchView('store');
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-brand text-xs sm:text-sm font-bold text-slate-700 hover:text-brand cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white border border-slate-200 hover:border-brand text-xs font-bold text-slate-700 hover:text-brand cursor-pointer"
             >
-              <ArrowLeft className="w-4 h-4" />
-              <span>{t.checkout.continueShopping}</span>
+              <ArrowLeft className="w-3.5 h-3.5" />
+              <span>{lang === 'bn' ? 'স্টোর' : 'Store'}</span>
             </button>
-
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                onClick={() => window.print()}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-950 hover:bg-brand text-white text-xs sm:text-sm font-extrabold cursor-pointer transition-colors"
-              >
-                <Printer className="w-4 h-4" />
-                <span>{t.checkout.printReceipt}</span>
-              </button>
-              <button
-                onClick={() => openTrackerWithId(confirmedOrder.id)}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-extrabold cursor-pointer"
-              >
-                <PackageCheck className="w-4 h-4" />
-                <span>{t.checkout.trackThisOrder}</span>
-              </button>
-              {currentCustomer && (
-                <button
-                  onClick={() => {
-                    setConfirmedOrder(null);
-                    switchView('account');
-                  }}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold cursor-pointer"
-                >
-                  <Award className="w-4 h-4" />
-                  <span>{lang === 'bn' ? 'আমার রিওয়ার্ড' : 'My Rewards'}</span>
-                </button>
-              )}
-            </div>
           </div>
 
-          {/* Complete 1-Page Printable Official Invoice Sheet */}
-          <div className="print-invoice-sheet bg-white rounded-3xl border border-slate-200/90 shadow-xl p-6 sm:p-8 space-y-6 animate-fade-in-up">
-            {/* Store & Invoice Header */}
-            <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-200">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center">
-                    <Sparkles className="w-4 h-4" />
-                  </span>
-                  <h1 className="text-xl font-extrabold text-slate-950">{t.brandName}</h1>
-                </div>
-                <p className="text-xs text-slate-500 mt-1.5">{t.footer.address}</p>
-                <p className="text-xs text-slate-500">
-                  {t.footer.phone} • {t.footer.email}
-                </p>
-              </div>
-
-              <div className="text-left sm:text-right">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold">
-                  <CheckCircle2 className="w-4 h-4" />
-                  {t.checkout.successTitle}
-                </span>
-                <p className="text-xs text-slate-500 mt-2">
-                  {t.checkout.orderIdLabel}:{' '}
-                  <span className="font-mono font-extrabold text-slate-950 text-sm">
-                    {confirmedOrder.id}
-                  </span>
-                </p>
-                <p className="text-[11px] text-slate-500 mt-0.5">{orderDateStr}</p>
-              </div>
-            </div>
-
-            {/* Reward Earned Banner */}
-            {confirmedOrder.earnedPoints > 0 && (
-              <div className="px-4 py-3 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center gap-2 text-emerald-800 text-xs sm:text-sm font-extrabold">
-                <Sparkles className="w-4 h-4 text-emerald-600 shrink-0" />
-                <span>
-                  {lang === 'bn'
-                    ? `অভিনন্দন! এই অর্ডারে +${confirmedOrder.earnedPoints} রিওয়ার্ড পয়েন্ট (৳${confirmedOrder.earnedPoints}) আপনার অ্যাকাউন্টে যুক্ত হয়েছে!`
-                    : `Congrats! +${confirmedOrder.earnedPoints} Reward Points (৳${confirmedOrder.earnedPoints}) added to your wallet!`}
-                </span>
-              </div>
-            )}
-
-            {/* 2-Column Structured Customer + Order Metadata */}
-            <div className="grid sm:grid-cols-2 gap-4">
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1 text-xs">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  {lang === 'bn' ? 'কাস্টমার ও ডেলিভারি ঠিকানা' : 'Customer & Delivery Details'}
-                </p>
-                <p className="text-sm font-extrabold text-slate-950 pt-0.5">
-                  {confirmedOrder.customer.name}
-                </p>
-                <p className="text-slate-700 font-semibold flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-brand" />
-                  {confirmedOrder.customer.phone}
-                </p>
-                {confirmedOrder.customer.email && (
-                  <p className="text-slate-600">{confirmedOrder.customer.email}</p>
-                )}
-                <p className="text-slate-700 flex items-start gap-1.5 pt-0.5">
-                  <MapPin className="w-3.5 h-3.5 text-brand shrink-0 mt-0.5" />
-                  <span>{confirmedOrder.customer.address}</span>
-                </p>
-                {confirmedOrder.customer.note && (
-                  <p className="text-[11px] text-slate-500 italic pt-1">
-                    Note: {confirmedOrder.customer.note}
-                  </p>
-                )}
-              </div>
-
-              <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 space-y-1.5 text-xs">
-                <p className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-                  {lang === 'bn' ? 'পেমেন্ট ও ডেলিভারি তথ্য' : 'Payment & Fulfillment'}
-                </p>
-                <div className="flex justify-between pt-0.5">
-                  <span className="text-slate-500">{lang === 'bn' ? 'পেমেন্ট মাধ্যম:' : 'Payment:'}</span>
-                  <span className="font-extrabold text-slate-900 uppercase">
-                    {confirmedOrder.paymentMethod}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">{lang === 'bn' ? 'পেমেন্ট স্ট্যাটাস:' : 'Status:'}</span>
-                  <span className={`font-extrabold ${isPaid ? 'text-emerald-700' : 'text-amber-700'}`}>
-                    {isPaid
-                      ? lang === 'bn'
-                        ? 'পেইড (Paid)'
-                        : 'Paid'
-                      : lang === 'bn'
-                        ? 'ক্যাশ অন ডেলিভারি'
-                        : 'Cash on Delivery'}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">{lang === 'bn' ? 'ডেলিভারি এলাকা:' : 'Zone:'}</span>
-                  <span className="font-bold text-slate-800">
-                    {confirmedOrder.customer.city === 'dhaka'
-                      ? lang === 'bn'
-                        ? 'ঢাকা সিটি'
-                        : 'Dhaka City'
-                      : lang === 'bn'
-                        ? 'ঢাকার বাইরে'
-                        : 'Outside Dhaka'}
-                  </span>
-                </div>
-                <div className="flex justify-between">
-                  <span className="text-slate-500">{t.checkout.estimatedDelivery}:</span>
-                  <span className="font-bold text-emerald-700">
-                    {confirmedOrder.customer.city === 'dhaka'
-                      ? t.checkout.deliveryTimeDhaka
-                      : t.checkout.deliveryTimeOutside}
-                  </span>
-                </div>
-              </div>
-            </div>
-
-            {/* Itemized Table */}
-            <div className="rounded-2xl border border-slate-200 overflow-hidden">
-              <table className="w-full text-left border-collapse text-xs sm:text-sm">
-                <thead>
-                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase text-slate-500">
-                    <th className="py-2.5 px-4">{lang === 'bn' ? 'পণ্যের বিবরণ' : 'Item'}</th>
-                    <th className="py-2.5 px-3 text-center">{lang === 'bn' ? 'দাম' : 'Price'}</th>
-                    <th className="py-2.5 px-3 text-center">{lang === 'bn' ? 'সংখ্যা' : 'Qty'}</th>
-                    <th className="py-2.5 px-4 text-right">{lang === 'bn' ? 'মোট' : 'Total'}</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-100">
-                  {confirmedOrder.items.map((item, idx) => (
-                    <tr key={idx}>
-                      <td className="py-3 px-4">
-                        <p className="font-bold text-slate-900">{item.name[lang]}</p>
-                        <p className="text-[11px] text-slate-500">{item.color}</p>
-                      </td>
-                      <td className="py-3 px-3 text-center text-slate-600 whitespace-nowrap">
-                        {formatCurrency(item.price, lang)}
-                      </td>
-                      <td className="py-3 px-3 text-center font-bold text-slate-800">
-                        {item.quantity}
-                      </td>
-                      <td className="py-3 px-4 text-right font-extrabold text-slate-950 whitespace-nowrap">
-                        {formatCurrency(item.price * item.quantity, lang)}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Exact Totals Block */}
-            <div className="flex justify-end">
-              <div className="w-full sm:w-80 space-y-2 text-sm bg-slate-50 p-4 rounded-2xl border border-slate-200/80">
-                <div className="flex justify-between text-slate-600">
-                  <span>{t.cart.subtotal}</span>
-                  <span className="font-bold text-slate-900">
-                    {formatCurrency(confirmedOrder.subtotal, lang)}
-                  </span>
-                </div>
-                {confirmedOrder.discount > 0 && (
-                  <div className="flex justify-between text-emerald-700">
-                    <span>{t.cart.discount}</span>
-                    <span className="font-bold">-{formatCurrency(confirmedOrder.discount, lang)}</span>
-                  </div>
-                )}
-                {confirmedOrder.redeemedPoints > 0 && (
-                  <div className="flex justify-between text-brand">
-                    <span>{lang === 'bn' ? 'রিওয়ার্ড পয়েন্ট ডিসকাউন্ট' : 'Reward Points Used'}</span>
-                    <span className="font-bold">
-                      -{formatCurrency(confirmedOrder.redeemedPoints, lang)}
-                    </span>
-                  </div>
-                )}
-                <div className="flex justify-between text-slate-600">
-                  <span>{t.cart.shipping}</span>
-                  <span className="font-bold text-emerald-700">
-                    {confirmedOrder.shipping === 0
-                      ? t.cart.free
-                      : formatCurrency(confirmedOrder.shipping, lang)}
-                  </span>
-                </div>
-                <div className="pt-2.5 border-t border-slate-300 flex justify-between text-lg font-extrabold text-slate-950">
-                  <span>{t.cart.total}</span>
-                  <span>{formatCurrency(confirmedOrder.total, lang)}</span>
-                </div>
-              </div>
-            </div>
-
-            <p className="text-center text-[11px] text-slate-400 pt-2 border-t border-slate-100">
-              {t.productModal.warrantyNote} • {t.brandName}
-            </p>
-          </div>
+          {/* Crisp 1-Page POS Sales Receipt (zero clutter!) */}
+          <SalesReceiptCard
+            order={confirmedOrder}
+            lang={lang}
+            brandName={t.brandName}
+            phone={t.footer.phone}
+            address={t.footer.address}
+          />
         </div>
       </section>
     );

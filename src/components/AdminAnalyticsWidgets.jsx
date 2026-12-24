@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import SalesReceiptCard from './SalesReceiptCard';
 
 /* ==================== REUSABLE CRISP SVG DONUT CHART ==================== */
 function DonutRing({ segments, centerValue, centerLabel }) {
@@ -651,10 +652,42 @@ export function StoreAnalyticsView({ onJumpTab }) {
 
 /* ==================== INVOICES & BILLING TABLE ==================== */
 export function InvoicesTableView() {
-  const { lang, orders } = useStore();
+  const { lang, t, orders } = useStore();
+  const [selectedReceipt, setSelectedReceipt] = useState(null);
 
   return (
     <div className="space-y-4">
+      {selectedReceipt && (
+        <div
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          onClick={() => setSelectedReceipt(null)}
+        >
+          <div onClick={(e) => e.stopPropagation()} className="space-y-3 max-w-[410px] w-full">
+            <div className="no-print flex items-center justify-between gap-2">
+              <button
+                onClick={() => window.print()}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-extrabold cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'রসিদ প্রিন্ট করুন' : 'Print Receipt'}</span>
+              </button>
+              <button
+                onClick={() => setSelectedReceipt(null)}
+                className="w-8 h-8 rounded-full bg-white text-slate-700 flex items-center justify-center shadow cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <SalesReceiptCard
+              order={selectedReceipt}
+              lang={lang}
+              brandName={t.brandName}
+              phone={t.footer.phone}
+              address={t.footer.address}
+            />
+          </div>
+        </div>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg sm:text-xl font-extrabold text-slate-950">
@@ -685,7 +718,7 @@ export function InvoicesTableView() {
               <th className="py-3 px-3">{lang === 'bn' ? 'রিওয়ার্ড / আইটেম' : 'Items'}</th>
               <th className="py-3 px-3 text-right">{lang === 'bn' ? 'টাকা' : 'Amount'}</th>
               <th className="py-3 px-3 text-center">{lang === 'bn' ? 'স্ট্যাটাস' : 'Status'}</th>
-              <th className="py-3 px-3 text-right hidden md:table-cell">{lang === 'bn' ? 'তারিখ' : 'Issued'}</th>
+              <th className="py-3 px-3 text-right">{lang === 'bn' ? 'রসিদ' : 'Receipt'}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-100 text-xs">
@@ -735,12 +768,14 @@ export function InvoicesTableView() {
                       {isPaid ? (lang === 'bn' ? 'পেইড' : 'Paid') : lang === 'bn' ? 'COD বাকি' : 'COD Due'}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-right text-[11px] text-slate-500 whitespace-nowrap font-mono hidden md:table-cell">
-                    {new Date(order.createdAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: '2-digit',
-                      year: 'numeric',
-                    })}
+                  <td className="py-3 px-3 text-right whitespace-nowrap">
+                    <button
+                      onClick={() => setSelectedReceipt(order)}
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-soft text-brand hover:bg-brand hover:text-white text-[11px] font-extrabold transition-colors cursor-pointer"
+                    >
+                      <Printer className="w-3 h-3" />
+                      <span>{lang === 'bn' ? 'রসিদ' : 'Receipt'}</span>
+                    </button>
                   </td>
                 </tr>
               );
