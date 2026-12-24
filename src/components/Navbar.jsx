@@ -17,6 +17,7 @@ import {
   Sparkles,
   Store,
   Tablet,
+  Tag,
   User,
   X,
 } from 'lucide-react';
@@ -68,60 +69,6 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Announcement Strip + Live Responsive PC / Tablet / Mobile Preview Switcher */}
-      {(announcementConfig?.enabled !== false || !isPreviewFrame) && (
-        <div className="bg-slate-950 text-white text-xs sm:text-sm py-1.5 sm:py-2 px-3 sm:px-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5">
-            {announcementConfig?.enabled !== false ? (
-              <div className="flex items-center gap-2 min-w-0 flex-1 justify-center sm:justify-start">
-                <span className="w-2 h-2 rounded-full bg-brand animate-pulse shrink-0" />
-                <p className="truncate font-medium text-[11px] sm:text-xs">
-                  {liveAnnouncement}
-                </p>
-              </div>
-            ) : (
-              <div className="flex-1" />
-            )}
-
-            {/* PC / Tablet / Mobile Responsive Switcher Tab (hidden inside preview iframe) */}
-            {!isPreviewFrame && (
-              <div
-                role="tablist"
-                aria-label={lang === 'bn' ? 'রেসপন্সিভ ডিভাইস প্রিভিউ' : 'Responsive device preview'}
-                className="inline-flex items-center p-0.5 rounded-full bg-white/10 border border-white/15 shrink-0"
-              >
-                {[
-                  { id: 'desktop', icon: Monitor, bn: 'পিসি', en: 'PC', title: 'Desktop / PC (100%)' },
-                  { id: 'tablet', icon: Tablet, bn: 'ট্যাব', en: 'Tab', title: 'Tablet (768px)' },
-                  { id: 'mobile', icon: Smartphone, bn: 'মোবাইল', en: 'Mobile', title: 'Mobile (390px)' },
-                ].map((dev) => {
-                  const Icon = dev.icon;
-                  const active = viewportMode === dev.id;
-                  return (
-                    <button
-                      key={dev.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={active}
-                      title={dev.title}
-                      onClick={() => setViewportMode(dev.id)}
-                      className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-[10px] sm:text-[11px] font-extrabold transition-all cursor-pointer ${
-                        active
-                          ? 'bg-brand text-white shadow-xs'
-                          : 'text-slate-300 hover:text-white hover:bg-white/15'
-                      }`}
-                    >
-                      <Icon className="w-3.5 h-3.5 shrink-0" />
-                      <span className="hidden md:inline">{lang === 'bn' ? dev.bn : dev.en}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-
       {/* Main Nav */}
       <div className="bg-white/95 backdrop-blur-xl border-b border-orange-100/90 shadow-[0_2px_16px_-6px_rgba(255,84,22,0.08)]">
         <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-15 sm:h-18 flex items-center justify-between gap-1.5 sm:gap-3">
@@ -344,24 +291,85 @@ export default function Navbar() {
                 })}
               </div>
 
-              <button
-                onClick={() => {
-                  const url = getLiveShopUrl(activeTenant?.slug);
-                  navigator.clipboard?.writeText(url);
-                  showToast(
-                    lang === 'bn' ? `শপ লিংক কপি হয়েছে: ${url}` : `Copied shop link: ${url}`,
-                    'info'
-                  );
-                }}
-                className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-brand text-[11px] font-mono font-bold text-slate-600 hover:text-brand transition-colors cursor-pointer shrink-0"
-                title={lang === 'bn' ? 'এই শপের শেয়ারযোগ্য লিংক কপি করুন' : 'Copy shareable link for this shop'}
-              >
-                <Link2 className="w-3 h-3 text-brand" />
-                <span>
-                  {activeTenant?.id === 'tenant-main' ? '/ (Main)' : `?shop=${activeTenant?.slug}`}
-                </span>
-                <Copy className="w-3 h-3 opacity-70" />
-              </button>
+              {/* Right Side: Compact Light Coupon Chip + PC/Tab/Mobile Switcher + Shareable Link */}
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                {announcementConfig?.enabled !== false && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText('LAUNCH2027');
+                      showToast(
+                        lang === 'bn'
+                          ? 'কুপন কোড "LAUNCH2027" কপি হয়েছে • চেকআউটে ১৫% ছাড় পাবেন!'
+                          : 'Coupon "LAUNCH2027" copied • Get 15% OFF at checkout!',
+                        'success'
+                      );
+                    }}
+                    title={liveAnnouncement}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-soft border border-dashed border-brand/45 text-brand hover:bg-brand hover:text-white hover:border-brand text-[11px] font-extrabold whitespace-nowrap transition-all cursor-pointer"
+                  >
+                    <Tag className="w-3 h-3 shrink-0" />
+                    <span className="font-mono tracking-wide">LAUNCH2027</span>
+                    <span className="hidden sm:inline opacity-90">
+                      • {lang === 'bn' ? '১৫% ছাড়' : '15% OFF'}
+                    </span>
+                  </button>
+                )}
+
+                {!isPreviewFrame && (
+                  <div
+                    role="tablist"
+                    aria-label={lang === 'bn' ? 'রেসপন্সিভ ডিভাইস প্রিভিউ' : 'Responsive device preview'}
+                    className="inline-flex items-center p-0.5 rounded-full bg-white border border-slate-200/90 shadow-2xs shrink-0"
+                  >
+                    {[
+                      { id: 'desktop', icon: Monitor, bn: 'পিসি', en: 'PC', title: 'Desktop / PC (100%)' },
+                      { id: 'tablet', icon: Tablet, bn: 'ট্যাব', en: 'Tab', title: 'Tablet (768px)' },
+                      { id: 'mobile', icon: Smartphone, bn: 'মোবাইল', en: 'Mobile', title: 'Mobile (390px)' },
+                    ].map((dev) => {
+                      const Icon = dev.icon;
+                      const active = viewportMode === dev.id;
+                      return (
+                        <button
+                          key={dev.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
+                          title={dev.title}
+                          onClick={() => setViewportMode(dev.id)}
+                          className={`inline-flex items-center gap-1 px-2 sm:px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-extrabold transition-all cursor-pointer ${
+                            active
+                              ? 'bg-brand text-white shadow-xs'
+                              : 'text-slate-600 hover:bg-brand-soft hover:text-brand'
+                          }`}
+                        >
+                          <Icon className="w-3.5 h-3.5 shrink-0" />
+                          <span className="hidden md:inline">{lang === 'bn' ? dev.bn : dev.en}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <button
+                  onClick={() => {
+                    const url = getLiveShopUrl(activeTenant?.slug);
+                    navigator.clipboard?.writeText(url);
+                    showToast(
+                      lang === 'bn' ? `শপ লিংক কপি হয়েছে: ${url}` : `Copied shop link: ${url}`,
+                      'info'
+                    );
+                  }}
+                  className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-brand text-[11px] font-mono font-bold text-slate-600 hover:text-brand transition-colors cursor-pointer shrink-0"
+                  title={lang === 'bn' ? 'এই শপের শেয়ারযোগ্য লিংক কপি করুন' : 'Copy shareable link for this shop'}
+                >
+                  <Link2 className="w-3 h-3 text-brand" />
+                  <span>
+                    {activeTenant?.id === 'tenant-main' ? '/ (Main)' : `?shop=${activeTenant?.slug}`}
+                  </span>
+                  <Copy className="w-3 h-3 opacity-70" />
+                </button>
+              </div>
             </div>
           </div>
         )}
