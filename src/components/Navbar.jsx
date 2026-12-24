@@ -2,7 +2,10 @@ import React, { useState } from 'react';
 import {
   Award,
   BarChart3,
+  BookOpen,
+  Copy,
   Globe,
+  Link2,
   Menu,
   PackageSearch,
   Palette,
@@ -32,6 +35,12 @@ export default function Navbar() {
     setSearchQuery,
     setIsCartOpen,
     openTrackerWithId,
+    tenants,
+    activeTenant,
+    productsByTenant,
+    switchTenantShop,
+    getLiveShopUrl,
+    showToast,
   } = useStore();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -231,6 +240,75 @@ export default function Navbar() {
             </button>
           </div>
         </div>
+
+        {/* Live Multi-Shop Pipeline Strip (1-Click Shop Switcher + Shareable URL) */}
+        {tenants.length > 1 && (
+          <div className="bg-slate-50/95 border-t border-slate-200/70">
+            <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+              <div className="flex items-center gap-1.5 shrink-0">
+                <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 pr-1.5">
+                  <Store className="w-3 h-3 text-brand" />
+                  {lang === 'bn' ? 'লাইভ শপসমূহ:' : 'Live Shops:'}
+                </span>
+                {tenants.map((tn) => {
+                  const isActive = tn.id === activeTenant?.id;
+                  const count = (productsByTenant[tn.id] || []).length;
+                  const isBook = tn.niche === 'books';
+                  const isFashion = tn.niche === 'fashion';
+                  return (
+                    <button
+                      key={tn.id}
+                      onClick={() => {
+                        switchTenantShop(tn.id);
+                        if (activeView === 'open-shop') switchView('store');
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
+                        isActive
+                          ? 'bg-brand text-white shadow-xs'
+                          : 'bg-white border border-slate-200 text-slate-700 hover:border-brand hover:text-brand'
+                      }`}
+                    >
+                      {isBook ? (
+                        <BookOpen className="w-3 h-3 shrink-0" />
+                      ) : isFashion ? (
+                        <Sparkles className="w-3 h-3 shrink-0" />
+                      ) : (
+                        <Store className="w-3 h-3 shrink-0" />
+                      )}
+                      <span>{lang === 'bn' ? tn.nameBn : tn.nameEn}</span>
+                      <span
+                        className={`px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${
+                          isActive ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                onClick={() => {
+                  const url = getLiveShopUrl(activeTenant?.slug);
+                  navigator.clipboard?.writeText(url);
+                  showToast(
+                    lang === 'bn' ? `শপ লিংক কপি হয়েছে: ${url}` : `Copied shop link: ${url}`,
+                    'info'
+                  );
+                }}
+                className="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-brand text-[11px] font-mono font-bold text-slate-600 hover:text-brand transition-colors cursor-pointer shrink-0"
+                title={lang === 'bn' ? 'এই শপের শেয়ারযোগ্য লিংক কপি করুন' : 'Copy shareable link for this shop'}
+              >
+                <Link2 className="w-3 h-3 text-brand" />
+                <span>
+                  {activeTenant?.id === 'tenant-main' ? '/ (Main)' : `?shop=${activeTenant?.slug}`}
+                </span>
+                <Copy className="w-3 h-3 opacity-70" />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (

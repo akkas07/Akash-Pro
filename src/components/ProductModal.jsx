@@ -11,6 +11,7 @@ export default function ProductModal() {
     setActiveProduct,
     addToCart,
     setIsCheckoutOpen,
+    getCategoryLabel,
   } = useStore();
 
   const [selectedColor, setSelectedColor] = useState(null);
@@ -70,8 +71,8 @@ export default function ProductModal() {
           <div className="p-6 sm:p-8 flex flex-col">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="text-xs font-extrabold uppercase tracking-wider text-[#FF5416]">
-                  {t.categories[activeProduct.category]}
+                <span className="text-xs font-extrabold uppercase tracking-wider text-brand">
+                  {getCategoryLabel(activeProduct.category)}
                 </span>
                 <h2 className="text-2xl font-extrabold text-slate-950 mt-1 leading-tight">
                   {activeProduct.name[lang]}

@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export default function Footer() {
-  const { t, setSelectedCategory, openTrackerWithId, setIsDashboardOpen } = useStore();
+  const { lang, t, activeCategories, setSelectedCategory, openTrackerWithId, setIsDashboardOpen } = useStore();
   const [email, setEmail] = useState('');
   const [subscribed, setSubscribed] = useState(false);
 
@@ -52,17 +52,19 @@ export default function Footer() {
           <div className="lg:col-span-2 space-y-3">
             <h4 className="text-sm font-extrabold text-slate-900">{t.footer.quickLinks}</h4>
             <ul className="space-y-2 text-sm text-slate-600">
-              {['wearables', 'smart-home', 'desk-tech', 'eco-wellness', 'everyday-carry'].map((cat) => (
-                <li key={cat}>
-                  <a
-                    href="#shop"
-                    onClick={() => setSelectedCategory(cat)}
-                    className="hover:text-[#FF5416] transition-colors"
-                  >
-                    {t.categories[cat]}
-                  </a>
-                </li>
-              ))}
+              {activeCategories
+                .filter((c) => c.id !== 'all')
+                .map((cat) => (
+                  <li key={cat.id}>
+                    <a
+                      href="#shop"
+                      onClick={() => setSelectedCategory(cat.id)}
+                      className="hover:text-brand transition-colors"
+                    >
+                      {cat[lang]}
+                    </a>
+                  </li>
+                ))}
             </ul>
           </div>
 

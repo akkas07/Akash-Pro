@@ -5,7 +5,9 @@ import {
   Bot,
   Check,
   ChevronRight,
+  Copy,
   Layers,
+  Link2,
   ShieldCheck,
   Sparkles,
   Truck,
@@ -15,11 +17,33 @@ import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 
 export default function Hero() {
-  const { lang, t, themeConfig, setIsAiOpen, products, orders, setActiveProduct, setIsDashboardOpen } = useStore();
+  const {
+    lang,
+    t,
+    themeConfig,
+    setIsAiOpen,
+    products,
+    orders,
+    setActiveProduct,
+    setIsDashboardOpen,
+    activeTenant,
+    activeShopConfig,
+    getLiveShopUrl,
+    showToast,
+  } = useStore();
   const [cardView, setCardView] = useState('showcase'); // 'showcase' | 'telemetry'
   const featured = products[0];
   const quickSpotlight = products.slice(0, 3);
   const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
+  const liveUrl = getLiveShopUrl(activeTenant?.slug);
+
+  const handleCopyShopUrl = () => {
+    navigator.clipboard?.writeText(liveUrl);
+    showToast(
+      lang === 'bn' ? `শপ লিংক কপি হয়েছে: ${liveUrl}` : `Shop URL copied: ${liveUrl}`,
+      'info'
+    );
+  };
 
   const isMinimalHero = themeConfig?.heroStyle === 'minimal';
   const heroBgClass =
@@ -39,18 +63,20 @@ export default function Hero() {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/22 backdrop-blur-md border border-white/25 text-white text-xs font-semibold transition-all cursor-pointer"
           >
             <span className="w-2 h-2 rounded-full bg-white" />
-            <span>{t.hero.badge}</span>
+            <span>{activeShopConfig?.heroBadge?.[lang] || t.hero.badge}</span>
             <ChevronRight className="w-3.5 h-3.5 opacity-80" />
           </button>
 
           <h1 className={`text-3xl sm:text-5xl lg:text-[3.7rem] font-extrabold leading-[1.15] tracking-tight ${isMinimalHero ? 'text-slate-950' : 'text-white drop-shadow-xs'}`}>
-            {t.hero.titleStart}
+            {activeShopConfig?.heroTitleStart?.[lang] || t.hero.titleStart}
             <br />
-            <span className={isMinimalHero ? 'text-brand' : 'text-white/95'}>{t.hero.titleHighlight}</span>
+            <span className={isMinimalHero ? 'text-brand' : 'text-white/95'}>
+              {t.brandName}
+            </span>
           </h1>
 
           <p className={`text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto px-1 ${isMinimalHero ? 'text-slate-600' : 'text-white/90'}`}>
-            {t.hero.subtitle}
+            {activeShopConfig?.heroSubtitle?.[lang] || t.hero.subtitle}
           </p>
 
           {/* Dual Pill CTAs */}
@@ -107,9 +133,15 @@ export default function Hero() {
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               </div>
-              <span className="text-xs font-mono font-semibold text-slate-500 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-full">
-                akash.shop/2027-collection
-              </span>
+              <button
+                onClick={handleCopyShopUrl}
+                title={lang === 'bn' ? 'লাইভ শপ লিংক কপি করতে ক্লিক করুন' : 'Click to copy live shop URL'}
+                className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-semibold text-slate-600 hover:text-brand bg-slate-50 hover:bg-brand-soft border border-slate-200/80 px-3 py-1 rounded-full transition-colors cursor-pointer max-w-[240px] sm:max-w-[380px]"
+              >
+                <Link2 className="w-3.5 h-3.5 text-brand shrink-0" />
+                <span className="truncate">{liveUrl}</span>
+                <Copy className="w-3 h-3 opacity-70 shrink-0" />
+              </button>
             </div>
 
             <div className="flex items-center gap-2.5 text-xs font-semibold">
@@ -150,8 +182,8 @@ export default function Hero() {
               {cardView === 'showcase' ? (
                 <div className="velora-card relative h-full min-h-[280px] sm:min-h-[340px] rounded-2xl overflow-hidden bg-gradient-to-br from-[#FFF8F4] via-white to-[#FFF0E6] border border-orange-100/90 group">
                   <img
-                    src="./images/hero-smart-2027.jpg"
-                    alt="Akash 2027 Flagship Smart Tech Collection"
+                    src={activeShopConfig?.heroImage || './images/hero-smart-2027.jpg'}
+                    alt={t.brandName}
                     className="w-full h-full object-cover group-hover:scale-104 transition-transform duration-700 ease-out"
                   />
 
@@ -294,13 +326,13 @@ export default function Hero() {
                     className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover bg-[#FFF6F2] shrink-0 group-hover:scale-105 transition-transform"
                   />
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-[#FF5416] bg-[#FFF2EC] px-2.5 py-0.5 rounded-full">
-                      {t.hero.floatingTag}
+                    <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-brand bg-brand-soft px-2.5 py-0.5 rounded-full">
+                      {featured.badge?.[lang] || t.hero.floatingTag}
                     </span>
-                    <p className="text-base font-extrabold text-slate-950 truncate mt-1 group-hover:text-[#FF5416] transition-colors">
-                      {t.hero.floatingTitle}
+                    <p className="text-base font-extrabold text-slate-950 truncate mt-1 group-hover:text-brand transition-colors">
+                      {featured.name[lang]}
                     </p>
-                    <p className="text-xs text-slate-500 truncate">{t.hero.floatingSub}</p>
+                    <p className="text-xs text-slate-500 truncate">{featured.tagline[lang]}</p>
                     <div className="flex items-center justify-between mt-2">
                       <span className="text-base font-extrabold text-slate-950">
                         {formatCurrency(featured.price, lang)}
@@ -325,9 +357,10 @@ export default function Hero() {
                   <div className="min-w-0">
                     <p className="text-xs font-extrabold text-slate-900 truncate">{t.ai.title}</p>
                     <p className="text-[11px] text-slate-500 truncate">
-                      {lang === 'bn'
-                        ? '"৫০০০ টাকার নিচে সেরা গ্যাজেট দেখাও"'
-                        : '"Show me the best smart picks under ৳5,000"'}
+                      {activeShopConfig?.aiPromptHint?.[lang] ||
+                        (lang === 'bn'
+                          ? '"৫০০০ টাকার নিচে সেরা পণ্য দেখাও"'
+                          : '"Show me the best picks under ৳5,000"')}
                     </p>
                   </div>
                 </div>

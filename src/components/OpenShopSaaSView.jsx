@@ -25,12 +25,14 @@ export default function OpenShopSaaSView() {
     lang,
     tenants,
     activeTenant,
+    productsByTenant,
     createTenantShop,
     switchTenantShop,
     switchView,
     setIsCustomizerOpen,
     preselectedPlanId,
     setPreselectedPlanId,
+    getLiveShopUrl,
     showToast,
   } = useStore();
 
@@ -116,10 +118,15 @@ export default function OpenShopSaaSView() {
                       <ShieldCheck className="w-3.5 h-3.5" />
                       PAID SUBSCRIPTION ACTIVATED
                     </span>
-                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-slate-200 text-[11px] font-mono">
+                    <button
+                      type="button"
+                      onClick={() => copyText(getLiveShopUrl(launchedTenant.slug))}
+                      className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 text-slate-100 text-[11px] font-mono cursor-pointer transition-colors"
+                    >
                       <Globe className="w-3 h-3 text-emerald-400" />
-                      {launchedTenant.domain}
-                    </span>
+                      <span>{getLiveShopUrl(launchedTenant.slug)}</span>
+                      <Copy className="w-3 h-3 opacity-80" />
+                    </button>
                   </div>
 
                   <h1 className="text-2xl sm:text-3xl font-extrabold mt-2.5 tracking-tight">
@@ -333,7 +340,7 @@ export default function OpenShopSaaSView() {
                           {lang === 'bn' ? 'লাইভ স্টোরফ্রন্ট দেখুন' : 'Visit Live Storefront'}
                         </p>
                         <p className="text-[11px] font-mono text-slate-500 truncate">
-                          {launchedTenant.domain}
+                          {getLiveShopUrl(launchedTenant.slug)}
                         </p>
                       </div>
                     </div>
@@ -441,9 +448,12 @@ export default function OpenShopSaaSView() {
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                  {lang === 'bn' ? 'আপনার শপের ওয়েব লিংক (Subdomain)' : 'Store Web Address (Subdomain)'}
+                  {lang === 'bn' ? 'আপনার শপের লাইভ ভিজিট লিংক (URL Pipeline)' : 'Live Shareable Store URL Pipeline'}
                 </label>
                 <div className="flex items-center bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                  <span className="px-3 py-2.5 bg-slate-100 text-[11px] sm:text-xs font-mono font-bold text-slate-500 border-r border-slate-200 shrink-0">
+                    ?shop=
+                  </span>
                   <input
                     type="text"
                     value={shopForm.slug}
@@ -451,9 +461,39 @@ export default function OpenShopSaaSView() {
                     placeholder="my-smart-shop"
                     className="flex-1 px-3.5 py-2.5 text-sm font-mono bg-transparent focus:outline-none"
                   />
-                  <span className="px-3 py-2.5 bg-slate-100 text-xs font-mono font-bold text-slate-500 border-l border-slate-200">
-                    .akashcloud.shop
-                  </span>
+                </div>
+                <p className="text-[11px] text-slate-500 mt-1 font-mono truncate">
+                  Live URL: {getLiveShopUrl(shopForm.slug || 'my-smart-shop')}
+                </p>
+              </div>
+
+              {/* Shop Business Category / Starter Catalog */}
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-2">
+                  {lang === 'bn' ? 'শপের ধরন ও রেডিমেড প্রোডাক্ট ক্যাটালগ বেছে নিন' : 'Choose Store Niche & Starter Catalog'}
+                </label>
+                <div className="grid sm:grid-cols-3 gap-2.5">
+                  {[
+                    { id: 'gadgets', bn: 'গ্যাজেট শপ', en: 'Gadget Store', subBn: '৪৮টি গ্যাজেট রেডি', subEn: '48 Gadgets Ready', preset: 'coral' },
+                    { id: 'books', bn: 'বুক শপ', en: 'Book Shop', subBn: '৫০টি বই রেডি', subEn: '50 Books Ready', preset: 'emerald' },
+                    { id: 'fashion', bn: 'ফ্যাশন হাউস', en: 'Fashion House', subBn: '৫০টি লেডিস পণ্য', subEn: '50 Fashion Items', preset: 'rose' },
+                  ].map((item) => (
+                    <button
+                      type="button"
+                      key={item.id}
+                      onClick={() =>
+                        setShopForm({ ...shopForm, niche: item.id, themePresetId: item.preset })
+                      }
+                      className={`p-3 rounded-2xl border-2 text-left cursor-pointer transition-all ${
+                        shopForm.niche === item.id
+                          ? 'border-brand bg-brand-soft'
+                          : 'border-slate-200 bg-white hover:border-slate-300'
+                      }`}
+                    >
+                      <p className="text-xs font-extrabold text-slate-950">{lang === 'bn' ? item.bn : item.en}</p>
+                      <p className="text-[11px] text-slate-500 mt-0.5">{lang === 'bn' ? item.subBn : item.subEn}</p>
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -705,6 +745,8 @@ export default function OpenShopSaaSView() {
             {tenants.map((tn) => {
               const isCurrent = tn.id === activeTenant?.id;
               const plan = SUBSCRIPTION_PLANS.find((p) => p.id === tn.planId);
+              const shopUrl = getLiveShopUrl(tn.slug);
+              const skuCount = (productsByTenant[tn.id] || []).length;
               return (
                 <div
                   key={tn.id}
@@ -717,18 +759,40 @@ export default function OpenShopSaaSView() {
                       <span className="text-sm font-extrabold text-slate-950 truncate">
                         {lang === 'bn' ? tn.nameBn : tn.nameEn}
                       </span>
-                      {isCurrent && (
-                        <span className="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold shrink-0">
-                          Active
-                        </span>
-                      )}
+                      <span className="px-2 py-0.5 rounded-full bg-slate-900 text-white text-[10px] font-extrabold shrink-0">
+                        {skuCount} {lang === 'bn' ? 'পণ্য' : 'Items'}
+                      </span>
                     </div>
-                    <p className="text-[11px] font-mono text-slate-500 mt-0.5 truncate">{tn.domain}</p>
-                    <p className="text-xs font-bold text-brand mt-1.5">
+
+                    <div className="mt-2 flex items-center gap-1.5 bg-white border border-slate-200/80 rounded-xl px-2.5 py-1.5">
+                      <Globe className="w-3.5 h-3.5 text-brand shrink-0" />
+                      <a
+                        href={shopUrl}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          switchTenantShop(tn.id);
+                          switchView('store');
+                        }}
+                        className="text-[11px] font-mono text-slate-700 hover:text-brand truncate flex-1"
+                        title={shopUrl}
+                      >
+                        {shopUrl}
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => copyText(shopUrl)}
+                        className="p-1 rounded-md hover:bg-slate-100 text-slate-500 hover:text-brand cursor-pointer shrink-0"
+                        title={lang === 'bn' ? 'লিংক কপি করুন' : 'Copy URL'}
+                      >
+                        <Copy className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+
+                    <p className="text-xs font-bold text-brand mt-2">
                       {plan?.name[lang]} •{' '}
                       {tn.maxProducts >= 99999
                         ? lang === 'bn'
-                          ? 'আনলিমিটেড পণ্য'
+                          ? 'আনলিমিটেড লিমিট'
                           : 'Unlimited SKUs'
                         : `${tn.maxProducts} ${lang === 'bn' ? 'পণ্য লিমিট' : 'SKU Limit'}`}
                     </p>
@@ -742,7 +806,7 @@ export default function OpenShopSaaSView() {
                       }}
                       className="flex-1 py-2 rounded-full bg-slate-950 hover:bg-brand text-white text-xs font-bold cursor-pointer transition-colors"
                     >
-                      {lang === 'bn' ? 'স্টোর দেখুন' : 'Visit Store'}
+                      {lang === 'bn' ? 'স্টোর ভিজিট করুন' : 'Visit Store'}
                     </button>
                     <button
                       onClick={() => {
@@ -751,7 +815,7 @@ export default function OpenShopSaaSView() {
                       }}
                       className="flex-1 py-2 rounded-full bg-white border border-slate-200 hover:border-brand text-slate-800 text-xs font-bold cursor-pointer"
                     >
-                      {lang === 'bn' ? 'ড্যাশবোর্ড' : 'Console'}
+                      {lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Console'}
                     </button>
                   </div>
                 </div>

@@ -10,7 +10,6 @@ import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 import ProductCard from './ProductCard';
 
-const CATEGORY_KEYS = ['all', 'wearables', 'smart-home', 'desk-tech', 'eco-wellness', 'everyday-carry'];
 const ITEMS_PER_PAGE = 12;
 
 function toBnDigits(num, lang) {
@@ -38,6 +37,9 @@ export default function ProductGrid() {
     setOnlyInStock,
     searchQuery,
     setSearchQuery,
+    activeTenant,
+    activeShopConfig,
+    activeCategories,
   } = useStore();
 
   const [currentPage, setCurrentPage] = useState(1);
@@ -46,7 +48,7 @@ export default function ProductGrid() {
 
   useEffect(() => {
     setCurrentPage(1);
-  }, [selectedCategory, maxPrice, onlyInStock, searchQuery, sortBy]);
+  }, [selectedCategory, maxPrice, onlyInStock, searchQuery, sortBy, activeTenant?.id]);
 
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
@@ -102,9 +104,11 @@ export default function ProductGrid() {
               {t.brandName}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
-              {t.catalog.title}
+              {activeShopConfig?.catalogTitle?.[lang] || t.catalog.title}
             </h2>
-            <p className="text-slate-500 mt-1.5 text-sm sm:text-base">{t.catalog.subtitle}</p>
+            <p className="text-slate-500 mt-1.5 text-sm sm:text-base">
+              {activeShopConfig?.catalogSubtitle?.[lang] || t.catalog.subtitle}
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
@@ -137,19 +141,19 @@ export default function ProductGrid() {
 
         {/* Category Pills */}
         <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-5">
-          {CATEGORY_KEYS.map((key) => {
-            const active = selectedCategory === key;
+          {activeCategories.map((cat) => {
+            const active = selectedCategory === cat.id;
             return (
               <button
-                key={key}
-                onClick={() => setSelectedCategory(key)}
+                key={cat.id}
+                onClick={() => setSelectedCategory(cat.id)}
                 className={`px-4.5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
                   active
                     ? 'bg-brand text-white shadow-md'
                     : 'bg-white border border-slate-200 text-slate-700 hover:border-brand hover:text-brand'
                 }`}
               >
-                {t.categories[key]}
+                {cat[lang]}
               </button>
             );
           })}

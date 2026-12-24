@@ -4,7 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 
 export default function ProductCard({ product }) {
-  const { lang, t, themeConfig, addToCart, wishlist, toggleWishlist, setActiveProduct } = useStore();
+  const { lang, t, themeConfig, addToCart, wishlist, toggleWishlist, setActiveProduct, getCategoryLabel } = useStore();
   const [justAdded, setJustAdded] = useState(false);
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] || null);
   const [isSelectedFlash, setIsSelectedFlash] = useState(false);
@@ -61,7 +61,7 @@ export default function ProductCard({ product }) {
           <div>
             <div className="flex items-center justify-between gap-2 text-xs mb-1">
               <span className="font-bold text-brand bg-brand-soft px-2.5 py-0.5 rounded-full text-[11px]">
-                {t.categories[product.category]}
+                {getCategoryLabel(product.category)}
               </span>
               {themeConfig.showRating && (
                 <span className="inline-flex items-center gap-1 font-bold text-slate-800">
@@ -234,7 +234,7 @@ export default function ProductCard({ product }) {
               isDark ? 'bg-white/10 text-white' : 'text-brand bg-brand-soft'
             }`}
           >
-            {t.categories[product.category]}
+            {getCategoryLabel(product.category)}
           </span>
           {themeConfig.showRating && (
             <span

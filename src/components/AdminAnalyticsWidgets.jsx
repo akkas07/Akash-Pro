@@ -74,7 +74,7 @@ function DonutRing({ segments, centerValue, centerLabel }) {
 
 /* ==================== EXECUTIVE STORE ANALYTICS DASHBOARD ==================== */
 export function StoreAnalyticsView({ onJumpTab }) {
-  const { lang, t, products, orders, customers, financialSummary, showToast } = useStore();
+  const { lang, t, products, orders, customers, financialSummary, showToast, activeCategories, getCategoryLabel } = useStore();
   const [metric, setMetric] = useState('revenue');
   const [range, setRange] = useState('30d');
   const [hoveredIdx, setHoveredIdx] = useState(null);
@@ -166,14 +166,16 @@ export function StoreAnalyticsView({ onJumpTab }) {
   }, [customers, lang]);
 
   const categoryBreakdown = useMemo(() => {
-    const keys = ['wearables', 'desk-tech', 'smart-home', 'eco-wellness', 'everyday-carry'];
+    const keys = activeCategories.filter((c) => c.id !== 'all').map((c) => c.id);
     const map = {};
     keys.forEach((k) => {
       map[k] = { key: k, skuCount: 0, orderUnits: 0, revenue: 0, stockValue: 0 };
     });
 
     products.forEach((p) => {
-      if (!map[p.category]) return;
+      if (!map[p.category]) {
+        map[p.category] = { key: p.category, skuCount: 0, orderUnits: 0, revenue: 0, stockValue: 0 };
+      }
       map[p.category].skuCount += 1;
       map[p.category].stockValue += p.price * p.stock;
     });
@@ -181,8 +183,8 @@ export function StoreAnalyticsView({ onJumpTab }) {
     orders.forEach((o) => {
       (o.items || []).forEach((item) => {
         const prod = products.find((p) => p.id === item.id);
-        const cat = prod?.category || 'wearables';
-        if (map[cat]) {
+        const cat = prod?.category;
+        if (cat && map[cat]) {
           map[cat].orderUnits += item.quantity;
           map[cat].revenue += item.price * item.quantity;
         }
@@ -201,7 +203,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
           : Number(((row.stockValue / totalStock) * 100).toFixed(1)),
       barColor: idx === 0 ? 'var(--brand-primary)' : idx === 1 ? '#10B981' : '#3B82F6',
     }));
-  }, [products, orders]);
+  }, [products, orders, activeCategories]);
 
   const kpiCards = [
     {
@@ -544,7 +546,7 @@ export function StoreAnalyticsView({ onJumpTab }) {
                       {row.rank}
                     </span>
                     <span className="font-extrabold text-slate-900 truncate">
-                      {t.categories[row.key]}
+                      {getCategoryLabel(row.key)}
                     </span>
                     <span className="text-[11px] font-mono text-slate-400 hidden sm:inline">
                       /{row.key}

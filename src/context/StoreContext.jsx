@@ -1,5 +1,11 @@
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { initialDemoOrders, initialProducts, promoCodes } from '../data/products';
+import {
+  bookShopProducts,
+  fashionHouseProducts,
+  getStarterCatalogByNiche,
+  NICHE_CONFIG,
+} from '../data/tenantCatalogs';
 import { translations } from '../data/translations';
 
 const StoreContext = createContext(null);
@@ -9,7 +15,7 @@ const STORAGE_KEYS = {
   cart: 'akash_gh_2027_cart',
   wishlist: 'akash_gh_2027_wishlist',
   orders: 'akash_gh_2027_orders_v2',
-  products: 'akash_gh_2027_products_48_v2',
+  productsByTenant: 'akash_gh_2027_products_by_tenant_v2',
   customers: 'akash_gh_2027_customers_v1',
   currentCustomerId: 'akash_gh_2027_current_customer_v1',
   adminAuth: 'akash_gh_2027_admin_auth_v1',
@@ -18,8 +24,8 @@ const STORAGE_KEYS = {
   promos: 'akash_gh_2027_promos_v1',
   announcement: 'akash_gh_2027_announcement_v1',
   tickets: 'akash_gh_2027_tickets_v1',
-  tenants: 'akash_gh_2027_tenants_v1',
-  activeTenantId: 'akash_gh_2027_active_tenant_v1',
+  tenants: 'akash_gh_2027_tenants_v2',
+  activeTenantId: 'akash_gh_2027_active_tenant_v2',
 };
 
 export const SUBSCRIPTION_PLANS = [
@@ -146,7 +152,84 @@ const INITIAL_TENANTS = [
     trxId: 'SAAS-20261224-AKASH01',
     createdAt: '2026-12-01T10:00:00Z',
   },
+  {
+    id: 'tenant-book-shop',
+    nameBn: 'আকাশ বুক শপ',
+    nameEn: 'Akash Book Shop',
+    slug: 'book-shop',
+    domain: 'book-shop.akashcloud.shop',
+    niche: 'books',
+    ownerName: 'আকাশ বুক হাউস (Premium)',
+    ownerEmail: 'books@akashcloud.shop',
+    ownerPhone: '+880 1711-505050',
+    planId: 'premium',
+    planPrice: 5999,
+    maxProducts: 500,
+    gateway: 'SHURJOPAY',
+    themePresetId: 'emerald',
+    invoiceNo: 'INV-202612-BOOK50',
+    trxId: 'SAAS-20261224-BOOK50',
+    createdAt: '2026-12-24T08:00:00Z',
+  },
+  {
+    id: 'tenant-fashion-house',
+    nameBn: 'আকাশ ফ্যাশন হাউস',
+    nameEn: 'Akash Fashion House',
+    slug: 'fashion-house',
+    domain: 'fashion-house.akashcloud.shop',
+    niche: 'fashion',
+    ownerName: 'আকাশ ফ্যাশন স্টুডিও (Premium)',
+    ownerEmail: 'fashion@akashcloud.shop',
+    ownerPhone: '+880 1819-606060',
+    planId: 'premium',
+    planPrice: 5999,
+    maxProducts: 500,
+    gateway: 'BKASH',
+    themePresetId: 'rose',
+    invoiceNo: 'INV-202612-FASH50',
+    trxId: 'SAAS-20261224-FASH50',
+    createdAt: '2026-12-24T08:30:00Z',
+  },
 ];
+
+const INITIAL_PRODUCTS_BY_TENANT = {
+  'tenant-main': initialProducts,
+  'tenant-book-shop': bookShopProducts,
+  'tenant-fashion-house': fashionHouseProducts,
+};
+
+function getShopSlugFromUrl() {
+  try {
+    return new URLSearchParams(window.location.search).get('shop')?.trim().toLowerCase() || '';
+  } catch {
+    return '';
+  }
+}
+
+export function buildLiveShopUrl(slug) {
+  try {
+    const base = `${window.location.origin}${window.location.pathname}`;
+    if (!slug || slug === 'akash-gadget-house') return base;
+    return `${base}?shop=${encodeURIComponent(slug)}`;
+  } catch {
+    return slug && slug !== 'akash-gadget-house' ? `?shop=${slug}` : './';
+  }
+}
+
+function syncBrowserUrlToTenant(tenant) {
+  try {
+    if (!tenant) return;
+    const url = new URL(window.location.href);
+    if (tenant.id === 'tenant-main' || tenant.slug === 'akash-gadget-house') {
+      url.searchParams.delete('shop');
+    } else {
+      url.searchParams.set('shop', tenant.slug);
+    }
+    window.history.replaceState({}, '', url.toString());
+  } catch {
+    // Ignore history API restrictions
+  }
+}
 
 const INITIAL_TICKETS = [
   {
@@ -362,9 +445,73 @@ export function getLoyaltyTier(points = 0) {
 
 export function StoreProvider({ children }) {
   const [lang, setLang] = useState(() => readStorage(STORAGE_KEYS.lang, 'bn'));
-  const [activeView, setActiveView] = useState('store'); // 'store' | 'admin' | 'account'
+  const [activeView, setActiveView] = useState('store'); // 'store' | 'admin' | 'account' | 'checkout' | 'open-shop'
 
-  const [products, setProducts] = useState(() => readStorage(STORAGE_KEYS.products, initialProducts));
+  const [tenants, setTenants] = useState(() => {
+    const saved = readStorage(STORAGE_KEYS.tenants, INITIAL_TENANTS);
+    const savedIds = new Set(saved.map((item) => item.id));
+    const missingPreseeded = INITIAL_TENANTS.filter((item) => !savedIds.has(item.id));
+    return missingPreseeded.length > 0 ? [...saved, ...missingPreseeded] : saved;
+  });
+
+  const [activeTenantId, setActiveTenantId] = useState(() => {
+    const urlSlug = getShopSlugFromUrl();
+    const savedTenants = readStorage(STORAGE_KEYS.tenants, INITIAL_TENANTS);
+    const allKnown = [
+      ...savedTenants,
+      ...INITIAL_TENANTS.filter((t0) => !savedTenants.some((st) => st.id === t0.id)),
+    ];
+    if (urlSlug) {
+      const matched = allKnown.find((tn) => tn.slug.toLowerCase() === urlSlug);
+      if (matched) return matched.id;
+    }
+    return readStorage(STORAGE_KEYS.activeTenantId, 'tenant-main');
+  });
+
+  const [productsByTenant, setProductsByTenant] = useState(() => {
+    const savedMap = readStorage(STORAGE_KEYS.productsByTenant, {});
+    return {
+      ...INITIAL_PRODUCTS_BY_TENANT,
+      ...savedMap,
+    };
+  });
+
+  const activeTenant = useMemo(
+    () => tenants.find((tn) => tn.id === activeTenantId) || tenants[0],
+    [tenants, activeTenantId]
+  );
+
+  const products = useMemo(
+    () => productsByTenant[activeTenant?.id] || initialProducts,
+    [productsByTenant, activeTenant?.id]
+  );
+
+  const setProducts = (updater) => {
+    const tid = activeTenant?.id || 'tenant-main';
+    setProductsByTenant((prev) => {
+      const currentList = prev[tid] || initialProducts;
+      const nextList = typeof updater === 'function' ? updater(currentList) : updater;
+      return { ...prev, [tid]: nextList };
+    });
+  };
+
+  const activeShopConfig = useMemo(
+    () => NICHE_CONFIG[activeTenant?.niche] || NICHE_CONFIG.gadgets,
+    [activeTenant?.niche]
+  );
+
+  const activeCategories = activeShopConfig.categories;
+
+  const getCategoryLabel = (catId) => {
+    const found = activeCategories.find((c) => c.id === catId);
+    if (found) return found[lang] || found.en;
+    for (const cfg of Object.values(NICHE_CONFIG)) {
+      const m = cfg.categories.find((c) => c.id === catId);
+      if (m) return m[lang] || m.en;
+    }
+    return translations[lang]?.categories?.[catId] || catId;
+  };
+
   const [cart, setCart] = useState(() => readStorage(STORAGE_KEYS.cart, []));
   const [wishlist, setWishlist] = useState(() => readStorage(STORAGE_KEYS.wishlist, []));
   const [orders, setOrders] = useState(() => readStorage(STORAGE_KEYS.orders, initialDemoOrders));
@@ -379,10 +526,32 @@ export function StoreProvider({ children }) {
     ...DEFAULT_SETTINGS,
     ...readStorage(STORAGE_KEYS.settings, {}),
   }));
-  const [themeConfig, setThemeConfig] = useState(() => ({
-    ...DEFAULT_THEME,
-    ...readStorage(STORAGE_KEYS.theme, {}),
-  }));
+  const [themeConfig, setThemeConfig] = useState(() => {
+    const urlSlug = getShopSlugFromUrl();
+    const savedTheme = { ...DEFAULT_THEME, ...readStorage(STORAGE_KEYS.theme, {}) };
+    if (urlSlug) {
+      const savedTenants = readStorage(STORAGE_KEYS.tenants, INITIAL_TENANTS);
+      const allKnown = [
+        ...savedTenants,
+        ...INITIAL_TENANTS.filter((t0) => !savedTenants.some((st) => st.id === t0.id)),
+      ];
+      const matched = allKnown.find((tn) => tn.slug.toLowerCase() === urlSlug);
+      const preset = THEME_PRESETS.find((p) => p.id === matched?.themePresetId);
+      if (preset) {
+        return {
+          ...savedTheme,
+          presetId: preset.id,
+          primaryColor: preset.primary,
+          darkColor: preset.dark,
+          softColor: preset.soft,
+          pageBg: preset.pageBg,
+          customBrandBn: '',
+          customBrandEn: '',
+        };
+      }
+    }
+    return savedTheme;
+  });
   const [dynamicPromos, setDynamicPromos] = useState(() =>
     readStorage(STORAGE_KEYS.promos, promoCodes)
   );
@@ -395,17 +564,6 @@ export function StoreProvider({ children }) {
   );
   const [supportTickets, setSupportTickets] = useState(() =>
     readStorage(STORAGE_KEYS.tickets, INITIAL_TICKETS)
-  );
-  const [tenants, setTenants] = useState(() =>
-    readStorage(STORAGE_KEYS.tenants, INITIAL_TENANTS)
-  );
-  const [activeTenantId, setActiveTenantId] = useState(() =>
-    readStorage(STORAGE_KEYS.activeTenantId, 'tenant-main')
-  );
-
-  const activeTenant = useMemo(
-    () => tenants.find((tn) => tn.id === activeTenantId) || tenants[0],
-    [tenants, activeTenantId]
   );
 
   const [appliedPromo, setAppliedPromo] = useState(null);
@@ -480,11 +638,34 @@ export function StoreProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEYS.products, JSON.stringify(products));
+      localStorage.setItem(STORAGE_KEYS.productsByTenant, JSON.stringify(productsByTenant));
     } catch {
       // Ignore quota exceeded if user uploads very large image
     }
-  }, [products]);
+  }, [productsByTenant]);
+
+  // Keep browser document.title & ?shop=<slug> URL synced with active shop
+  useEffect(() => {
+    if (!activeTenant) return;
+    document.title = `${lang === 'bn' ? activeTenant.nameBn : activeTenant.nameEn} — Akash 2027`;
+    syncBrowserUrlToTenant(activeTenant);
+  }, [activeTenant, lang]);
+
+  // Handle browser back/forward URL navigation between ?shop=<slug> stores
+  useEffect(() => {
+    const onPopState = () => {
+      const slug = getShopSlugFromUrl();
+      const target = slug
+        ? tenants.find((tn) => tn.slug.toLowerCase() === slug)
+        : tenants.find((tn) => tn.id === 'tenant-main');
+      if (target && target.id !== activeTenantId) {
+        setActiveTenantId(target.id);
+        setSelectedCategory('all');
+      }
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, [tenants, activeTenantId]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.customers, JSON.stringify(customers));
@@ -1119,8 +1300,19 @@ export function StoreProvider({ children }) {
     };
 
     setTenants((prev) => [newTenant, ...prev]);
+    setProductsByTenant((prev) => ({
+      ...prev,
+      [newTenant.id]: getStarterCatalogByNiche(niche, initialProducts).map((item, idx) => ({
+        ...item,
+        id: `${cleanSlug}-${idx + 1}`,
+      })),
+    }));
     setActiveTenantId(newTenant.id);
+    setSelectedCategory('all');
+    setSearchQuery('');
+    setMaxPrice(25000);
     setIsAdminAuthenticated(true);
+    syncBrowserUrlToTenant(newTenant);
 
     // Apply the chosen theme preset & clear old custom override so the new shop name shines immediately!
     const preset = THEME_PRESETS.find((p) => p.id === themePresetId);
@@ -1149,6 +1341,11 @@ export function StoreProvider({ children }) {
     const found = tenants.find((tn) => tn.id === tenantId);
     if (!found) return;
     setActiveTenantId(found.id);
+    setSelectedCategory('all');
+    setSearchQuery('');
+    setMaxPrice(25000);
+    setOnlyInStock(false);
+    syncBrowserUrlToTenant(found);
     const preset = THEME_PRESETS.find((p) => p.id === found.themePresetId);
     if (preset) {
       setThemeConfig((prev) => ({
@@ -1215,15 +1412,13 @@ export function StoreProvider({ children }) {
       return null;
     }
     const fallbackImages = {
-      wearables: './images/earbuds-ai.jpg',
-      'smart-home': './images/desk-lamp.jpg',
-      'desk-tech': './images/mech-keyboard.jpg',
-      'eco-wellness': './images/smart-bottle.jpg',
-      'everyday-carry': './images/backpack-solar.jpg',
+      ...NICHE_CONFIG.gadgets.fallbackImages,
+      ...NICHE_CONFIG.books.fallbackImages,
+      ...NICHE_CONFIG.fashion.fallbackImages,
     };
     const numericPrice = Math.max(1, Math.round(Number(price) || 2990));
     const numericOriginal = Math.round(Number(originalPrice) || Math.round(numericPrice * 1.18));
-    const chosenImage = image?.trim() || fallbackImages[category] || './images/hero-smart-2027.jpg';
+    const chosenImage = image?.trim() || fallbackImages[category] || activeShopConfig.heroImage;
     const parsedHighlights = (highlightsText || '')
       .split('\n')
       .map((line) => line.trim())
@@ -1366,7 +1561,12 @@ export function StoreProvider({ children }) {
     isCustomizerOpen,
     setIsCustomizerOpen,
     products,
+    productsByTenant,
     filteredProducts,
+    activeShopConfig,
+    activeCategories,
+    getCategoryLabel,
+    getLiveShopUrl: buildLiveShopUrl,
     cart,
     cartCount,
     subtotal,

@@ -53,14 +53,14 @@ const STUDIO_GALLERY = [
   { label: 'Smartwatch', src: './images/smartwatch-aura.jpg' },
   { label: 'Desk Lamp', src: './images/desk-lamp.jpg' },
   { label: 'Keyboard', src: './images/mech-keyboard.jpg' },
-  { label: 'OLED Monitor', src: './images/portable-monitor.jpg' },
-  { label: 'Smart Ring', src: './images/smart-ring.jpg' },
-  { label: 'Air Purifier', src: './images/air-purifier.jpg' },
-  { label: 'UV-C Flask', src: './images/smart-bottle.jpg' },
-  { label: 'Solar Pack', src: './images/backpack-solar.jpg' },
-  { label: 'Diffuser', src: './images/aroma-diffuser.jpg' },
-  { label: 'Espresso', src: './images/espresso-portable.jpg' },
-  { label: 'Flagship Trio', src: './images/hero-smart-2027.jpg' },
+  { label: 'Islamic Book', src: './images/shop-art/book-islamic.svg' },
+  { label: 'Novel Book', src: './images/shop-art/book-novel.svg' },
+  { label: 'Story Book', src: './images/shop-art/book-story.svg' },
+  { label: 'Self-Help', src: './images/shop-art/book-selfhelp.svg' },
+  { label: 'Saree Art', src: './images/shop-art/fashion-saree.svg' },
+  { label: '3-Piece/Kurti', src: './images/shop-art/fashion-kurti.svg' },
+  { label: 'Hijab/Abaya', src: './images/shop-art/fashion-abaya.svg' },
+  { label: 'Bags/Jewelry', src: './images/shop-art/fashion-jewelry.svg' },
 ];
 
 export default function AdminPanelView() {
@@ -87,9 +87,13 @@ export default function AdminPanelView() {
     setIsCustomizerOpen,
     tenants,
     activeTenant,
+    activeCategories,
+    getCategoryLabel,
     switchTenantShop,
     showToast,
   } = useStore();
+
+  const assignableCategories = activeCategories.filter((c) => c.id !== 'all');
 
   const [chatReplyInput, setChatReplyInput] = useState('');
   const [liveChats, setLiveChats] = useState([
@@ -974,15 +978,19 @@ export default function AdminPanelView() {
                           {lang === 'bn' ? 'ক্যাটাগরি' : 'Category'}
                         </label>
                         <select
-                          value={form.category}
+                          value={
+                            assignableCategories.some((c) => c.id === form.category)
+                              ? form.category
+                              : assignableCategories[0]?.id || 'wearables'
+                          }
                           onChange={(e) => setForm({ ...form, category: e.target.value })}
                           className="w-full px-2.5 py-2.5 text-xs sm:text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
                         >
-                          <option value="wearables">{t.categories.wearables}</option>
-                          <option value="smart-home">{t.categories['smart-home']}</option>
-                          <option value="desk-tech">{t.categories['desk-tech']}</option>
-                          <option value="eco-wellness">{t.categories['eco-wellness']}</option>
-                          <option value="everyday-carry">{t.categories['everyday-carry']}</option>
+                          {assignableCategories.map((cat) => (
+                            <option key={cat.id} value={cat.id}>
+                              {cat[lang]}
+                            </option>
+                          ))}
                         </select>
                       </div>
                     </div>
@@ -1123,7 +1131,7 @@ export default function AdminPanelView() {
                       </div>
                       <div className="p-4 space-y-1.5">
                         <span className="text-[11px] font-bold text-[#FF5416] bg-[#FFF2EC] px-2.5 py-0.5 rounded-full">
-                          {t.categories[form.category]}
+                          {getCategoryLabel(form.category)}
                         </span>
                         <h4 className="text-sm font-extrabold text-slate-950 line-clamp-2">
                           {form.nameBn || (lang === 'bn' ? 'আপনার নতুন পণ্যের নাম' : 'Your New Product Title')}
@@ -1248,7 +1256,7 @@ export default function AdminPanelView() {
                         <div className="min-w-0">
                           <p className="text-sm font-bold text-slate-900 truncate">{p.name[lang]}</p>
                           <p className="text-xs text-slate-500">
-                            {t.categories[p.category]} •{' '}
+                            {getCategoryLabel(p.category)} •{' '}
                             <span className="font-extrabold text-[#FF5416]">
                               {formatCurrency(p.price, lang)}
                             </span>
