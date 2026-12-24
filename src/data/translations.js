@@ -469,7 +469,7 @@ export const translations = {
       subscribed: 'Subscribed! Use code: LAUNCH2027',
       rights: '© 2027 Akash Gadget House. All rights reserved.',
       address: 'House 42, Road 11, Banani, Dhaka-1213',
-      phone: '+880 1700-202700',
+      phone: '+880 1731-553022',
       email: 'hello@akashgadgethouse.com',
     },
   },

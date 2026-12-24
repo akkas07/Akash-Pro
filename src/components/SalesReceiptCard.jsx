@@ -156,7 +156,7 @@ export default function SalesReceiptCard({
 
   const isBn = receiptLang === 'bn';
   const displayBrand = isBn ? 'আকাশ গ্যাজেট হাউস' : 'Akash Gadget House';
-  const displayPhone = isBn ? '+৮৮০ ১৭০০-২০২৭০০' : '+880 1700-202700';
+  const displayPhone = isBn ? '+৮৮০ ১৭৩১-৫৫৩০২২' : '+880 1731-553022';
   const displayAddress = isBn ? 'বাড়ি ৪২, রোড ১১, বনানী, ঢাকা-১২১৩' : 'House 42, Road 11, Banani, Dhaka-1213';
   const finalBrand = brandName && ((isBn && /[\u0980-\u09FF]/.test(brandName)) || (!isBn && !/[\u0980-\u09FF]/.test(brandName)))
     ? brandName

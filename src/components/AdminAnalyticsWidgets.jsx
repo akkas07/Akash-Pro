@@ -1189,7 +1189,7 @@ const INITIAL_GATEWAYS = [
     desc: 'Show customers your bank account or personal MFS number at checkout and verify transaction IDs manually.',
     enabled: true,
     mode: 'Live',
-    keys: { merchantId: '01700-202700', apiKey: 'Akash Gadget House', secretKey: 'City Bank Dhaka' },
+    keys: { merchantId: '01731-553022', apiKey: 'Akash Gadget House', secretKey: 'City Bank Dhaka' },
     testMsg: 'Manual MFS & Bank instructions active.',
   },
 ];

@@ -1562,7 +1562,7 @@ export default function AdminPanelView() {
                           whatsappNumber: e.target.value,
                         })
                       }
-                      placeholder="01711505050"
+                      placeholder="01731553022"
                       className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl font-mono"
                     />
                   </div>

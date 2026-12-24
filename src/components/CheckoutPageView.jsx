@@ -485,8 +485,8 @@ export default function CheckoutPageView() {
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 grid sm:grid-cols-2 gap-3">
                   <p className="sm:col-span-2 text-xs font-semibold text-slate-600">
                     {lang === 'bn'
-                      ? `মার্চেন্ট নম্বর: 01700-202700 • পরিশোধযোগ্য: ${formatCurrency(total, lang)}`
-                      : `Merchant Wallet: 01700-202700 • Payable: ${formatCurrency(total, lang)}`}
+                      ? `মার্চেন্ট নম্বর: 01731-553022 • পরিশোধযোগ্য: ${formatCurrency(total, lang)}`
+                      : `Merchant Wallet: 01731-553022 • Payable: ${formatCurrency(total, lang)}`}
                   </p>
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">

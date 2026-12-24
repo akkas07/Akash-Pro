@@ -96,7 +96,7 @@ export function trackCommerceEvent(eventName, payload = {}) {
 }
 
 export function buildWhatsAppOrderUrl({ phone, product, qty = 1, variant, shopName, productUrl, lang = 'bn' }) {
-  const cleanDigits = String(phone || '8801711505050').replace(/[^\d]/g, '');
+  const cleanDigits = String(phone || '8801731553022').replace(/[^\d]/g, '');
   const normalizedPhone = cleanDigits.startsWith('0')
     ? `88${cleanDigits}`
     : cleanDigits.startsWith('880')

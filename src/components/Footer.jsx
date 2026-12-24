@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone, Sparkles } from 'lucide-react';
+import { Mail, MapPin, MessageCircle, Phone, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { syncNewsletterToCloud } from '../lib/cloudSync';
 
@@ -45,7 +45,20 @@ export default function Footer() {
               </p>
               <p className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-brand shrink-0" />
-                {foot?.phone || t.footer.phone}
+                <a href="tel:+8801731553022" className="hover:text-brand font-semibold transition-colors">
+                  {foot?.phone || t.footer.phone}
+                </a>
+              </p>
+              <p className="flex items-center gap-2">
+                <MessageCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                <a
+                  href="https://wa.me/8801731553022"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-emerald-700 hover:underline font-bold"
+                >
+                  {lang === 'bn' ? 'WhatsApp সরাসরি চ্যাট (01731-553022)' : 'WhatsApp Direct Chat (01731-553022)'}
+                </a>
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-brand shrink-0" />

@@ -139,7 +139,7 @@ create policy "Public newsletter signup" on public.newsletter_subscribers for in
 -- Seed default 3 stores
 insert into public.tenants (id, slug, domain, niche, name_bn, name_en, owner_name, owner_email, owner_phone, plan_id, plan_price, max_products, theme_preset_id)
 values
-  ('tenant-main', 'akash-gadget-house', 'akash-gadget-house.akashcloud.shop', 'gadgets', 'আকাশ গ্যাজেট হাউস', 'Akash Gadget House', 'আকাশ (Main Admin)', 'admin@akashgadgethouse.com', '+880 1700-202700', 'enterprise', 9999, 99999, 'coral'),
-  ('tenant-book-shop', 'book-shop', 'book-shop.akashcloud.shop', 'books', 'আকাশ বুক শপ', 'Akash Book Shop', 'আকাশ বুক হাউস', 'books@akashbookshop.com', '+880 1711-505050', 'premium', 5999, 500, 'coral'),
-  ('tenant-fashion-house', 'fashion-house', 'fashion-house.akashcloud.shop', 'fashion', 'আকাশ ফ্যাশন হাউস', 'Akash Fashion House', 'আকাশ ফ্যাশন স্টুডিও', 'care@akashfashionhouse.com', '+880 1819-606060', 'premium', 5999, 500, 'rose')
+  ('tenant-main', 'akash-gadget-house', 'akash-gadget-house.akashcloud.shop', 'gadgets', 'আকাশ গ্যাজেট হাউস', 'Akash Gadget House', 'আকাশ (Main Admin)', 'admin@akashgadgethouse.com', '+880 1731-553022', 'enterprise', 9999, 99999, 'coral'),
+  ('tenant-book-shop', 'book-shop', 'book-shop.akashcloud.shop', 'books', 'আকাশ বুক শপ', 'Akash Book Shop', 'আকাশ বুক হাউস', 'books@akashbookshop.com', '+880 1731-553022', 'premium', 5999, 500, 'coral'),
+  ('tenant-fashion-house', 'fashion-house', 'fashion-house.akashcloud.shop', 'fashion', 'আকাশ ফ্যাশন হাউস', 'Akash Fashion House', 'আকাশ ফ্যাশন স্টুডিও', 'care@akashfashionhouse.com', '+880 1731-553022', 'premium', 5999, 500, 'rose')
 on conflict (id) do nothing;

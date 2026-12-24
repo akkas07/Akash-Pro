@@ -9,7 +9,7 @@ export default function LegalPoliciesModal() {
 
   const shopName = t.brandName;
   const foot = activeShopConfig?.footer;
-  const phone = foot?.phone || '+880 1700-202700';
+  const phone = foot?.phone || '+880 1731-553022';
   const email = foot?.email || 'support@akashshop.com';
   const address = foot?.address?.[lang] || 'Dhaka, Bangladesh';
 
