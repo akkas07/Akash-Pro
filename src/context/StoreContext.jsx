@@ -18,7 +18,135 @@ const STORAGE_KEYS = {
   promos: 'akash_gh_2027_promos_v1',
   announcement: 'akash_gh_2027_announcement_v1',
   tickets: 'akash_gh_2027_tickets_v1',
+  tenants: 'akash_gh_2027_tenants_v1',
+  activeTenantId: 'akash_gh_2027_active_tenant_v1',
 };
+
+export const SUBSCRIPTION_PLANS = [
+  {
+    id: 'basic',
+    name: { bn: 'বেসিক স্টার্টার', en: 'Basic Starter' },
+    badge: { bn: 'নতুন উদ্যোক্তা', en: 'Starter' },
+    price: 1499,
+    maxProducts: 50,
+    cycle: { bn: '৩০ দিন (মাসিক)', en: '30 Days (Monthly)' },
+    accent: '#059669',
+    features: {
+      bn: [
+        'সর্বোচ্চ ৫০টি প্রোডাক্ট অ্যাড ও ম্যানেজ',
+        'রেডিমেড রেসপন্সিভ স্টোরফ্রন্ট ও ১-পেজ চেকআউট',
+        'বিকাশ, নগদ ও ক্যাশ অন ডেলিভারি (COD)',
+        'বাংলা ও ইংরেজি POS বিক্রয় রসিদ ও বারকোড',
+        'সাব-ডোমেইন (yourshop.akashcloud.shop)',
+      ],
+      en: [
+        'Up to 50 products & live stock control',
+        'Ready responsive storefront & 1-page checkout',
+        'bKash, Nagad & Cash on Delivery (COD)',
+        'Bilingual POS Sales Receipt & barcode',
+        'Free subdomain (yourshop.akashcloud.shop)',
+      ],
+    },
+  },
+  {
+    id: 'silver',
+    name: { bn: 'সিলভার গ্রোথ', en: 'Silver Growth' },
+    badge: { bn: 'সবচেয়ে জনপ্রিয়', en: 'Most Popular' },
+    popular: true,
+    price: 2999,
+    maxProducts: 100,
+    cycle: { bn: '৩০ দিন (মাসিক)', en: '30 Days (Monthly)' },
+    accent: '#FF5416',
+    features: {
+      bn: [
+        'সর্বোচ্চ ১০০টি প্রোডাক্ট অ্যাড ও আনলিমিটেড অর্ডার',
+        'লাইভ ডিজাইন স্টুডিও ও ৪ ধরনের কার্ড স্টাইল',
+        'Pathao, Steadfast ও RedX ফ্রড চেক অটোমেশন',
+        'কাস্টমার লগইন ও অটো রিওয়ার্ড পয়েন্ট সিস্টেম',
+        'নির্ভুল একাউন্টিং লেজার ও ইনভয়েস বিলিং',
+      ],
+      en: [
+        'Up to 100 products & unlimited orders',
+        'Live Theme Studio & 4 Product Card Styles',
+        'Pathao, Steadfast & RedX COD fraud shield',
+        'Customer Login & Automated Reward Points',
+        'Automated Accounting Ledger & Invoices',
+      ],
+    },
+  },
+  {
+    id: 'premium',
+    name: { bn: 'প্রিমিয়াম প্রো', en: 'Premium Pro' },
+    badge: { bn: 'হাই গ্রোথ', en: 'High Growth' },
+    price: 5999,
+    maxProducts: 500,
+    cycle: { bn: '৩০ দিন (মাসিক)', en: '30 Days (Monthly)' },
+    accent: '#4F46E5',
+    features: {
+      bn: [
+        'সর্বোচ্চ ৫০০টি প্রোডাক্ট ও মাল্টি-পেজ ক্যাটালগ',
+        '৯টি পেমেন্ট গেটওয়ে API (SSLCommerz, ShurjoPay, Stripe)',
+        'বিল্ট-ইন AI শপিং অ্যাসিস্ট্যান্ট ও লাইভ চ্যাট ইনবক্স',
+        'কাস্টম ডোমেইন (.com) + ফ্রি SSL সার্টিফিকেট',
+        'গ্রোথ অ্যানালিটিক্স চার্ট ও কাস্টম কুপন ইঞ্জিন',
+      ],
+      en: [
+        'Up to 500 products & multi-page catalog',
+        'All 9 Payment Gateways (SSLCommerz, ShurjoPay, Stripe)',
+        'Built-in AI Concierge & Live Chat Inbox',
+        'Custom domain (.com) + automatic SSL',
+        'Executive Growth Charts & Coupon Manager',
+      ],
+    },
+  },
+  {
+    id: 'enterprise',
+    name: { bn: 'এন্টারপ্রাইজ প্রো স্কেল', en: 'Enterprise Pro Scale' },
+    badge: { bn: 'আনলিমিটেড VIP', en: 'Unlimited VIP' },
+    price: 9999,
+    maxProducts: 99999,
+    cycle: { bn: '৩০ দিন (মাসিক)', en: '30 Days (Monthly)' },
+    accent: '#0F172A',
+    features: {
+      bn: [
+        'আনলিমিটেড প্রোডাক্ট, অর্ডার ও স্টাফ অ্যাকাউন্ট',
+        'ডেডিকেটেড ব্র্যান্ড হোয়াইট-লেবেল ও প্রাইওরিটি সার্ভার',
+        'মাল্টি-ব্রাঞ্চ POS, অটো কুরিয়ার ও ওয়েবহুক API',
+        'ফুল এক্সিকিউটিভ অ্যানালিটিক্স ও VIP ডেডিকেটেড সাপোর্ট',
+        '২৪/৭ হেল্পডেস্ক ও কাস্টম ফিচার অনবোর্ডিং',
+      ],
+      en: [
+        'Unlimited products, orders & team seats',
+        'Full white-label storefront & priority infrastructure',
+        'Multi-branch POS, courier & webhook APIs',
+        'Full Executive Analytics & VIP account manager',
+        '24/7 priority helpdesk & custom onboarding',
+      ],
+    },
+  },
+];
+
+const INITIAL_TENANTS = [
+  {
+    id: 'tenant-main',
+    nameBn: 'আকাশ গ্যাজেট হাউস',
+    nameEn: 'Akash Gadget House',
+    slug: 'akash-gadget-house',
+    domain: 'akash-gadget-house.akashcloud.shop',
+    niche: 'gadgets',
+    ownerName: 'আকাশ (Main Admin)',
+    ownerEmail: 'admin@akashgadgethouse.com',
+    ownerPhone: '+880 1700-202700',
+    planId: 'enterprise',
+    planPrice: 9999,
+    maxProducts: 99999,
+    gateway: 'SHURJOPAY',
+    themePresetId: 'coral',
+    invoiceNo: 'INV-202612-MAIN01',
+    trxId: 'SAAS-20261224-AKASH01',
+    createdAt: '2026-12-01T10:00:00Z',
+  },
+];
 
 const INITIAL_TICKETS = [
   {
@@ -268,6 +396,17 @@ export function StoreProvider({ children }) {
   const [supportTickets, setSupportTickets] = useState(() =>
     readStorage(STORAGE_KEYS.tickets, INITIAL_TICKETS)
   );
+  const [tenants, setTenants] = useState(() =>
+    readStorage(STORAGE_KEYS.tenants, INITIAL_TENANTS)
+  );
+  const [activeTenantId, setActiveTenantId] = useState(() =>
+    readStorage(STORAGE_KEYS.activeTenantId, 'tenant-main')
+  );
+
+  const activeTenant = useMemo(
+    () => tenants.find((tn) => tn.id === activeTenantId) || tenants[0],
+    [tenants, activeTenantId]
+  );
 
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [toast, setToast] = useState(null);
@@ -289,13 +428,19 @@ export function StoreProvider({ children }) {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
 
-  // Merge optional custom brand name into translations cleanly
+  // Merge active tenant shop name (or custom brand override) cleanly into translations
   const t = useMemo(() => {
     const base = translations[lang];
     const customName = lang === 'bn' ? themeConfig.customBrandBn : themeConfig.customBrandEn;
-    if (!customName?.trim()) return base;
-    return { ...base, brandName: customName.trim() };
-  }, [lang, themeConfig.customBrandBn, themeConfig.customBrandEn]);
+    if (customName?.trim()) return { ...base, brandName: customName.trim() };
+    if (activeTenant) {
+      return {
+        ...base,
+        brandName: lang === 'bn' ? activeTenant.nameBn : activeTenant.nameEn,
+      };
+    }
+    return base;
+  }, [lang, themeConfig.customBrandBn, themeConfig.customBrandEn, activeTenant]);
 
   const currentCustomer = useMemo(
     () => customers.find((c) => c.id === currentCustomerId) || null,
@@ -367,6 +512,14 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.tickets, JSON.stringify(supportTickets));
   }, [supportTickets]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.tenants, JSON.stringify(tenants));
+  }, [tenants]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.activeTenantId, JSON.stringify(activeTenantId));
+  }, [activeTenantId]);
 
   const showToast = (message, tone = 'success') => {
     setToast({ id: Date.now(), message, tone });
@@ -915,6 +1068,119 @@ export function StoreProvider({ children }) {
     showToast(t.dashboard.statusUpdated, 'info');
   };
 
+  // ==================== MULTI-TENANT SHOP CREATION & SUBSCRIPTION ====================
+  const createTenantShop = ({
+    shopNameBn,
+    shopNameEn,
+    slug,
+    niche = 'gadgets',
+    ownerName,
+    ownerEmail,
+    ownerPhone,
+    planId = 'silver',
+    gateway = 'SHURJOPAY',
+    themePresetId = 'coral',
+  }) => {
+    const plan = SUBSCRIPTION_PLANS.find((p) => p.id === planId) || SUBSCRIPTION_PLANS[1];
+    const cleanSlug =
+      (slug || shopNameEn || shopNameBn || 'my-shop')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || `shop-${Math.floor(100 + Math.random() * 900)}`;
+    const randomCode = Math.random().toString(36).substring(2, 8).toUpperCase();
+    const now = new Date();
+    const yyyymm = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}`;
+    const yyyymmdd = `${yyyymm}${String(now.getDate()).padStart(2, '0')}`;
+
+    const newTenant = {
+      id: `tenant-${Date.now()}`,
+      nameBn: shopNameBn.trim(),
+      nameEn: (shopNameEn || shopNameBn).trim(),
+      slug: cleanSlug,
+      domain: `${cleanSlug}.akashcloud.shop`,
+      niche,
+      ownerName: ownerName.trim() || 'Merchant Owner',
+      ownerEmail: ownerEmail.trim() || 'owner@akashcloud.shop',
+      ownerPhone: ownerPhone.trim() || '+880 1700-000000',
+      planId: plan.id,
+      planPrice: plan.price,
+      maxProducts: plan.maxProducts,
+      gateway: gateway.toUpperCase(),
+      themePresetId,
+      invoiceNo: `INV-${yyyymm}-${randomCode}`,
+      trxId: `SAAS-${yyyymmdd}-${randomCode}`,
+      createdAt: now.toISOString(),
+    };
+
+    setTenants((prev) => [newTenant, ...prev]);
+    setActiveTenantId(newTenant.id);
+    setIsAdminAuthenticated(true);
+
+    // Apply the chosen theme preset & clear old custom override so the new shop name shines immediately!
+    const preset = THEME_PRESETS.find((p) => p.id === themePresetId);
+    if (preset) {
+      setThemeConfig((prev) => ({
+        ...prev,
+        presetId: preset.id,
+        primaryColor: preset.primary,
+        darkColor: preset.dark,
+        softColor: preset.soft,
+        pageBg: preset.pageBg,
+        customBrandBn: '',
+        customBrandEn: '',
+      }));
+    }
+
+    showToast(
+      lang === 'bn'
+        ? `অভিনন্দন! "${newTenant.nameBn}" শপটি সফলভাবে চালু হয়েছে!`
+        : `Congratulations! "${newTenant.nameEn}" is now LIVE!`
+    );
+    return newTenant;
+  };
+
+  const switchTenantShop = (tenantId) => {
+    const found = tenants.find((tn) => tn.id === tenantId);
+    if (!found) return;
+    setActiveTenantId(found.id);
+    const preset = THEME_PRESETS.find((p) => p.id === found.themePresetId);
+    if (preset) {
+      setThemeConfig((prev) => ({
+        ...prev,
+        presetId: preset.id,
+        primaryColor: preset.primary,
+        darkColor: preset.dark,
+        softColor: preset.soft,
+        pageBg: preset.pageBg,
+        customBrandBn: '',
+        customBrandEn: '',
+      }));
+    }
+    showToast(
+      lang === 'bn'
+        ? `সক্রিয় শপ: ${found.nameBn}`
+        : `Switched to store: ${found.nameEn}`,
+      'info'
+    );
+  };
+
+  const upgradeTenantPlan = (planId) => {
+    const plan = SUBSCRIPTION_PLANS.find((p) => p.id === planId);
+    if (!plan || !activeTenant) return;
+    setTenants((prev) =>
+      prev.map((tn) =>
+        tn.id === activeTenant.id
+          ? { ...tn, planId: plan.id, planPrice: plan.price, maxProducts: plan.maxProducts }
+          : tn
+      )
+    );
+    showToast(
+      lang === 'bn'
+        ? `প্ল্যান "${plan.name.bn}"-এ আপগ্রেড হয়েছে!`
+        : `Upgraded to ${plan.name.en}!`
+    );
+  };
+
   // ==================== ADMIN PRODUCT CRUD ====================
   const addNewProduct = ({
     nameBn,
@@ -932,6 +1198,16 @@ export function StoreProvider({ children }) {
     descEn,
     highlightsText,
   }) => {
+    const maxAllowed = activeTenant?.maxProducts || 99999;
+    if (products.length >= maxAllowed) {
+      showToast(
+        lang === 'bn'
+          ? `আপনার বর্তমান প্ল্যানের সীমা (${maxAllowed}টি পণ্য) পূর্ণ হয়েছে! আরও পণ্য যোগ করতে প্ল্যান আপগ্রেড করুন।`
+          : `Plan product limit (${maxAllowed} SKUs) reached! Upgrade your plan to add more.`,
+        'info'
+      );
+      return null;
+    }
     const fallbackImages = {
       wearables: './images/earbuds-ai.jpg',
       'smart-home': './images/desk-lamp.jpg',
@@ -1099,6 +1375,11 @@ export function StoreProvider({ children }) {
     setAnnouncementConfig,
     supportTickets,
     toggleTicketStatus,
+    tenants,
+    activeTenant,
+    createTenantShop,
+    switchTenantShop,
+    upgradeTenantPlan,
     calcShipping,
     calcRewardEarn,
     financialSummary,

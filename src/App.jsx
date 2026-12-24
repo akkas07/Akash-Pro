@@ -15,6 +15,7 @@ import OrderTrackerModal from './components/OrderTrackerModal';
 import CustomerAuthModal from './components/CustomerAuthModal';
 import CustomerPortalView from './components/CustomerPortalView';
 import AdminPanelView from './components/AdminPanelView';
+import OpenShopSaaSView from './components/OpenShopSaaSView';
 import DesignCustomizerDrawer from './components/DesignCustomizerDrawer';
 import AiAssistantWidget from './components/AiAssistantWidget';
 
@@ -37,6 +38,8 @@ export default function App() {
           <CustomerPortalView />
         ) : activeView === 'checkout' ? (
           <CheckoutPageView />
+        ) : activeView === 'open-shop' ? (
+          <OpenShopSaaSView />
         ) : (
           <>
             <Hero />

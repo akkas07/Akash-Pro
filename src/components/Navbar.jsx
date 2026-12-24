@@ -6,6 +6,7 @@ import {
   Menu,
   PackageSearch,
   Palette,
+  Rocket,
   Search,
   ShoppingBag,
   Sparkles,
@@ -112,7 +113,7 @@ export default function Navbar() {
 
           {/* Right Controls: Store / Admin Segmented Switcher + Customer Login + Cart */}
           <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Segmented Panel Switcher (Store Panel | Admin Panel) */}
+            {/* Segmented Panel Switcher (Store | Admin | Open Shop) */}
             <div className="hidden md:inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200/80">
               <button
                 onClick={() => switchView('store')}
@@ -135,6 +136,17 @@ export default function Navbar() {
               >
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span>{lang === 'bn' ? 'অ্যাডমিন' : 'Admin'}</span>
+              </button>
+              <button
+                onClick={() => switchView('open-shop')}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
+                  activeView === 'open-shop'
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'text-slate-700 hover:text-brand'
+                }`}
+              >
+                <Rocket className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'নতুন শপ খুলুন' : 'Open Shop'}</span>
               </button>
             </div>
 
@@ -238,31 +250,45 @@ export default function Navbar() {
             </div>
 
             {/* Mobile Panel Switch Buttons */}
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               <button
                 onClick={handleGoShop}
-                className={`py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 ${
+                className={`py-2.5 px-2 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1 ${
                   activeView === 'store'
-                    ? 'bg-[#FF5416] text-white'
-                    : 'bg-[#FFF4EE] text-[#FF5416]'
+                    ? 'bg-brand text-white'
+                    : 'bg-brand-soft text-brand'
                 }`}
               >
-                <Store className="w-4 h-4" />
-                <span>{lang === 'bn' ? 'স্টোর প্যানেল' : 'Store Panel'}</span>
+                <Store className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'স্টোর' : 'Store'}</span>
               </button>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   switchView('admin');
                 }}
-                className={`py-2.5 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 ${
+                className={`py-2.5 px-2 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1 ${
                   activeView === 'admin'
-                    ? 'bg-[#FF5416] text-white'
+                    ? 'bg-brand text-white'
                     : 'bg-slate-950 text-white'
                 }`}
               >
-                <BarChart3 className="w-4 h-4" />
-                <span>{lang === 'bn' ? 'অ্যাডমিন প্যানেল' : 'Admin Panel'}</span>
+                <BarChart3 className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'অ্যাডমিন' : 'Admin'}</span>
+              </button>
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  switchView('open-shop');
+                }}
+                className={`py-2.5 px-2 rounded-xl text-[11px] font-extrabold flex items-center justify-center gap-1 ${
+                  activeView === 'open-shop'
+                    ? 'bg-brand text-white'
+                    : 'bg-emerald-600 text-white'
+                }`}
+              >
+                <Rocket className="w-3.5 h-3.5" />
+                <span>{lang === 'bn' ? 'নতুন শপ' : 'Open Shop'}</span>
               </button>
             </div>
 
