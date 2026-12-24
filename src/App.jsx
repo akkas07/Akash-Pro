@@ -5,6 +5,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import TrustBar from './components/TrustBar';
 import ProductGrid from './components/ProductGrid';
+import EcosystemHubSection from './components/EcosystemHubSection';
 import WhyUsSection from './components/WhyUsSection';
 import Footer from './components/Footer';
 import ProductModal from './components/ProductModal';
@@ -41,6 +42,7 @@ export default function App() {
             <Hero />
             <TrustBar />
             <ProductGrid />
+            <EcosystemHubSection />
             <WhyUsSection />
           </>
         )}
