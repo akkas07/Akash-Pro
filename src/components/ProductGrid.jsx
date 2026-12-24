@@ -1,10 +1,18 @@
-import React from 'react';
-import { RotateCcw, SlidersHorizontal } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { ChevronLeft, ChevronRight, RotateCcw, SlidersHorizontal } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 import ProductCard from './ProductCard';
 
 const CATEGORY_KEYS = ['all', 'wearables', 'smart-home', 'desk-tech', 'eco-wellness', 'everyday-carry'];
+const ITEMS_PER_PAGE = 12;
+
+function toBnDigits(num, lang) {
+  const str = String(num);
+  if (lang !== 'bn') return str;
+  const bn = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+  return str.replace(/\d/g, (d) => bn[Number(d)]);
+}
 
 export default function ProductGrid() {
   const {
@@ -23,15 +31,44 @@ export default function ProductGrid() {
     setSearchQuery,
   } = useStore();
 
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
+
+  // Reset to page 1 when filters/search/sort change
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory, maxPrice, onlyInStock, searchQuery, sortBy]);
+
+  // Clamp page if product count changes
+  useEffect(() => {
+    if (currentPage > totalPages) setCurrentPage(totalPages);
+  }, [currentPage, totalPages]);
+
+  const paginatedProducts = useMemo(() => {
+    const start = (currentPage - 1) * ITEMS_PER_PAGE;
+    return filteredProducts.slice(start, start + ITEMS_PER_PAGE);
+  }, [filteredProducts, currentPage]);
+
+  const startIndex = filteredProducts.length === 0 ? 0 : (currentPage - 1) * ITEMS_PER_PAGE + 1;
+  const endIndex = Math.min(currentPage * ITEMS_PER_PAGE, filteredProducts.length);
+
   const hasActiveFilters =
-    selectedCategory !== 'all' || maxPrice < 12000 || onlyInStock || searchQuery.trim() !== '';
+    selectedCategory !== 'all' || maxPrice < 25000 || onlyInStock || searchQuery.trim() !== '';
 
   const resetFilters = () => {
     setSelectedCategory('all');
-    setMaxPrice(12000);
+    setMaxPrice(25000);
     setOnlyInStock(false);
     setSearchQuery('');
     setSortBy('featured');
+    setCurrentPage(1);
+  };
+
+  const goToPage = (page) => {
+    const clamped = Math.max(1, Math.min(totalPages, page));
+    setCurrentPage(clamped);
+    document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
   return (
@@ -41,17 +78,20 @@ export default function ProductGrid() {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div>
             <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-[#FF5416] bg-[#FFF2EC] border border-orange-200/70 px-3 py-1 rounded-full mb-2.5">
-              {t.brandName} 2027
+              {t.brandName}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
               {t.catalog.title}
             </h2>
             <p className="text-slate-500 mt-1.5 text-sm sm:text-base">{t.catalog.subtitle}</p>
           </div>
-          <p className="text-sm font-semibold text-slate-600">
-            <span className="text-[#FF5416] font-extrabold">{filteredProducts.length}</span>{' '}
-            {t.catalog.showing}
-          </p>
+          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600">
+            <span className="px-3 py-1.5 rounded-full bg-white border border-orange-100 shadow-2xs">
+              {lang === 'bn'
+                ? `পেজ ${toBnDigits(currentPage, 'bn')} / ${toBnDigits(totalPages, 'bn')} • ${toBnDigits(startIndex, 'bn')}–${toBnDigits(endIndex, 'bn')} (মোট ${toBnDigits(filteredProducts.length, 'bn')}টি পণ্য)`
+                : `Page ${currentPage} of ${totalPages} • Showing ${startIndex}–${endIndex} of ${filteredProducts.length}`}
+            </span>
+          </div>
         </div>
 
         {/* Category Pills */}
@@ -80,13 +120,13 @@ export default function ProductGrid() {
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 w-full sm:w-auto">
               <SlidersHorizontal className="w-4 h-4 text-[#FF5416] shrink-0" />
               <span>{t.catalog.priceFilter}</span>
-              <span className="text-[#FF5416] font-extrabold min-w-[60px]">
+              <span className="text-[#FF5416] font-extrabold min-w-[66px]">
                 {formatCurrency(maxPrice, lang)}
               </span>
               <input
                 type="range"
-                min={3000}
-                max={12000}
+                min={2000}
+                max={25000}
                 step={500}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
@@ -131,8 +171,8 @@ export default function ProductGrid() {
           </div>
         </div>
 
-        {/* Products Grid */}
-        {filteredProducts.length === 0 ? (
+        {/* Products Grid (12 cards per page) */}
+        {paginatedProducts.length === 0 ? (
           <div className="bg-white border border-orange-100 rounded-3xl py-16 px-6 text-center">
             <p className="text-lg font-bold text-slate-800">{t.catalog.noResults}</p>
             <p className="text-sm text-slate-500 mt-1">{t.catalog.noResultsSub}</p>
@@ -144,11 +184,62 @@ export default function ProductGrid() {
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
-            {filteredProducts.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
+          <>
+            <div className="grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+              {paginatedProducts.map((product) => (
+                <ProductCard key={product.id} product={product} />
+              ))}
+            </div>
+
+            {/* Responsive 4-Page Pagination Bar */}
+            {totalPages > 1 && (
+              <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-orange-100 rounded-2xl p-4 shadow-xs">
+                <p className="text-xs sm:text-sm font-semibold text-slate-500">
+                  {lang === 'bn'
+                    ? `প্রতি পেজে ১২টি পণ্য • দেখানো হচ্ছে ${toBnDigits(startIndex, 'bn')}–${toBnDigits(endIndex, 'bn')} (মোট ${toBnDigits(filteredProducts.length, 'bn')}টি)`
+                    : `12 products per page • Showing ${startIndex}–${endIndex} of ${filteredProducts.length} items`}
+                </p>
+
+                <nav aria-label="Pagination" className="flex items-center gap-1.5 sm:gap-2">
+                  <button
+                    onClick={() => goToPage(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#FF5416] hover:text-[#FF5416] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                    <span className="hidden sm:inline">{lang === 'bn' ? 'আগের পেজ' : 'Prev'}</span>
+                  </button>
+
+                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((page) => {
+                    const active = page === currentPage;
+                    return (
+                      <button
+                        key={page}
+                        onClick={() => goToPage(page)}
+                        aria-current={active ? 'page' : undefined}
+                        className={`w-10 h-10 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer active:scale-95 ${
+                          active
+                            ? 'bg-[#FF5416] text-white shadow-md shadow-orange-500/30 scale-105'
+                            : 'bg-[#FFF9F6] border border-orange-100 text-slate-700 hover:border-[#FF5416] hover:text-[#FF5416]'
+                        }`}
+                      >
+                        {toBnDigits(page, lang)}
+                      </button>
+                    );
+                  })}
+
+                  <button
+                    onClick={() => goToPage(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#FF5416] hover:text-[#FF5416] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                  >
+                    <span className="hidden sm:inline">{lang === 'bn' ? 'পরের পেজ' : 'Next'}</span>
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </nav>
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

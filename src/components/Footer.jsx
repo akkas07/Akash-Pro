@@ -137,7 +137,7 @@ export default function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
           <p>{t.footer.rights}</p>
-          <p>Akash Commerce • React + Vite + Tailwind CSS</p>
+          <p>Akash Gadget House • React + Vite + Tailwind CSS</p>
         </div>
       </div>
     </footer>

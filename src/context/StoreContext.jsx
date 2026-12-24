@@ -5,11 +5,11 @@ import { translations } from '../data/translations';
 const StoreContext = createContext(null);
 
 const STORAGE_KEYS = {
-  lang: 'akash_2027_lang',
-  cart: 'akash_2027_cart',
-  wishlist: 'akash_2027_wishlist',
-  orders: 'akash_2027_orders',
-  products: 'akash_2027_products',
+  lang: 'akash_gh_2027_lang',
+  cart: 'akash_gh_2027_cart',
+  wishlist: 'akash_gh_2027_wishlist',
+  orders: 'akash_gh_2027_orders',
+  products: 'akash_gh_2027_products_48_v1',
 };
 
 function readStorage(key, fallback) {
@@ -34,7 +34,7 @@ export function StoreProvider({ children }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('featured');
-  const [maxPrice, setMaxPrice] = useState(12000);
+  const [maxPrice, setMaxPrice] = useState(25000);
   const [onlyInStock, setOnlyInStock] = useState(false);
 
   // Modals / Drawers

@@ -51,11 +51,11 @@ export default function Navbar() {
             <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#FF5416] to-[#FF7844] flex items-center justify-center text-white shadow-md shadow-orange-500/25 group-hover:scale-105 transition-transform">
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
-            <div className="flex items-baseline gap-1">
-              <span className="text-lg sm:text-xl font-extrabold tracking-tight text-slate-950">
+            <div className="flex items-baseline gap-1 min-w-0">
+              <span className="text-base sm:text-lg xl:text-xl font-extrabold tracking-tight text-slate-950 truncate max-w-[165px] sm:max-w-none">
                 {t.brandName}
               </span>
-              <span className="text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#FFF2EC] text-[#FF5416] border border-orange-200/80 tracking-wider">
+              <span className="hidden sm:inline-block text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-[#FFF2EC] text-[#FF5416] border border-orange-200/80 tracking-wider shrink-0">
                 {t.brandTag}
               </span>
             </div>

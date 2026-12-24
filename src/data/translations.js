@@ -1,7 +1,7 @@
 export const translations = {
   bn: {
-    brandName: 'আকাশ',
-    brandTag: 'PRO',
+    brandName: 'আকাশ গ্যাজেট হাউস',
+    brandTag: '2027',
     announcement: '২০২৭ লঞ্চ অফার: "LAUNCH2027" কোডে ১৫% ছাড় + ৳৫,০০০+ অর্ডারে ফ্রি Pathao/Steadfast ডেলিভারি!',
     nav: {
       shop: 'পণ্যসমূহ',
@@ -155,7 +155,7 @@ export const translations = {
       paymentLabel: 'পেমেন্ট',
     },
     dashboard: {
-      title: 'আকাশ ২০২৭ বিজনেস কনসোল',
+      title: 'আকাশ গ্যাজেট হাউস — বিজনেস কনসোল',
       subtitle: 'লাইভ সেলস, কুরিয়ার ফ্রড প্রটেকশন, ইনভেন্টরি ও নতুন পণ্য ম্যানেজমেন্ট',
       totalRevenue: 'মোট বিক্রি (রেভিনিউ)',
       totalOrders: 'মোট অর্ডার',
@@ -222,7 +222,7 @@ export const translations = {
     },
     footer: {
       about:
-        'আকাশ ২০২৭ — আধুনিক লাইফস্টাইল, AI গ্যাজেট এবং ইকো-স্মার্ট পণ্যের বিশ্বস্ত প্রিমিয়াম অনলাইন স্টোর। ঢাকা থেকে সারাদেশে দ্রুততম ডেলিভারি।',
+        'আকাশ গ্যাজেট হাউস — ২০২৭ সালের আধুনিক লাইফস্টাইল, AI গ্যাজেট এবং ইকো-স্মার্ট পণ্যের বিশ্বস্ত প্রিমিয়াম অনলাইন স্টোর। ঢাকা থেকে সারাদেশে দ্রুততম ডেলিভারি।',
       quickLinks: 'গুরুত্বপূর্ণ লিংক',
       support: 'কাস্টমার সাপোর্ট',
       newsletterTitle: 'নতুন প্রোডাক্ট ও ফ্ল্যাশ সেল আপডেট',
@@ -230,15 +230,15 @@ export const translations = {
       newsletterPlaceholder: 'আপনার ইমেইল লিখুন...',
       subscribe: 'সাবস্ক্রাইব',
       subscribed: 'সাবস্ক্রিপশন সফল! কোড: LAUNCH2027',
-      rights: '© ২০২৭ Akash Commerce। সর্বস্বত্ব সংরক্ষিত।',
+      rights: '© ২০২৭ Akash Gadget House। সর্বস্বত্ব সংরক্ষিত।',
       address: 'বাড়ি ৪২, রোড ১১, বনানী, ঢাকা-১২১৩',
       phone: '+৮৮০ ১৭০০-২০২৭০০',
-      email: 'hello@akashcommerce.com',
+      email: 'hello@akashgadgethouse.com',
     },
   },
   en: {
-    brandName: 'Akash',
-    brandTag: 'PRO',
+    brandName: 'Akash Gadget House',
+    brandTag: '2027',
     announcement: '2027 Launch Offer: Use "LAUNCH2027" for 15% OFF + Free Pathao/Steadfast Express over ৳5,000!',
     nav: {
       shop: 'Shop',
@@ -368,7 +368,7 @@ export const translations = {
       confirmOrder: 'Confirm & Place Order',
       orderSummary: 'Order Summary',
       successTitle: 'Order Placed Successfully!',
-      successDesc: 'Thank you for shopping with Akash. Your smart parcel is being prepared.',
+      successDesc: 'Thank you for shopping with Akash Gadget House. Your smart parcel is being prepared.',
       orderIdLabel: 'Order ID',
       estimatedDelivery: 'Estimated Arrival',
       deliveryTimeDhaka: 'Within 24 Hours',
@@ -392,7 +392,7 @@ export const translations = {
       paymentLabel: 'Payment',
     },
     dashboard: {
-      title: 'Akash 2027 Business Console',
+      title: 'Akash Gadget House — Business Console',
       subtitle: 'Live sales telemetry, courier fraud protection, orders & product launch',
       totalRevenue: 'Total Revenue',
       totalOrders: 'Total Orders',
@@ -459,7 +459,7 @@ export const translations = {
     },
     footer: {
       about:
-        'Akash 2027 — Your trusted destination for AI gadgets, eco-wellness essentials, and intelligent living. Express delivery across Bangladesh.',
+        'Akash Gadget House — Your trusted 2027 destination for AI gadgets, smart electronics, and intelligent living. Express delivery across Bangladesh.',
       quickLinks: 'Quick Links',
       support: 'Customer Care',
       newsletterTitle: 'Early Access & Flash Drops',
@@ -467,10 +467,10 @@ export const translations = {
       newsletterPlaceholder: 'Enter your email...',
       subscribe: 'Subscribe',
       subscribed: 'Subscribed! Use code: LAUNCH2027',
-      rights: '© 2027 Akash Commerce. All rights reserved.',
+      rights: '© 2027 Akash Gadget House. All rights reserved.',
       address: 'House 42, Road 11, Banani, Dhaka-1213',
       phone: '+880 1700-202700',
-      email: 'hello@akashcommerce.com',
+      email: 'hello@akashgadgethouse.com',
     },
   },
 };
