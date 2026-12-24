@@ -237,8 +237,12 @@ export default function SalesReceiptCard({
   <div class="row"><span>${payLabel}</span><span>${formatReceiptAmount(order.total, receiptLang, true)}</span></div>
   ${order.earnedPoints > 0 ? `<div class="row" style="color:#047857;font-weight:700;font-size:12px;"><span>${isBn ? 'রিওয়ার্ড পয়েন্ট যোগ' : 'Reward Earned'}</span><span>+${isBn ? toBnDigits(order.earnedPoints) : order.earnedPoints} ${isBn ? 'পয়েন্ট' : 'pts'}</span></div>` : ''}
   <p style="font-size:12px;margin:12px 0;"><strong>${isBn ? 'কথায়:' : 'In words:'}</strong> ${words}</p>
-  <div class="center muted" style="margin-top:14px;">
-    ${isBn ? `${finalBrand}-এ আসার জন্য<br/>আন্তরিক ধন্যবাদ। আবার আসবেন!` : `Thank you for shopping at ${finalBrand}<br/>We look forward to seeing you again!`}
+  <div class="center muted" style="margin-top:14px;line-height:1.6;">
+    ${
+      isBn
+        ? `<strong>${finalBrand}-এর প্রতি আপনার আস্থার জন্য আন্তরিক কৃতজ্ঞতা।</strong><br/>১০০% আসল পণ্যের নিশ্চয়তা • ১২ মাসের অফিসিয়াল ওয়ারেন্টি • ৭ দিনের সহজ রিটার্ন।<br/>আবারও আপনার সেবা করার অপেক্ষায় রইলাম — শুভকামনা নিরন্তর!`
+        : `<strong>Thank you for trusting ${finalBrand} with your smart upgrade.</strong><br/>100% Authentic Quality • 12-Month Official Warranty • 7-Day Easy Returns.<br/>We look forward to serving you again — stay smart, stay ahead!`
+    }
   </div>
   <div class="center" style="margin-top:10px;font-family:monospace;font-size:12px;letter-spacing:2px;">||| || ||| || |||| ||| ||<br/>${order.id}</div>
 </div>
@@ -445,12 +449,23 @@ export default function SalesReceiptCard({
           <span className="font-semibold">{isBn ? 'কথায়:' : 'In words:'}</span> {words}
         </p>
 
-        {/* Warm Closing */}
-        <div className="text-center text-xs text-slate-700 mt-4 mb-3 space-y-0.5 leading-relaxed">
-          <p>
-            {isBn ? `${finalBrand}-এ আসার জন্য` : `Thank you for shopping at ${finalBrand}`}
+        {/* Warm Heartfelt Closing Message */}
+        <div className="text-center text-xs text-slate-700 mt-4 mb-3 pt-3 border-t border-dashed border-slate-300 space-y-1 leading-relaxed">
+          <p className="font-bold text-slate-900">
+            {isBn
+              ? `${finalBrand}-এর প্রতি আপনার আস্থার জন্য আন্তরিক কৃতজ্ঞতা।`
+              : `Thank you for trusting ${finalBrand} with your smart upgrade.`}
           </p>
-          <p>{isBn ? 'আন্তরিক ধন্যবাদ। আবার আসবেন!' : 'We look forward to seeing you again!'}</p>
+          <p className="text-[11px] text-slate-600">
+            {isBn
+              ? '১০০% আসল পণ্যের নিশ্চয়তা • ১২ মাসের অফিসিয়াল ওয়ারেন্টি • ৭ দিনের সহজ রিটার্ন।'
+              : '100% Authentic Quality • 12-Month Official Warranty • 7-Day Easy Returns.'}
+          </p>
+          <p className="text-[11px] font-semibold text-slate-800">
+            {isBn
+              ? 'আবারও আপনার সেবা করার অপেক্ষায় রইলাম — শুভকামনা নিরন্তর!'
+              : 'We look forward to serving you again — stay smart, stay ahead!'}
+          </p>
         </div>
 
         {/* Crisp Barcode */}
