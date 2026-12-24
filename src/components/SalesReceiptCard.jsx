@@ -1,5 +1,5 @@
-import React from 'react';
-import { Sparkles } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Download, Globe, Printer, Sparkles } from 'lucide-react';
 
 const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 
@@ -24,7 +24,6 @@ function formatReceiptDate(isoString, lang = 'bn') {
   return lang === 'bn' ? toBnDigits(raw) : raw;
 }
 
-// Accurate Bengali words for 0..99
 const BN_0_99 = [
   'শূন্য', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়',
   'দশ', 'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোলো', 'সতেরো', 'আঠারো', 'উনিশ',
@@ -58,9 +57,7 @@ function numberToBanglaWords(num) {
     parts.push(`${BN_0_99[Math.floor(n / 100)]} শত`);
     n %= 100;
   }
-  if (n > 0) {
-    parts.push(BN_0_99[n]);
-  }
+  if (n > 0) parts.push(BN_0_99[n]);
   return `${parts.join(' ')} টাকা মাত্র`;
 }
 
@@ -92,13 +89,11 @@ function numberToEnglishWords(num) {
   return `${parts.join(' ')} Taka Only`;
 }
 
-// Deterministic crisp Code128-style vector barcode SVG from order ID
 function ReceiptBarcode({ code }) {
   const text = String(code || 'AK-2027-0001');
   const bars = [];
   let x = 8;
 
-  // Start guard
   [2, 1, 1, 2, 1].forEach((w, idx) => {
     if (idx % 2 === 0) bars.push({ x, w });
     x += w;
@@ -120,7 +115,6 @@ function ReceiptBarcode({ code }) {
     });
   }
 
-  // End guard
   [2, 1, 1, 2].forEach((w, idx) => {
     if (idx % 2 === 0) bars.push({ x, w });
     x += w;
@@ -144,8 +138,29 @@ function ReceiptBarcode({ code }) {
   );
 }
 
-export default function SalesReceiptCard({ order, lang = 'bn', brandName, phone, address }) {
+export default function SalesReceiptCard({
+  order,
+  lang = 'bn',
+  brandName,
+  phone,
+  address,
+}) {
+  const [receiptLang, setReceiptLang] = useState(lang);
+  const receiptRef = useRef(null);
+
+  useEffect(() => {
+    setReceiptLang(lang);
+  }, [lang]);
+
   if (!order) return null;
+
+  const isBn = receiptLang === 'bn';
+  const displayBrand = isBn ? 'আকাশ গ্যাজেট হাউস' : 'Akash Gadget House';
+  const displayPhone = isBn ? '+৮৮০ ১৭০০-২০২৭০০' : '+880 1700-202700';
+  const displayAddress = isBn ? 'বাড়ি ৪২, রোড ১১, বনানী, ঢাকা-১২১৩' : 'House 42, Road 11, Banani, Dhaka-1213';
+  const finalBrand = brandName && ((isBn && /[\u0980-\u09FF]/.test(brandName)) || (!isBn && !/[\u0980-\u09FF]/.test(brandName)))
+    ? brandName
+    : displayBrand;
 
   const totalDiscount = (Number(order.discount) || 0) + (Number(order.redeemedPoints) || 0);
   const paymentLabelBn = {
@@ -161,169 +176,286 @@ export default function SalesReceiptCard({ order, lang = 'bn', brandName, phone,
     card: 'Card Paid',
   };
 
-  const payLabel =
-    lang === 'bn'
-      ? paymentLabelBn[order.paymentMethod] || 'নগদ গ্রহণ'
-      : paymentLabelEn[order.paymentMethod] || 'Cash Paid';
+  const payLabel = isBn
+    ? paymentLabelBn[order.paymentMethod] || 'নগদ গ্রহণ'
+    : paymentLabelEn[order.paymentMethod] || 'Cash Paid';
 
-  const words =
-    lang === 'bn' ? numberToBanglaWords(order.total) : numberToEnglishWords(order.total);
+  const words = isBn ? numberToBanglaWords(order.total) : numberToEnglishWords(order.total);
+
+  // Download standalone printable HTML receipt in chosen language (Bangla or English)
+  const handleDownloadInvoice = () => {
+    const htmlContent = `<!doctype html>
+<html lang="${receiptLang}">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>${finalBrand} - ${order.id}</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  body { font-family: 'Plus Jakarta Sans','Hind Siliguri',sans-serif; background:#f8fafc; margin:0; padding:24px; color:#0f172a; }
+  .sheet { max-width:380px; margin:0 auto; background:#fff; padding:24px; border:1px solid #e2e8f0; border-radius:12px; }
+  .center { text-align:center; }
+  .row { display:flex; justify-content:space-between; gap:8px; margin:5px 0; font-size:13px; }
+  .dash { border-top:1px dashed #94a3b8; margin:12px 0; }
+  .solid { border-top:2px solid #0f172a; margin:10px 0; }
+  .bold { font-weight:700; }
+  .total { font-size:16px; font-weight:800; }
+  .muted { color:#475569; font-size:12px; }
+  .item { margin-bottom:9px; }
+  @media print { body { background:#fff; padding:0; } .sheet { border:none; } }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="center">
+    <h2 style="margin:0 0 4px 0;font-size:20px;font-weight:800;">${finalBrand}</h2>
+    <div class="muted">Main Branch<br/>${displayPhone}<br/>${displayAddress}</div>
+    <h3 style="margin:14px 0 10px 0;font-size:16px;">${isBn ? 'বিক্রয় রসিদ' : 'Sales Receipt'}</h3>
+  </div>
+  <div class="row"><span class="muted">${isBn ? 'রসিদ নং' : 'Receipt No'}</span><span class="bold">${order.id}</span></div>
+  <div class="row"><span class="muted">${isBn ? 'তারিখ' : 'Date'}</span><span>${formatReceiptDate(order.createdAt, receiptLang)}</span></div>
+  <div class="row"><span class="muted">${isBn ? 'শাখা' : 'Branch'}</span><span>Main Branch</span></div>
+  <div class="row"><span class="muted">${isBn ? 'কাউন্টার' : 'Counter'}</span><span>Main Counter</span></div>
+  <div class="row"><span class="muted">${isBn ? 'গ্রাহক' : 'Customer'}</span><span class="bold">${order.customer?.name || ''}</span></div>
+  ${order.customer?.phone ? `<div class="row"><span class="muted">${isBn ? 'মোবাইল' : 'Phone'}</span><span>${isBn ? toBnDigits(order.customer.phone) : order.customer.phone}</span></div>` : ''}
+  <div class="dash"></div>
+  <div class="row bold"><span>${isBn ? 'পণ্য' : 'Item'}</span><span>${isBn ? 'টাকা' : 'Amount'}</span></div>
+  ${(order.items || [])
+    .map(
+      (item) => `<div class="item">
+    <div class="bold" style="font-size:13px;">${item.name?.[receiptLang] || item.name?.bn || item.name?.en}</div>
+    <div class="row"><span>${isBn ? `${toBnDigits(item.quantity)} পিস × ${formatReceiptAmount(item.price, 'bn')}` : `${item.quantity} pcs × ${formatReceiptAmount(item.price, 'en')}`}</span><span>${formatReceiptAmount(item.price * item.quantity, receiptLang)}</span></div>
+  </div>`
+    )
+    .join('')}
+  <div class="dash"></div>
+  <div class="row"><span>${isBn ? 'উপমোট' : 'Subtotal'}</span><span>${formatReceiptAmount(order.subtotal, receiptLang)}</span></div>
+  ${totalDiscount > 0 ? `<div class="row"><span>${isBn ? 'ছাড়' : 'Discount'}</span><span>-${formatReceiptAmount(totalDiscount, receiptLang)}</span></div>` : ''}
+  ${Number(order.shipping) > 0 ? `<div class="row"><span>${isBn ? 'ডেলিভারি' : 'Delivery'}</span><span>${formatReceiptAmount(order.shipping, receiptLang)}</span></div>` : ''}
+  <div class="solid"></div>
+  <div class="row total"><span>${isBn ? 'সর্বমোট' : 'Total'}</span><span>${formatReceiptAmount(order.total, receiptLang, true)}</span></div>
+  <div class="row"><span>${payLabel}</span><span>${formatReceiptAmount(order.total, receiptLang, true)}</span></div>
+  ${order.earnedPoints > 0 ? `<div class="row" style="color:#047857;font-weight:700;font-size:12px;"><span>${isBn ? 'রিওয়ার্ড পয়েন্ট যোগ' : 'Reward Earned'}</span><span>+${isBn ? toBnDigits(order.earnedPoints) : order.earnedPoints} ${isBn ? 'পয়েন্ট' : 'pts'}</span></div>` : ''}
+  <p style="font-size:12px;margin:12px 0;"><strong>${isBn ? 'কথায়:' : 'In words:'}</strong> ${words}</p>
+  <div class="center muted" style="margin-top:14px;">
+    ${isBn ? `${finalBrand}-এ আসার জন্য<br/>আন্তরিক ধন্যবাদ। আবার আসবেন!` : `Thank you for shopping at ${finalBrand}<br/>We look forward to seeing you again!`}
+  </div>
+  <div class="center" style="margin-top:10px;font-family:monospace;font-size:12px;letter-spacing:2px;">||| || ||| || |||| ||| ||<br/>${order.id}</div>
+</div>
+</body>
+</html>`;
+
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Invoice-${order.id}-${receiptLang}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
 
   return (
-    <div className="print-receipt-sheet bg-white text-slate-950 w-full max-w-[390px] mx-auto px-6 py-7 shadow-xl border border-slate-200/90 rounded-xl">
-      {/* Centered Brand Logo & Store Header */}
-      <div className="text-center space-y-1">
-        <div
-          className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-white shadow-sm mb-2"
-          style={{ backgroundColor: 'var(--brand-primary)' }}
-        >
-          <Sparkles className="w-6 h-6" />
+    <div className="space-y-3 w-full max-w-[390px] mx-auto">
+      {/* Compact Language Switcher & Download/Print Controls (Hidden on Print) */}
+      <div className="no-print bg-white border border-slate-200 rounded-2xl p-2.5 flex flex-wrap items-center justify-between gap-2 shadow-xs">
+        <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 text-[11px] font-extrabold">
+          <button
+            type="button"
+            onClick={() => setReceiptLang('bn')}
+            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+              isBn ? 'bg-brand text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Globe className="w-3 h-3" />
+            <span>বাংলা</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setReceiptLang('en')}
+            className={`px-2.5 py-1 rounded-full transition-all cursor-pointer ${
+              !isBn ? 'bg-brand text-white shadow-2xs' : 'text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            English
+          </button>
         </div>
-        <h1 className="text-xl font-extrabold tracking-tight text-slate-950">{brandName}</h1>
-        <p className="text-xs text-slate-600 font-medium">Main Branch</p>
-        <p className="text-xs text-slate-700 font-medium">{phone}</p>
-        <p className="text-xs text-slate-600">{address}</p>
+
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={handleDownloadInvoice}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-extrabold cursor-pointer transition-colors"
+            title={isBn ? 'রসিদ ডাউনলোড করুন' : 'Download Receipt'}
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>{isBn ? 'ডাউনলোড' : 'Download'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-slate-950 hover:bg-brand text-white text-[11px] font-extrabold cursor-pointer transition-colors"
+            title={isBn ? 'প্রিন্ট / PDF সেভ' : 'Print / Save PDF'}
+          >
+            <Printer className="w-3.5 h-3.5" />
+            <span>{isBn ? 'প্রিন্ট / PDF' : 'Print / PDF'}</span>
+          </button>
+        </div>
       </div>
 
-      {/* Receipt Title */}
-      <h2 className="text-center text-base font-extrabold text-slate-950 mt-4 mb-3">
-        {lang === 'bn' ? 'বিক্রয় রসিদ' : 'Sales Receipt'}
-      </h2>
+      {/* Clean 1-Page POS Sales Receipt */}
+      <div
+        ref={receiptRef}
+        className="print-receipt-sheet bg-white text-slate-950 w-full px-6 py-7 shadow-xl border border-slate-200/90 rounded-xl"
+      >
+        {/* Centered Brand Logo & Store Header */}
+        <div className="text-center space-y-1">
+          <div
+            className="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-white shadow-sm mb-2"
+            style={{ backgroundColor: 'var(--brand-primary)' }}
+          >
+            <Sparkles className="w-6 h-6" />
+          </div>
+          <h1 className="text-xl font-extrabold tracking-tight text-slate-950">{finalBrand}</h1>
+          <p className="text-xs text-slate-600 font-medium">Main Branch</p>
+          <p className="text-xs text-slate-700 font-medium">{phone && ((isBn && /[০-৯]/.test(phone)) || (!isBn && !/[০-৯]/.test(phone))) ? phone : displayPhone}</p>
+          <p className="text-xs text-slate-600">{address && ((isBn && /[\u0980-\u09FF]/.test(address)) || (!isBn && !/[\u0980-\u09FF]/.test(address))) ? address : displayAddress}</p>
+        </div>
 
-      {/* Clean Meta Rows */}
-      <div className="space-y-1.5 text-[13px] text-slate-800">
-        <div className="flex justify-between gap-2">
-          <span className="text-slate-600">{lang === 'bn' ? 'রসিদ নং' : 'Receipt No'}</span>
-          <span className="font-mono font-semibold text-slate-950">{order.id}</span>
-        </div>
-        <div className="flex justify-between gap-2">
-          <span className="text-slate-600">{lang === 'bn' ? 'তারিখ' : 'Date'}</span>
-          <span className="font-medium text-slate-900">
-            {formatReceiptDate(order.createdAt, lang)}
-          </span>
-        </div>
-        <div className="flex justify-between gap-2">
-          <span className="text-slate-600">{lang === 'bn' ? 'শাখা' : 'Branch'}</span>
-          <span className="font-medium text-slate-900">Main Branch</span>
-        </div>
-        <div className="flex justify-between gap-2">
-          <span className="text-slate-600">{lang === 'bn' ? 'কাউন্টার' : 'Counter'}</span>
-          <span className="font-medium text-slate-900">Main Counter</span>
-        </div>
-        <div className="flex justify-between gap-2">
-          <span className="text-slate-600">{lang === 'bn' ? 'গ্রাহক' : 'Customer'}</span>
-          <span className="font-semibold text-slate-950 text-right">{order.customer?.name}</span>
-        </div>
-        {order.customer?.phone && (
+        {/* Receipt Title */}
+        <h2 className="text-center text-base font-extrabold text-slate-950 mt-4 mb-3">
+          {isBn ? 'বিক্রয় রসিদ' : 'Sales Receipt'}
+        </h2>
+
+        {/* Clean Meta Rows */}
+        <div className="space-y-1.5 text-[13px] text-slate-800">
           <div className="flex justify-between gap-2">
-            <span className="text-slate-600">{lang === 'bn' ? 'মোবাইল' : 'Phone'}</span>
+            <span className="text-slate-600">{isBn ? 'রসিদ নং' : 'Receipt No'}</span>
+            <span className="font-mono font-semibold text-slate-950">{order.id}</span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-slate-600">{isBn ? 'তারিখ' : 'Date'}</span>
             <span className="font-medium text-slate-900">
-              {lang === 'bn' ? toBnDigits(order.customer.phone) : order.customer.phone}
+              {formatReceiptDate(order.createdAt, receiptLang)}
             </span>
           </div>
-        )}
-      </div>
-
-      {/* Dashed Divider */}
-      <div className="border-t border-dashed border-slate-400 my-3.5" />
-
-      {/* Items Header */}
-      <div className="flex justify-between text-[13px] font-extrabold text-slate-950 mb-2">
-        <span>{lang === 'bn' ? 'পণ্য' : 'Item'}</span>
-        <span>{lang === 'bn' ? 'টাকা' : 'Amount'}</span>
-      </div>
-
-      {/* Items List */}
-      <div className="space-y-2.5 text-[13px]">
-        {(order.items || []).map((item, idx) => (
-          <div key={idx} className="space-y-0.5">
-            <p className="font-semibold text-slate-900 leading-snug">
-              {item.name?.[lang] || item.name?.bn || item.name?.en}
-            </p>
-            <div className="flex justify-between text-slate-700">
-              <span>
-                {lang === 'bn'
-                  ? `${toBnDigits(item.quantity)} পিস × ${formatReceiptAmount(item.price, 'bn')}`
-                  : `${item.quantity} pcs × ${formatReceiptAmount(item.price, 'en')}`}
-              </span>
+          <div className="flex justify-between gap-2">
+            <span className="text-slate-600">{isBn ? 'শাখা' : 'Branch'}</span>
+            <span className="font-medium text-slate-900">Main Branch</span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-slate-600">{isBn ? 'কাউন্টার' : 'Counter'}</span>
+            <span className="font-medium text-slate-900">Main Counter</span>
+          </div>
+          <div className="flex justify-between gap-2">
+            <span className="text-slate-600">{isBn ? 'গ্রাহক' : 'Customer'}</span>
+            <span className="font-semibold text-slate-950 text-right">{order.customer?.name}</span>
+          </div>
+          {order.customer?.phone && (
+            <div className="flex justify-between gap-2">
+              <span className="text-slate-600">{isBn ? 'মোবাইল' : 'Phone'}</span>
               <span className="font-medium text-slate-900">
-                {formatReceiptAmount(item.price * item.quantity, lang)}
+                {isBn ? toBnDigits(order.customer.phone) : order.customer.phone}
               </span>
             </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Dashed Divider */}
-      <div className="border-t border-dashed border-slate-400 my-3.5" />
-
-      {/* Subtotal / Discount / Delivery */}
-      <div className="space-y-1.5 text-[13px] text-slate-800">
-        <div className="flex justify-between">
-          <span>{lang === 'bn' ? 'উপমোট' : 'Subtotal'}</span>
-          <span>{formatReceiptAmount(order.subtotal, lang)}</span>
+          )}
         </div>
 
-        {totalDiscount > 0 && (
+        <div className="border-t border-dashed border-slate-400 my-3.5" />
+
+        {/* Items Header */}
+        <div className="flex justify-between text-[13px] font-extrabold text-slate-950 mb-2">
+          <span>{isBn ? 'পণ্য' : 'Item'}</span>
+          <span>{isBn ? 'টাকা' : 'Amount'}</span>
+        </div>
+
+        {/* Items List */}
+        <div className="space-y-2.5 text-[13px]">
+          {(order.items || []).map((item, idx) => (
+            <div key={idx} className="space-y-0.5">
+              <p className="font-semibold text-slate-900 leading-snug">
+                {item.name?.[receiptLang] || item.name?.bn || item.name?.en}
+              </p>
+              <div className="flex justify-between text-slate-700">
+                <span>
+                  {isBn
+                    ? `${toBnDigits(item.quantity)} পিস × ${formatReceiptAmount(item.price, 'bn')}`
+                    : `${item.quantity} pcs × ${formatReceiptAmount(item.price, 'en')}`}
+                </span>
+                <span className="font-medium text-slate-900">
+                  {formatReceiptAmount(item.price * item.quantity, receiptLang)}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div className="border-t border-dashed border-slate-400 my-3.5" />
+
+        {/* Subtotal / Discount / Delivery */}
+        <div className="space-y-1.5 text-[13px] text-slate-800">
           <div className="flex justify-between">
-            <span>{lang === 'bn' ? 'ছাড়' : 'Discount'}</span>
-            <span>-{formatReceiptAmount(totalDiscount, lang)}</span>
+            <span>{isBn ? 'উপমোট' : 'Subtotal'}</span>
+            <span>{formatReceiptAmount(order.subtotal, receiptLang)}</span>
           </div>
-        )}
 
-        {Number(order.shipping) > 0 && (
-          <div className="flex justify-between">
-            <span>{lang === 'bn' ? 'ডেলিভারি' : 'Delivery'}</span>
-            <span>{formatReceiptAmount(order.shipping, lang)}</span>
-          </div>
-        )}
-      </div>
+          {totalDiscount > 0 && (
+            <div className="flex justify-between">
+              <span>{isBn ? 'ছাড়' : 'Discount'}</span>
+              <span>-{formatReceiptAmount(totalDiscount, receiptLang)}</span>
+            </div>
+          )}
 
-      {/* Solid Divider */}
-      <div className="border-t-2 border-slate-900 my-3" />
-
-      {/* Grand Total & Payment */}
-      <div className="space-y-1.5">
-        <div className="flex justify-between text-base font-extrabold text-slate-950">
-          <span>{lang === 'bn' ? 'সর্বমোট' : 'Total'}</span>
-          <span>{formatReceiptAmount(order.total, lang, true)}</span>
+          {Number(order.shipping) > 0 && (
+            <div className="flex justify-between">
+              <span>{isBn ? 'ডেলিভারি' : 'Delivery'}</span>
+              <span>{formatReceiptAmount(order.shipping, receiptLang)}</span>
+            </div>
+          )}
         </div>
 
-        <div className="flex justify-between text-[13px] text-slate-800">
-          <span>{payLabel}</span>
-          <span>{formatReceiptAmount(order.total, lang, true)}</span>
+        <div className="border-t-2 border-slate-900 my-3" />
+
+        {/* Grand Total & Payment */}
+        <div className="space-y-1.5">
+          <div className="flex justify-between text-base font-extrabold text-slate-950">
+            <span>{isBn ? 'সর্বমোট' : 'Total'}</span>
+            <span>{formatReceiptAmount(order.total, receiptLang, true)}</span>
+          </div>
+
+          <div className="flex justify-between text-[13px] text-slate-800">
+            <span>{payLabel}</span>
+            <span>{formatReceiptAmount(order.total, receiptLang, true)}</span>
+          </div>
+
+          {order.earnedPoints > 0 && (
+            <div className="flex justify-between text-xs font-semibold text-emerald-700">
+              <span>{isBn ? 'রিওয়ার্ড পয়েন্ট যোগ' : 'Reward Earned'}</span>
+              <span>
+                +{isBn ? toBnDigits(order.earnedPoints) : order.earnedPoints}{' '}
+                {isBn ? 'পয়েন্ট' : 'pts'}
+              </span>
+            </div>
+          )}
         </div>
 
-        {order.earnedPoints > 0 && (
-          <div className="flex justify-between text-xs font-semibold text-emerald-700">
-            <span>{lang === 'bn' ? 'রিওয়ার্ড পয়েন্ট যোগ' : 'Reward Earned'}</span>
-            <span>
-              +{lang === 'bn' ? toBnDigits(order.earnedPoints) : order.earnedPoints}{' '}
-              {lang === 'bn' ? 'পয়েন্ট' : 'pts'}
-            </span>
-          </div>
-        )}
-      </div>
-
-      {/* Amount in Words */}
-      <p className="text-xs text-slate-800 mt-3 leading-relaxed">
-        <span className="font-semibold">{lang === 'bn' ? 'কথায়:' : 'In words:'}</span> {words}
-      </p>
-
-      {/* Warm Closing Line */}
-      <div className="text-center text-xs text-slate-700 mt-4 mb-3 space-y-0.5 leading-relaxed">
-        <p>
-          {lang === 'bn'
-            ? `${brandName}-এ আসার জন্য`
-            : `Thank you for shopping at ${brandName}`}
+        {/* Amount in Words */}
+        <p className="text-xs text-slate-800 mt-3 leading-relaxed">
+          <span className="font-semibold">{isBn ? 'কথায়:' : 'In words:'}</span> {words}
         </p>
-        <p>
-          {lang === 'bn' ? 'আন্তরিক ধন্যবাদ। আবার আসবেন!' : 'We look forward to seeing you again!'}
-        </p>
-      </div>
 
-      {/* Crisp Barcode */}
-      <ReceiptBarcode code={order.id} />
+        {/* Warm Closing */}
+        <div className="text-center text-xs text-slate-700 mt-4 mb-3 space-y-0.5 leading-relaxed">
+          <p>
+            {isBn ? `${finalBrand}-এ আসার জন্য` : `Thank you for shopping at ${finalBrand}`}
+          </p>
+          <p>{isBn ? 'আন্তরিক ধন্যবাদ। আবার আসবেন!' : 'We look forward to seeing you again!'}</p>
+        </div>
+
+        {/* Crisp Barcode */}
+        <ReceiptBarcode code={order.id} />
+      </div>
     </div>
   );
 }

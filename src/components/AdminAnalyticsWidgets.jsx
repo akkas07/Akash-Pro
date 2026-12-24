@@ -659,7 +659,7 @@ export function InvoicesTableView() {
     <div className="space-y-4">
       {selectedReceipt && (
         <div
-          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+          className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-start justify-center p-4 py-6 overflow-y-auto"
           onClick={() => setSelectedReceipt(null)}
         >
           <div onClick={(e) => e.stopPropagation()} className="space-y-3 max-w-[410px] w-full">
