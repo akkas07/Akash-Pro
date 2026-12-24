@@ -6,12 +6,17 @@ import {
   Box,
   Calculator,
   CheckCircle2,
+  ChevronDown,
+  CreditCard,
   Edit3,
+  FileText,
   Gift,
   ImagePlus,
   LayoutDashboard,
+  LifeBuoy,
   Lock,
   LogOut,
+  Megaphone,
   Minus,
   Palette,
   Plus,
@@ -21,6 +26,7 @@ import {
   ShieldCheck,
   ShoppingBag,
   Sparkles,
+  Tag,
   Trash2,
   TrendingUp,
   Upload,
@@ -28,6 +34,14 @@ import {
 } from 'lucide-react';
 import { getLoyaltyTier, useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
+import {
+  AnnouncementsView,
+  CouponsManagerView,
+  InvoicesTableView,
+  PaymentGatewaysView,
+  StoreAnalyticsView,
+  SupportHelpdeskView,
+} from './AdminAnalyticsWidgets';
 
 const STUDIO_GALLERY = [
   { label: 'AI Earbuds', src: './images/earbuds-ai.jpg' },
@@ -69,7 +83,8 @@ export default function AdminPanelView() {
     showToast,
   } = useStore();
 
-  const [activeTab, setActiveTab] = useState('add-product');
+  const [activeTab, setActiveTab] = useState('analytics');
+  const [openGroups, setOpenGroups] = useState({ analytics: true, catalog: true, ops: true });
   const [adminEmail, setAdminEmail] = useState('admin@akashgadgethouse.com');
   const [adminPin, setAdminPin] = useState('');
   const [authErr, setAuthErr] = useState('');
@@ -259,15 +274,50 @@ export default function AdminPanelView() {
     setEditingProd(null);
   };
 
-  const navItems = [
-    { id: 'overview', label: lang === 'bn' ? 'ওভারভিউ' : 'Overview', icon: LayoutDashboard },
-    { id: 'accounting', label: lang === 'bn' ? 'হিসাব ও একাউন্টিং' : 'Accounting', icon: Calculator },
-    { id: 'add-product', label: lang === 'bn' ? 'নতুন পণ্য যোগ' : 'Add Product', icon: PlusCircle },
-    { id: 'products', label: lang === 'bn' ? `সব পণ্য (${products.length})` : `Products (${products.length})`, icon: Box },
-    { id: 'orders', label: lang === 'bn' ? `অর্ডার (${orders.length})` : `Orders (${orders.length})`, icon: ShoppingBag },
-    { id: 'customers', label: lang === 'bn' ? `কাস্টমার ও রিওয়ার্ড (${customers.length})` : `Customers (${customers.length})`, icon: Users },
-    { id: 'settings', label: lang === 'bn' ? 'স্টোর ও ডিজাইন' : 'Settings & Design', icon: Settings },
+  const sidebarGroups = [
+    {
+      id: 'analytics',
+      title: lang === 'bn' ? 'অ্যানালিটিক্স ও হিসাব' : 'ANALYTICS & FINANCE',
+      badgeColor: 'bg-orange-100 text-[#FF5416]',
+      icon: LayoutDashboard,
+      items: [
+        { id: 'analytics', label: lang === 'bn' ? 'স্টোর ডেটা অ্যানালাইসিস' : 'Store Data Analyze', icon: TrendingUp },
+        { id: 'accounting', label: lang === 'bn' ? 'হিসাব ও একাউন্টিং' : 'Accounting Ledger', icon: Calculator },
+        { id: 'invoices', label: lang === 'bn' ? 'ইনভয়েস ও বিলিং' : 'Invoices & Billing', icon: FileText },
+      ],
+    },
+    {
+      id: 'catalog',
+      title: lang === 'bn' ? 'ক্যাটালগ ও অর্ডার' : 'CATALOG & ORDERS',
+      badgeColor: 'bg-emerald-100 text-emerald-700',
+      icon: Box,
+      items: [
+        { id: 'add-product', label: lang === 'bn' ? 'নতুন পণ্য যোগ' : 'Add Product', icon: PlusCircle },
+        { id: 'products', label: lang === 'bn' ? `সব পণ্য (${products.length})` : `Products (${products.length})`, icon: Box },
+        { id: 'orders', label: lang === 'bn' ? `অর্ডার (${orders.length})` : `Orders (${orders.length})`, icon: ShoppingBag },
+        { id: 'customers', label: lang === 'bn' ? `কাস্টমার ও রিওয়ার্ড (${customers.length})` : `Customers (${customers.length})`, icon: Users },
+      ],
+    },
+    {
+      id: 'ops',
+      title: lang === 'bn' ? 'অপারেশন ও গ্রোথ' : 'OPERATIONS & GROWTH',
+      badgeColor: 'bg-amber-100 text-amber-700',
+      icon: Megaphone,
+      items: [
+        { id: 'gateways', label: lang === 'bn' ? 'পেমেন্ট গেটওয়ে (৯টি)' : 'Payment Gateways (9)', icon: CreditCard },
+        { id: 'helpdesk', label: lang === 'bn' ? 'সাপোর্ট হেল্পডেস্ক' : 'Support Helpdesk', icon: LifeBuoy },
+        { id: 'announcements', label: lang === 'bn' ? 'অ্যানাউন্সমেন্ট' : 'Announcements', icon: Megaphone },
+        { id: 'coupons', label: lang === 'bn' ? 'কুপন ও অফার' : 'Coupons & Rewards', icon: Tag },
+        { id: 'settings', label: lang === 'bn' ? 'স্টোর ও ডিজাইন' : 'Settings & Design', icon: Settings },
+      ],
+    },
   ];
+
+  const allFlatItems = sidebarGroups.flatMap((g) => g.items);
+
+  const toggleGroup = (id) => {
+    setOpenGroups((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
 
   return (
     <section className="py-6 sm:py-10 bg-[#FFF9F6] min-h-[82vh]">
@@ -306,32 +356,111 @@ export default function AdminPanelView() {
 
         {/* Main Admin Layout */}
         <div className="grid lg:grid-cols-12 gap-6 items-start">
-          {/* Sidebar Navigation */}
-          <aside className="lg:col-span-3 bg-white rounded-3xl border border-orange-100 p-3 sm:p-4 shadow-xs">
-            <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
-              {navItems.map((item) => {
+          {/* Grouped Collapsible Sidebar (Screenshot 4 style on desktop, clean pill strip on mobile/tablet) */}
+          <aside className="lg:col-span-3 space-y-3">
+            {/* Mobile / Tablet Quick Horizontal Tabs */}
+            <div className="flex lg:hidden gap-1.5 overflow-x-auto pb-1 bg-white p-2.5 rounded-2xl border border-slate-200/80">
+              {allFlatItems.map((item) => {
                 const Icon = item.icon;
                 const active = activeTab === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setActiveTab(item.id)}
-                    className={`shrink-0 lg:shrink lg:w-full px-3.5 py-2.5 rounded-xl flex items-center gap-2.5 text-xs sm:text-sm font-bold transition-all cursor-pointer whitespace-nowrap ${
-                      active
-                        ? 'bg-[#FF5416] text-white shadow-sm shadow-orange-500/25'
-                        : 'text-slate-600 hover:bg-[#FFF4EE] hover:text-[#FF5416]'
+                    className={`shrink-0 px-3 py-2 rounded-xl flex items-center gap-1.5 text-xs font-bold transition-all cursor-pointer whitespace-nowrap ${
+                      active ? 'bg-brand text-white shadow-xs' : 'text-slate-600 hover:bg-brand-soft'
                     }`}
                   >
-                    <Icon className="w-4 h-4 shrink-0" />
+                    <Icon className="w-3.5 h-3.5 shrink-0" />
                     <span>{item.label}</span>
                   </button>
+                );
+              })}
+            </div>
+
+            {/* Desktop Grouped Collapsible Cards */}
+            <div className="hidden lg:block space-y-3">
+              {sidebarGroups.map((group) => {
+                const GIcon = group.icon;
+                const isOpen = !!openGroups[group.id];
+                return (
+                  <div
+                    key={group.id}
+                    className="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden"
+                  >
+                    <button
+                      onClick={() => toggleGroup(group.id)}
+                      className="w-full px-3.5 py-3 flex items-center justify-between gap-2 hover:bg-slate-50/70 transition-colors cursor-pointer"
+                    >
+                      <span className="flex items-center gap-2.5 min-w-0">
+                        <span
+                          className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${group.badgeColor}`}
+                        >
+                          <GIcon className="w-4 h-4" />
+                        </span>
+                        <span className="text-[11px] font-extrabold uppercase tracking-wider text-slate-800 truncate">
+                          {group.title}
+                        </span>
+                      </span>
+                      <span className="flex items-center gap-1.5 shrink-0 text-slate-400">
+                        <span className="text-[11px] font-bold">{group.items.length}</span>
+                        <ChevronDown
+                          className={`w-4 h-4 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180' : ''
+                          }`}
+                        />
+                      </span>
+                    </button>
+
+                    {isOpen && (
+                      <div className="px-2.5 pb-2.5 pt-1 border-t border-slate-100 space-y-1">
+                        {group.items.map((item) => {
+                          const Icon = item.icon;
+                          const active = activeTab === item.id;
+                          return (
+                            <button
+                              key={item.id}
+                              onClick={() => setActiveTab(item.id)}
+                              className={`w-full px-3 py-2.5 rounded-xl flex items-center gap-2.5 text-xs font-bold transition-all cursor-pointer ${
+                                active
+                                  ? 'bg-brand text-white shadow-xs'
+                                  : 'text-slate-600 hover:bg-brand-soft hover:text-brand'
+                              }`}
+                            >
+                              <Icon className="w-4 h-4 shrink-0" />
+                              <span className="truncate">{item.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </div>
           </aside>
 
           {/* Main Workspace Area */}
-          <div className="lg:col-span-9 bg-white rounded-3xl border border-orange-100 p-5 sm:p-7 shadow-xs space-y-6">
+          <div className="lg:col-span-9 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-xs space-y-6">
+            {/* ==================== TAB: EXECUTIVE ANALYTICS ==================== */}
+            {activeTab === 'analytics' && (
+              <StoreAnalyticsView onJumpTab={(tabId) => setActiveTab(tabId)} />
+            )}
+
+            {/* ==================== TAB: INVOICES & BILLING ==================== */}
+            {activeTab === 'invoices' && <InvoicesTableView />}
+
+            {/* ==================== TAB: PAYMENT GATEWAYS HUB ==================== */}
+            {activeTab === 'gateways' && <PaymentGatewaysView />}
+
+            {/* ==================== TAB: SUPPORT HELPDESK ==================== */}
+            {activeTab === 'helpdesk' && <SupportHelpdeskView />}
+
+            {/* ==================== TAB: LIVE ANNOUNCEMENTS ==================== */}
+            {activeTab === 'announcements' && <AnnouncementsView />}
+
+            {/* ==================== TAB: COUPONS & REWARDS ==================== */}
+            {activeTab === 'coupons' && <CouponsManagerView />}
             {/* ==================== TAB: ACCOUNTING & FINANCE ==================== */}
             {activeTab === 'accounting' && (
               <div className="space-y-6">

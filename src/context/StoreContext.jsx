@@ -15,7 +15,33 @@ const STORAGE_KEYS = {
   adminAuth: 'akash_gh_2027_admin_auth_v1',
   settings: 'akash_gh_2027_settings_v1',
   theme: 'akash_gh_2027_theme_v1',
+  promos: 'akash_gh_2027_promos_v1',
+  announcement: 'akash_gh_2027_announcement_v1',
+  tickets: 'akash_gh_2027_tickets_v1',
 };
+
+const INITIAL_TICKETS = [
+  {
+    id: 'TKT-2027-104',
+    customer: 'আরিয়ান আহমেদ',
+    email: 'ariyan@akash.com',
+    subject: { bn: 'AuraPods AI Pro ডেলিভারি টাইম জানতে চাই', en: 'Delivery ETA for AuraPods AI Pro' },
+    status: 'open',
+    priority: 'high',
+    createdAt: '2026-12-23T09:15:00Z',
+    reply: '',
+  },
+  {
+    id: 'TKT-2027-103',
+    customer: 'Nadia Chowdhury',
+    email: 'nadia@akash.com',
+    subject: { bn: 'রিওয়ার্ড পয়েন্ট কিভাবে ব্যবহার করবো?', en: 'How to redeem reward points at checkout?' },
+    status: 'resolved',
+    priority: 'normal',
+    createdAt: '2026-12-21T14:40:00Z',
+    reply: 'চেকআউট পেজের ডান পাশে "রিওয়ার্ড পয়েন্ট ব্যবহার করুন" টগল অন করলেই ছাড় পাবেন।',
+  },
+];
 
 export const THEME_PRESETS = [
   {
@@ -229,6 +255,19 @@ export function StoreProvider({ children }) {
     ...DEFAULT_THEME,
     ...readStorage(STORAGE_KEYS.theme, {}),
   }));
+  const [dynamicPromos, setDynamicPromos] = useState(() =>
+    readStorage(STORAGE_KEYS.promos, promoCodes)
+  );
+  const [announcementConfig, setAnnouncementConfig] = useState(() =>
+    readStorage(STORAGE_KEYS.announcement, {
+      enabled: true,
+      bn: '২০২৭ লঞ্চ অফার: "LAUNCH2027" কোডে ১৫% ছাড় + ৳৫,০০০+ অর্ডারে ফ্রি Pathao/Steadfast ডেলিভারি!',
+      en: '2027 Launch Offer: Use "LAUNCH2027" for 15% OFF + Free Pathao/Steadfast Express over ৳5,000!',
+    })
+  );
+  const [supportTickets, setSupportTickets] = useState(() =>
+    readStorage(STORAGE_KEYS.tickets, INITIAL_TICKETS)
+  );
 
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [toast, setToast] = useState(null);
@@ -316,6 +355,18 @@ export function StoreProvider({ children }) {
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(storeSettings));
   }, [storeSettings]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.promos, JSON.stringify(dynamicPromos));
+  }, [dynamicPromos]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.announcement, JSON.stringify(announcementConfig));
+  }, [announcementConfig]);
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEYS.tickets, JSON.stringify(supportTickets));
+  }, [supportTickets]);
 
   const showToast = (message, tone = 'success') => {
     setToast({ id: Date.now(), message, tone });
@@ -609,11 +660,11 @@ export function StoreProvider({ children }) {
 
   const applyPromoCode = (codeInput) => {
     const code = codeInput.trim().toUpperCase();
-    const rule = promoCodes[code];
+    const rule = dynamicPromos[code];
     if (!rule) {
       return { ok: false, message: t.cart.promoInvalid };
     }
-    if (subtotal < rule.minOrder) {
+    if (subtotal < (rule.minOrder || 0)) {
       return {
         ok: false,
         message:
@@ -625,6 +676,47 @@ export function StoreProvider({ children }) {
     setAppliedPromo({ code, ...rule });
     showToast(t.cart.promoApplied);
     return { ok: true, message: t.cart.promoApplied };
+  };
+
+  const addPromoCode = ({ code, type, value, minOrder = 0 }) => {
+    const clean = code.trim().toUpperCase().replace(/\s+/g, '');
+    if (!clean) return;
+    const numericVal = Math.max(0, Math.round(Number(value) || 0));
+    const label =
+      type === 'percent'
+        ? `${numericVal}% OFF`
+        : type === 'flat'
+          ? `৳${numericVal} OFF`
+          : 'Free Shipping';
+    setDynamicPromos((prev) => ({
+      ...prev,
+      [clean]: { type, value: numericVal, minOrder: Math.max(0, Math.round(Number(minOrder) || 0)), label },
+    }));
+    showToast(lang === 'bn' ? `নতুন কুপন "${clean}" চালু হয়েছে!` : `Coupon "${clean}" created!`);
+  };
+
+  const deletePromoCode = (code) => {
+    setDynamicPromos((prev) => {
+      const copy = { ...prev };
+      delete copy[code];
+      return copy;
+    });
+    showToast(lang === 'bn' ? `কুপন "${code}" মুছে ফেলা হয়েছে` : `Coupon "${code}" deleted`, 'info');
+  };
+
+  const toggleTicketStatus = (ticketId, replyText = '') => {
+    setSupportTickets((prev) =>
+      prev.map((tk) =>
+        tk.id === ticketId
+          ? {
+              ...tk,
+              status: tk.status === 'open' ? 'resolved' : 'open',
+              reply: replyText || tk.reply,
+            }
+          : tk
+      )
+    );
+    showToast(lang === 'bn' ? 'সাপোর্ট টিকিট আপডেট হয়েছে' : 'Support ticket updated', 'info');
   };
 
   const clearPromo = () => setAppliedPromo(null);
@@ -1000,6 +1092,13 @@ export function StoreProvider({ children }) {
     appliedPromo,
     applyPromoCode,
     clearPromo,
+    dynamicPromos,
+    addPromoCode,
+    deletePromoCode,
+    announcementConfig,
+    setAnnouncementConfig,
+    supportTickets,
+    toggleTicketStatus,
     calcShipping,
     calcRewardEarn,
     financialSummary,

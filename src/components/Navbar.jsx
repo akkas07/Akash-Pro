@@ -23,6 +23,7 @@ export default function Navbar() {
     activeView,
     switchView,
     setIsCustomizerOpen,
+    announcementConfig,
     currentCustomer,
     setIsAuthModalOpen,
     cartCount,
@@ -44,13 +45,17 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-40">
-      {/* Announcement Strip */}
-      <div className="bg-slate-950 text-white text-xs sm:text-sm py-2 px-4 text-center">
-        <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-[#FF5416] animate-pulse shrink-0" />
-          <p className="truncate font-medium">{t.announcement}</p>
+      {/* Announcement Strip (Live controlled from Admin Announcements) */}
+      {announcementConfig?.enabled !== false && (
+        <div className="bg-slate-950 text-white text-xs sm:text-sm py-2 px-4 text-center">
+          <div className="max-w-7xl mx-auto flex items-center justify-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-brand animate-pulse shrink-0" />
+            <p className="truncate font-medium">
+              {announcementConfig?.[lang] || t.announcement}
+            </p>
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Main Nav */}
       <div className="bg-white/95 backdrop-blur-xl border-b border-orange-100/90 shadow-[0_2px_16px_-6px_rgba(255,84,22,0.08)]">
