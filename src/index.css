@@ -3,9 +3,13 @@
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
-    --brand-orange: #ff5416;
-    --brand-orange-dark: #e64308;
-    --brand-peach: #fff3ed;
+    --brand-primary: #ff5416;
+    --brand-primary-dark: #e64308;
+    --brand-soft: #fff2ec;
+    --brand-border: #fed7aa;
+    --brand-glow: rgba(255, 84, 22, 0.22);
+    --page-bg: #fff9f6;
+    --card-radius: 26px;
   }
 
   html {
@@ -16,21 +20,56 @@
 
   body {
     overflow-x: clip;
+    background-color: var(--page-bg);
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-/* Signature coral hero background with architectural grid */
+/* Dynamic Hero Background Variants driven by Theme Studio */
 .hero-coral-grid {
-  background-color: #ff5416;
+  background-color: var(--brand-primary);
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(180deg, #ff4d12 0%, #ff6b38 58%, #ff8b60 100%);
+    linear-gradient(160deg, var(--brand-primary-dark) 0%, var(--brand-primary) 58%, color-mix(in srgb, var(--brand-primary) 72%, white) 100%);
   background-size: 64px 64px, 64px 64px, 100% 100%;
 }
 
-/* Interactive Velora card hover & click physics */
+.hero-dark-grid {
+  background-color: #0b1120;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    radial-gradient(circle at 80% 15%, color-mix(in srgb, var(--brand-primary) 35%, transparent), transparent 55%);
+  background-size: 56px 56px, 56px 56px, 100% 100%;
+}
+
+.hero-minimal-grid {
+  background-color: var(--brand-soft);
+  background-image:
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px, 56px 56px;
+}
+
+/* Brand accent utility helpers */
+.bg-brand {
+  background-color: var(--brand-primary) !important;
+}
+.hover\:bg-brand-dark:hover {
+  background-color: var(--brand-primary-dark) !important;
+}
+.text-brand {
+  color: var(--brand-primary) !important;
+}
+.bg-brand-soft {
+  background-color: var(--brand-soft) !important;
+}
+.border-brand {
+  border-color: var(--brand-primary) !important;
+}
+
+/* Interactive Velora/Akash card hover & click physics */
 .velora-card {
   transition:
     transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -40,17 +79,17 @@
 
 .velora-card:hover {
   transform: translateY(-7px);
-  border-color: rgba(255, 84, 22, 0.45);
+  border-color: color-mix(in srgb, var(--brand-primary) 55%, transparent);
   box-shadow:
-    0 22px 44px -14px rgba(255, 84, 22, 0.22),
+    0 22px 44px -14px var(--brand-glow),
     0 8px 18px -8px rgba(15, 23, 42, 0.08);
 }
 
 .velora-card:active {
   transform: translateY(-2px) scale(0.985);
   box-shadow:
-    0 10px 24px -8px rgba(255, 84, 22, 0.28),
-    0 0 0 3px rgba(255, 84, 22, 0.16);
+    0 10px 24px -8px var(--brand-glow),
+    0 0 0 3px color-mix(in srgb, var(--brand-primary) 20%, transparent);
 }
 
 /* Custom scrollbar */
@@ -60,16 +99,16 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: #fff5f0;
+  background: var(--brand-soft);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #fdba74;
+  background: color-mix(in srgb, var(--brand-primary) 45%, white);
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #ff5416;
+  background: var(--brand-primary);
 }
 
 @keyframes fadeInUp {

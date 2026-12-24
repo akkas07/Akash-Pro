@@ -14,14 +14,84 @@ const STORAGE_KEYS = {
   currentCustomerId: 'akash_gh_2027_current_customer_v1',
   adminAuth: 'akash_gh_2027_admin_auth_v1',
   settings: 'akash_gh_2027_settings_v1',
+  theme: 'akash_gh_2027_theme_v1',
+};
+
+export const THEME_PRESETS = [
+  {
+    id: 'coral',
+    name: { bn: 'আকাশ কোরাল', en: 'Akash Coral' },
+    primary: '#FF5416',
+    dark: '#E64308',
+    soft: '#FFF2EC',
+    pageBg: '#FFF9F6',
+  },
+  {
+    id: 'emerald',
+    name: { bn: 'এমেরাল্ড প্রো', en: 'Emerald Pro' },
+    primary: '#059669',
+    dark: '#047857',
+    soft: '#ECFDF5',
+    pageBg: '#F6FBF9',
+  },
+  {
+    id: 'indigo',
+    name: { bn: 'রয়্যাল ইন্ডিগো', en: 'Royal Indigo' },
+    primary: '#4F46E5',
+    dark: '#4338CA',
+    soft: '#EEF2FF',
+    pageBg: '#F8F9FF',
+  },
+  {
+    id: 'rose',
+    name: { bn: 'রোজ বেরি', en: 'Rose Berry' },
+    primary: '#E11D48',
+    dark: '#BE123C',
+    soft: '#FFF1F2',
+    pageBg: '#FFF8F9',
+  },
+  {
+    id: 'amber',
+    name: { bn: 'গোল্ডেন অ্যাম্বার', en: 'Golden Amber' },
+    primary: '#D97706',
+    dark: '#B45309',
+    soft: '#FFFBEB',
+    pageBg: '#FFFDF7',
+  },
+  {
+    id: 'obsidian',
+    name: { bn: 'অবসিডিয়ান ব্ল্যাক', en: 'Obsidian Black' },
+    primary: '#0F172A',
+    dark: '#020617',
+    soft: '#F1F5F9',
+    pageBg: '#F8FAFC',
+  },
+];
+
+export const DEFAULT_THEME = {
+  presetId: 'coral',
+  primaryColor: '#FF5416',
+  darkColor: '#E64308',
+  softColor: '#FFF2EC',
+  pageBg: '#FFF9F6',
+  heroStyle: 'gradient', // 'gradient' | 'dark' | 'minimal'
+  cardStyle: 'modern', // 'modern' | 'editorial' | 'dark' | 'horizontal'
+  cardRadius: 'rounded', // 'sharp' | 'rounded' | 'soft'
+  desktopCols: 4, // 3 | 4
+  showRating: true,
+  showSwatches: true,
+  showBadges: true,
+  customBrandBn: '',
+  customBrandEn: '',
 };
 
 const DEFAULT_SETTINGS = {
   dhakaShipping: 80,
   outsideShipping: 140,
   freeShipThreshold: 5000,
-  rewardRatePercent: 5, // 5% of total spent -> reward points (1 pt = ৳1)
+  rewardRatePercent: 5,
   signupBonusPoints: 100,
+  profitMarginPercent: 28,
   otpVerification: true,
   autoFlagHighRisk: true,
   requireAdvanceHighRisk: false,
@@ -102,6 +172,33 @@ function readStorage(key, fallback) {
   }
 }
 
+function darkenHex(hex, percent = 14) {
+  try {
+    const clean = hex.replace('#', '');
+    if (clean.length !== 6) return hex;
+    const num = parseInt(clean, 16);
+    const r = Math.max(0, Math.round(((num >> 16) & 255) * (1 - percent / 100)));
+    const g = Math.max(0, Math.round(((num >> 8) & 255) * (1 - percent / 100)));
+    const b = Math.max(0, Math.round((num & 255) * (1 - percent / 100)));
+    return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+  } catch {
+    return hex;
+  }
+}
+
+function hexToGlow(hex) {
+  try {
+    const clean = hex.replace('#', '');
+    const num = parseInt(clean, 16);
+    const r = (num >> 16) & 255;
+    const g = (num >> 8) & 255;
+    const b = num & 255;
+    return `rgba(${r}, ${g}, ${b}, 0.24)`;
+  } catch {
+    return 'rgba(255, 84, 22, 0.22)';
+  }
+}
+
 export function getLoyaltyTier(points = 0) {
   if (points >= 3000) return { id: 'platinum', bn: 'প্ল্যাটিনাম VIP', en: 'Platinum VIP', next: null, color: 'text-violet-700 bg-violet-50 border-violet-200' };
   if (points >= 1500) return { id: 'gold', bn: 'গোল্ড মেম্বার', en: 'Gold Member', next: 3000, color: 'text-amber-700 bg-amber-50 border-amber-200' };
@@ -124,12 +221,18 @@ export function StoreProvider({ children }) {
   const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(() =>
     readStorage(STORAGE_KEYS.adminAuth, false)
   );
-  const [storeSettings, setStoreSettings] = useState(() =>
-    readStorage(STORAGE_KEYS.settings, DEFAULT_SETTINGS)
-  );
+  const [storeSettings, setStoreSettings] = useState(() => ({
+    ...DEFAULT_SETTINGS,
+    ...readStorage(STORAGE_KEYS.settings, {}),
+  }));
+  const [themeConfig, setThemeConfig] = useState(() => ({
+    ...DEFAULT_THEME,
+    ...readStorage(STORAGE_KEYS.theme, {}),
+  }));
 
   const [appliedPromo, setAppliedPromo] = useState(null);
   const [toast, setToast] = useState(null);
+  const [isCustomizerOpen, setIsCustomizerOpen] = useState(false);
 
   // Filters
   const [searchQuery, setSearchQuery] = useState('');
@@ -147,12 +250,31 @@ export function StoreProvider({ children }) {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isAiOpen, setIsAiOpen] = useState(false);
 
-  const t = translations[lang];
+  // Merge optional custom brand name into translations cleanly
+  const t = useMemo(() => {
+    const base = translations[lang];
+    const customName = lang === 'bn' ? themeConfig.customBrandBn : themeConfig.customBrandEn;
+    if (!customName?.trim()) return base;
+    return { ...base, brandName: customName.trim() };
+  }, [lang, themeConfig.customBrandBn, themeConfig.customBrandEn]);
 
   const currentCustomer = useMemo(
     () => customers.find((c) => c.id === currentCustomerId) || null,
     [customers, currentCustomerId]
   );
+
+  // Apply live CSS Theme Variables whenever themeConfig changes
+  useEffect(() => {
+    const root = document.documentElement;
+    const radiusMap = { sharp: '10px', rounded: '24px', soft: '32px' };
+    root.style.setProperty('--brand-primary', themeConfig.primaryColor);
+    root.style.setProperty('--brand-primary-dark', themeConfig.darkColor || darkenHex(themeConfig.primaryColor));
+    root.style.setProperty('--brand-soft', themeConfig.softColor);
+    root.style.setProperty('--brand-glow', hexToGlow(themeConfig.primaryColor));
+    root.style.setProperty('--page-bg', themeConfig.pageBg);
+    root.style.setProperty('--card-radius', radiusMap[themeConfig.cardRadius] || '24px');
+    localStorage.setItem(STORAGE_KEYS.theme, JSON.stringify(themeConfig));
+  }, [themeConfig]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.lang, JSON.stringify(lang));
@@ -213,6 +335,41 @@ export function StoreProvider({ children }) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  // ==================== THEME HELPERS ====================
+  const applyThemePreset = (presetId) => {
+    const preset = THEME_PRESETS.find((p) => p.id === presetId);
+    if (!preset) return;
+    setThemeConfig((prev) => ({
+      ...prev,
+      presetId: preset.id,
+      primaryColor: preset.primary,
+      darkColor: preset.dark,
+      softColor: preset.soft,
+      pageBg: preset.pageBg,
+    }));
+    showToast(
+      lang === 'bn'
+        ? `"${preset.name.bn}" থিম অ্যাপ্লাই হয়েছে!`
+        : `Applied "${preset.name.en}" theme!`
+    );
+  };
+
+  const updateTheme = (partial) => {
+    setThemeConfig((prev) => {
+      const next = { ...prev, ...partial };
+      if (partial.primaryColor) {
+        next.presetId = 'custom';
+        next.darkColor = darkenHex(partial.primaryColor, 14);
+      }
+      return next;
+    });
+  };
+
+  const resetTheme = () => {
+    setThemeConfig(DEFAULT_THEME);
+    showToast(lang === 'bn' ? 'ডিফল্ট ডিজাইন রিস্টোর হয়েছে' : 'Default design restored', 'info');
+  };
+
   // ==================== CUSTOMER AUTH & REWARDS ====================
   const registerCustomer = ({ name, phone, email, password, address = '', city = 'dhaka' }) => {
     const cleanEmail = email.trim().toLowerCase();
@@ -232,7 +389,7 @@ export function StoreProvider({ children }) {
       };
     }
 
-    const bonus = Number(storeSettings.signupBonusPoints) || 100;
+    const bonus = Math.max(0, Math.round(Number(storeSettings.signupBonusPoints) || 100));
     const newCustomer = {
       id: `cust-${Date.now()}`,
       name: name.trim(),
@@ -315,17 +472,18 @@ export function StoreProvider({ children }) {
   };
 
   const giftBonusPoints = (customerId, amount = 50, reasonBn = 'অ্যাডমিন স্পেশাল রিওয়ার্ড বোনাস', reasonEn = 'Admin special reward bonus') => {
+    const pts = Math.max(1, Math.round(Number(amount) || 50));
     setCustomers((prev) =>
       prev.map((c) =>
         c.id === customerId
           ? {
               ...c,
-              points: c.points + amount,
+              points: c.points + pts,
               rewardHistory: [
                 {
                   id: `rh-${Date.now()}`,
                   date: new Date().toISOString(),
-                  points: amount,
+                  points: pts,
                   type: 'bonus',
                   label: { bn: reasonBn, en: reasonEn },
                 },
@@ -336,7 +494,7 @@ export function StoreProvider({ children }) {
       )
     );
     showToast(
-      lang === 'bn' ? `+${amount} রিওয়ার্ড পয়েন্ট যোগ করা হয়েছে!` : `Gifted +${amount} reward points!`
+      lang === 'bn' ? `+${pts} রিওয়ার্ড পয়েন্ট যোগ করা হয়েছে!` : `Gifted +${pts} reward points!`
     );
   };
 
@@ -371,9 +529,10 @@ export function StoreProvider({ children }) {
     showToast(lang === 'bn' ? 'অ্যাডমিন লগআউট সম্পন্ন' : 'Admin logged out', 'info');
   };
 
-  // ==================== CART & PROMOS ====================
+  // ==================== CART, PROMOS & STRICT ACCOUNTING ====================
   const addToCart = (product, quantity = 1, colorObj = null) => {
     if (product.stock <= 0) return;
+    const safeQty = Math.max(1, Math.round(Number(quantity) || 1));
     const chosenColor = colorObj || product.colors?.[0] || { id: 'default', name: { bn: 'স্ট্যান্ডার্ড', en: 'Standard' } };
     const cartKey = `${product.id}__${chosenColor.id}`;
 
@@ -382,7 +541,7 @@ export function StoreProvider({ children }) {
       if (existing) {
         return prev.map((item) =>
           item.cartKey === cartKey
-            ? { ...item, quantity: Math.min(product.stock, item.quantity + quantity) }
+            ? { ...item, quantity: Math.min(product.stock, item.quantity + safeQty) }
             : item
         );
       }
@@ -392,10 +551,10 @@ export function StoreProvider({ children }) {
           cartKey,
           id: product.id,
           name: product.name,
-          price: product.price,
+          price: Math.round(Number(product.price) || 0),
           image: product.image,
           color: chosenColor.name,
-          quantity,
+          quantity: Math.min(product.stock, safeQty),
           maxStock: product.stock,
         },
       ];
@@ -441,6 +600,13 @@ export function StoreProvider({ children }) {
     });
   };
 
+  const subtotal = useMemo(
+    () => cart.reduce((sum, item) => sum + Math.round(item.price) * Math.round(item.quantity), 0),
+    [cart]
+  );
+
+  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + Math.round(item.quantity), 0), [cart]);
+
   const applyPromoCode = (codeInput) => {
     const code = codeInput.trim().toUpperCase();
     const rule = promoCodes[code];
@@ -463,37 +629,102 @@ export function StoreProvider({ children }) {
 
   const clearPromo = () => setAppliedPromo(null);
 
-  const subtotal = useMemo(
-    () => cart.reduce((sum, item) => sum + item.price * item.quantity, 0),
-    [cart]
-  );
-
-  const cartCount = useMemo(() => cart.reduce((sum, item) => sum + item.quantity, 0), [cart]);
-
   const discount = useMemo(() => {
     if (!appliedPromo || subtotal === 0) return 0;
-    if (appliedPromo.type === 'percent') return Math.round((subtotal * appliedPromo.value) / 100);
-    if (appliedPromo.type === 'flat') return Math.min(subtotal, appliedPromo.value);
+    if (subtotal < (appliedPromo.minOrder || 0)) return 0;
+    if (appliedPromo.type === 'percent') {
+      return Math.min(subtotal, Math.round((subtotal * appliedPromo.value) / 100));
+    }
+    if (appliedPromo.type === 'flat') return Math.min(subtotal, Math.round(appliedPromo.value));
     return 0;
   }, [appliedPromo, subtotal]);
 
   const calcShipping = (city = 'dhaka') => {
     if (subtotal === 0) return 0;
-    if (subtotal >= storeSettings.freeShipThreshold || appliedPromo?.type === 'freeship') return 0;
-    return city === 'dhaka' ? storeSettings.dhakaShipping : storeSettings.outsideShipping;
+    const threshold = Math.max(0, Math.round(Number(storeSettings.freeShipThreshold) || 5000));
+    if (subtotal >= threshold || appliedPromo?.type === 'freeship') return 0;
+    return city === 'dhaka'
+      ? Math.max(0, Math.round(Number(storeSettings.dhakaShipping) || 80))
+      : Math.max(0, Math.round(Number(storeSettings.outsideShipping) || 140));
   };
 
   const calcRewardEarn = (payableTotal) => {
     if (payableTotal <= 0) return 0;
-    const rate = Number(storeSettings.rewardRatePercent) || 5;
-    return Math.max(10, Math.round((payableTotal * rate) / 100));
+    const rate = Math.max(0, Math.min(25, Number(storeSettings.rewardRatePercent) || 5));
+    return Math.max(0, Math.round((payableTotal * rate) / 100));
   };
+
+  // ==================== EXACT LIVE FINANCIAL ACCOUNTING SUMMARY ====================
+  const financialSummary = useMemo(() => {
+    let grossSubtotal = 0;
+    let totalPromoDiscounts = 0;
+    let totalRewardRedeemed = 0;
+    let totalShippingCollected = 0;
+    let netRevenue = 0;
+    let totalPointsIssued = 0;
+    let totalUnitsSold = 0;
+    const byPayment = { bkash: 0, nagad: 0, card: 0, cod: 0 };
+
+    orders.forEach((o) => {
+      const sub = Math.round(Number(o.subtotal) || 0);
+      const disc = Math.round(Number(o.discount) || 0);
+      const red = Math.round(Number(o.redeemedPoints) || 0);
+      const ship = Math.round(Number(o.shipping) || 0);
+      const exactTotal = Math.max(0, sub - disc + ship - red);
+      const recordedTotal = Math.round(Number(o.total) || exactTotal);
+
+      grossSubtotal += sub;
+      totalPromoDiscounts += disc;
+      totalRewardRedeemed += red;
+      totalShippingCollected += ship;
+      netRevenue += recordedTotal;
+      totalPointsIssued += Math.round(Number(o.earnedPoints) || 0);
+      totalUnitsSold += (o.items || []).reduce((acc, i) => acc + Math.round(Number(i.quantity) || 0), 0);
+
+      const pm = (o.paymentMethod || 'cod').toLowerCase();
+      if (byPayment[pm] !== undefined) byPayment[pm] += recordedTotal;
+      else byPayment.cod += recordedTotal;
+    });
+
+    const marginPct = Math.max(5, Math.min(80, Number(storeSettings.profitMarginPercent) || 28));
+    const productNetSales = Math.max(0, grossSubtotal - totalPromoDiscounts - totalRewardRedeemed);
+    const estimatedProfit = Math.round((productNetSales * marginPct) / 100);
+    const totalInventoryUnits = products.reduce((sum, p) => sum + Math.max(0, Math.round(Number(p.stock) || 0)), 0);
+    const totalInventoryValue = products.reduce(
+      (sum, p) => sum + Math.round(Number(p.price) || 0) * Math.max(0, Math.round(Number(p.stock) || 0)),
+      0
+    );
+    const outstandingRewardLiability = customers.reduce(
+      (sum, c) => sum + Math.max(0, Math.round(Number(c.points) || 0)),
+      0
+    );
+
+    return {
+      grossSubtotal,
+      totalPromoDiscounts,
+      totalRewardRedeemed,
+      totalDiscountsCombined: totalPromoDiscounts + totalRewardRedeemed,
+      totalShippingCollected,
+      netRevenue,
+      avgOrderValue: orders.length > 0 ? Math.round(netRevenue / orders.length) : 0,
+      estimatedProfit,
+      marginPct,
+      totalUnitsSold,
+      totalPointsIssued,
+      outstandingRewardLiability,
+      totalInventoryUnits,
+      totalInventoryValue,
+      byPayment,
+    };
+  }, [orders, products, customers, storeSettings.profitMarginPercent]);
 
   // ==================== PLACE ORDER + REWARD POINTS ====================
   const placeOrder = ({ customer, paymentMethod, paymentMeta, useRewardPoints = false }) => {
     const shipping = calcShipping(customer.city);
     const beforeRewardTotal = Math.max(0, subtotal - discount + shipping);
-    const maxRedeemable = currentCustomer ? Math.min(currentCustomer.points, Math.floor(beforeRewardTotal * 0.5)) : 0;
+    const maxRedeemable = currentCustomer
+      ? Math.min(currentCustomer.points, Math.floor(beforeRewardTotal * 0.5))
+      : 0;
     const redeemedPoints = useRewardPoints && currentCustomer ? maxRedeemable : 0;
     const total = Math.max(0, beforeRewardTotal - redeemedPoints);
     const earnedPoints = currentCustomer ? calcRewardEarn(total) : 0;
@@ -512,8 +743,8 @@ export function StoreProvider({ children }) {
       items: cart.map((item) => ({
         id: item.id,
         name: item.name,
-        price: item.price,
-        quantity: item.quantity,
+        price: Math.round(item.price),
+        quantity: Math.round(item.quantity),
         color: item.color[lang] || item.color.en,
         image: item.image,
       })),
@@ -525,7 +756,6 @@ export function StoreProvider({ children }) {
       total,
     };
 
-    // Deduct stock
     setProducts((prev) =>
       prev.map((prod) => {
         const orderedQty = cart
@@ -535,7 +765,6 @@ export function StoreProvider({ children }) {
       })
     );
 
-    // Credit & debit Customer Reward Points if logged in
     if (currentCustomer) {
       setCustomers((prev) =>
         prev.map((c) => {
@@ -618,8 +847,8 @@ export function StoreProvider({ children }) {
       'eco-wellness': './images/smart-bottle.jpg',
       'everyday-carry': './images/backpack-solar.jpg',
     };
-    const numericPrice = Number(price) || 2990;
-    const numericOriginal = Number(originalPrice) || Math.round(numericPrice * 1.18);
+    const numericPrice = Math.max(1, Math.round(Number(price) || 2990));
+    const numericOriginal = Math.round(Number(originalPrice) || Math.round(numericPrice * 1.18));
     const chosenImage = image?.trim() || fallbackImages[category] || './images/hero-smart-2027.jpg';
     const parsedHighlights = (highlightsText || '')
       .split('\n')
@@ -633,7 +862,7 @@ export function StoreProvider({ children }) {
       originalPrice: numericOriginal > numericPrice ? numericOriginal : Math.round(numericPrice * 1.15),
       rating: 5.0,
       reviewCount: 1,
-      stock: Math.max(0, Number(stock) || 15),
+      stock: Math.max(0, Math.round(Number(stock) || 15)),
       image: chosenImage,
       badge: {
         bn: badgeBn?.trim() || 'নতুন সংযোজন',
@@ -642,7 +871,7 @@ export function StoreProvider({ children }) {
       tags: ['new', '2027'],
       colors: [
         { id: 'obsidian', name: { bn: 'অবসিডিয়ান ব্ল্যাক', en: 'Obsidian Black' }, hex: '#1e293b' },
-        { id: 'coral', name: { bn: 'আকাশ কোরাল', en: 'Akash Coral' }, hex: '#FF5416' },
+        { id: 'coral', name: { bn: 'আকাশ কোরাল', en: 'Akash Coral' }, hex: themeConfig.primaryColor },
       ],
       name: { bn: nameBn.trim(), en: (nameEn || nameBn).trim() },
       tagline: {
@@ -684,10 +913,12 @@ export function StoreProvider({ children }) {
         if (p.id !== productId) return p;
         return {
           ...p,
-          price: updates.price !== undefined ? Number(updates.price) : p.price,
+          price: updates.price !== undefined ? Math.max(1, Math.round(Number(updates.price))) : p.price,
           originalPrice:
-            updates.originalPrice !== undefined ? Number(updates.originalPrice) : p.originalPrice,
-          stock: updates.stock !== undefined ? Math.max(0, Number(updates.stock)) : p.stock,
+            updates.originalPrice !== undefined
+              ? Math.max(1, Math.round(Number(updates.originalPrice)))
+              : p.originalPrice,
+          stock: updates.stock !== undefined ? Math.max(0, Math.round(Number(updates.stock))) : p.stock,
           category: updates.category || p.category,
           image: updates.image || p.image,
           name: {
@@ -754,6 +985,12 @@ export function StoreProvider({ children }) {
     activeView,
     setActiveView,
     switchView,
+    themeConfig,
+    applyThemePreset,
+    updateTheme,
+    resetTheme,
+    isCustomizerOpen,
+    setIsCustomizerOpen,
     products,
     filteredProducts,
     cart,
@@ -765,6 +1002,7 @@ export function StoreProvider({ children }) {
     clearPromo,
     calcShipping,
     calcRewardEarn,
+    financialSummary,
     addToCart,
     updateCartQuantity,
     removeFromCart,
@@ -812,7 +1050,6 @@ export function StoreProvider({ children }) {
     openTrackerWithId,
     isAuthModalOpen,
     setIsAuthModalOpen,
-    // Keep alias so existing components opening dashboard switch directly to full Admin Panel!
     isDashboardOpen: activeView === 'admin',
     setIsDashboardOpen: (open) => switchView(open ? 'admin' : 'store'),
     isAiOpen,

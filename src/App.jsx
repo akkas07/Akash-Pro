@@ -14,13 +14,17 @@ import OrderTrackerModal from './components/OrderTrackerModal';
 import CustomerAuthModal from './components/CustomerAuthModal';
 import CustomerPortalView from './components/CustomerPortalView';
 import AdminPanelView from './components/AdminPanelView';
+import DesignCustomizerDrawer from './components/DesignCustomizerDrawer';
 import AiAssistantWidget from './components/AiAssistantWidget';
 
 export default function App() {
   const { toast, activeView } = useStore();
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFF9F6] text-slate-900">
+    <div
+      className="min-h-screen flex flex-col text-slate-900 transition-colors duration-300"
+      style={{ backgroundColor: 'var(--page-bg)' }}
+    >
       <Navbar />
 
       <main className="flex-1">
@@ -46,6 +50,7 @@ export default function App() {
       <CheckoutModal />
       <OrderTrackerModal />
       <CustomerAuthModal />
+      <DesignCustomizerDrawer />
       <AiAssistantWidget />
 
       {/* Toast Notification */}

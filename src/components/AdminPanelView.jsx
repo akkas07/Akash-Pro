@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   BarChart3,
   Box,
+  Calculator,
   CheckCircle2,
   Edit3,
   Gift,
@@ -12,6 +13,7 @@ import {
   Lock,
   LogOut,
   Minus,
+  Palette,
   Plus,
   PlusCircle,
   Search,
@@ -62,6 +64,8 @@ export default function AdminPanelView() {
     giftBonusPoints,
     storeSettings,
     setStoreSettings,
+    financialSummary,
+    setIsCustomizerOpen,
     showToast,
   } = useStore();
 
@@ -257,11 +261,12 @@ export default function AdminPanelView() {
 
   const navItems = [
     { id: 'overview', label: lang === 'bn' ? 'ওভারভিউ' : 'Overview', icon: LayoutDashboard },
+    { id: 'accounting', label: lang === 'bn' ? 'হিসাব ও একাউন্টিং' : 'Accounting', icon: Calculator },
     { id: 'add-product', label: lang === 'bn' ? 'নতুন পণ্য যোগ' : 'Add Product', icon: PlusCircle },
     { id: 'products', label: lang === 'bn' ? `সব পণ্য (${products.length})` : `Products (${products.length})`, icon: Box },
     { id: 'orders', label: lang === 'bn' ? `অর্ডার (${orders.length})` : `Orders (${orders.length})`, icon: ShoppingBag },
     { id: 'customers', label: lang === 'bn' ? `কাস্টমার ও রিওয়ার্ড (${customers.length})` : `Customers (${customers.length})`, icon: Users },
-    { id: 'settings', label: lang === 'bn' ? 'স্টোর সেটিংস' : 'Store Settings', icon: Settings },
+    { id: 'settings', label: lang === 'bn' ? 'স্টোর ও ডিজাইন' : 'Settings & Design', icon: Settings },
   ];
 
   return (
@@ -327,6 +332,142 @@ export default function AdminPanelView() {
 
           {/* Main Workspace Area */}
           <div className="lg:col-span-9 bg-white rounded-3xl border border-orange-100 p-5 sm:p-7 shadow-xs space-y-6">
+            {/* ==================== TAB: ACCOUNTING & FINANCE ==================== */}
+            {activeTab === 'accounting' && (
+              <div className="space-y-6">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-xl font-extrabold text-slate-950 flex items-center gap-2">
+                      <Calculator className="w-5 h-5 text-brand" />
+                      {lang === 'bn' ? 'লাইভ হিসাব-নিকাশ ও একাউন্টিং লেজার' : 'Live Financial & Accounting Ledger'}
+                    </h2>
+                    <p className="text-xs text-slate-500 mt-1">
+                      {lang === 'bn'
+                        ? 'প্রতিটি অর্ডার, ছাড়, রিওয়ার্ড পয়েন্ট, ডেলিভারি চার্জ ও স্টকের নির্ভুল অটোমেটিক হিসাব'
+                        : '100% automated reconciliation across orders, discounts, rewards, shipping & stock value'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Primary Finance KPIs */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+                  <div className="p-4 rounded-2xl bg-brand-soft border border-slate-200/80">
+                    <p className="text-xs font-bold text-brand">
+                      {lang === 'bn' ? 'মোট পণ্যের বিক্রি (Gross)' : 'Gross Product Sales'}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1">
+                      {formatCurrency(financialSummary.grossSubtotal, lang)}
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {financialSummary.totalUnitsSold} {lang === 'bn' ? 'টি পণ্য বিক্রি' : 'units sold'}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-emerald-50 border border-emerald-200/80">
+                    <p className="text-xs font-bold text-emerald-700">
+                      {lang === 'bn' ? 'নিট আয় (Net Revenue)' : 'Net Cash Collected'}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1">
+                      {formatCurrency(financialSummary.netRevenue, lang)}
+                    </p>
+                    <p className="text-[11px] text-emerald-700 mt-0.5">
+                      {lang === 'bn' ? 'গড় অর্ডার:' : 'Avg Order:'}{' '}
+                      {formatCurrency(financialSummary.avgOrderValue, lang)}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200">
+                    <p className="text-xs font-bold text-slate-600">
+                      {lang === 'bn'
+                        ? `আনুমানিক নিট লাভ (${financialSummary.marginPct}%)`
+                        : `Est. Net Profit (${financialSummary.marginPct}%)`}
+                    </p>
+                    <p className="text-2xl font-extrabold text-emerald-600 mt-1">
+                      {formatCurrency(financialSummary.estimatedProfit, lang)}
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {lang === 'bn' ? 'মোট ছাড় ও রিওয়ার্ড বাদে' : 'After promos & rewards'}
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-2xl bg-white border border-slate-200">
+                    <p className="text-xs font-bold text-slate-600">
+                      {lang === 'bn' ? 'মোট স্টক ভ্যালু' : 'Total Stock Valuation'}
+                    </p>
+                    <p className="text-2xl font-extrabold text-slate-950 mt-1">
+                      {formatCurrency(financialSummary.totalInventoryValue, lang)}
+                    </p>
+                    <p className="text-[11px] text-slate-500 mt-0.5">
+                      {financialSummary.totalInventoryUnits} {lang === 'bn' ? 'টি ইউনিট ইন-স্টক' : 'units in stock'}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Exact Equation Breakdown + Payment Channels */}
+                <div className="grid md:grid-cols-2 gap-5">
+                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5 text-sm">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">
+                      {lang === 'bn' ? 'নির্ভুল ব্যালেন্স শিট হিসাব' : 'Exact Reconciliation Sheet'}
+                    </h3>
+                    <div className="flex justify-between">
+                      <span className="text-slate-600">{lang === 'bn' ? 'মোট সাবটোটাল' : 'Gross Subtotal'}</span>
+                      <span className="font-bold text-slate-900">{formatCurrency(financialSummary.grossSubtotal, lang)}</span>
+                    </div>
+                    <div className="flex justify-between text-rose-600">
+                      <span>{lang === 'bn' ? 'প্রোমো কোড ছাড় (-)' : 'Promo Discounts (-)'}</span>
+                      <span className="font-bold">-{formatCurrency(financialSummary.totalPromoDiscounts, lang)}</span>
+                    </div>
+                    <div className="flex justify-between text-rose-600">
+                      <span>{lang === 'bn' ? 'রিওয়ার্ড পয়েন্ট ছাড় (-)' : 'Reward Points Redeemed (-)'}</span>
+                      <span className="font-bold">-{formatCurrency(financialSummary.totalRewardRedeemed, lang)}</span>
+                    </div>
+                    <div className="flex justify-between text-emerald-700">
+                      <span>{lang === 'bn' ? 'ডেলিভারি চার্জ (+)' : 'Shipping Collected (+)'}</span>
+                      <span className="font-bold">+{formatCurrency(financialSummary.totalShippingCollected, lang)}</span>
+                    </div>
+                    <div className="pt-2.5 border-t border-slate-300 flex justify-between text-base font-extrabold text-slate-950">
+                      <span>{lang === 'bn' ? 'সর্বমোট নিট আয় (=)' : 'Exact Net Revenue (=)'}</span>
+                      <span>{formatCurrency(financialSummary.netRevenue, lang)}</span>
+                    </div>
+                    <div className="pt-2 text-xs text-slate-500 flex justify-between">
+                      <span>{lang === 'bn' ? 'কাস্টমারদের জমানো রিওয়ার্ড দায়' : 'Customer Reward Liability'}</span>
+                      <span className="font-extrabold text-brand">
+                        {financialSummary.outstandingRewardLiability} pts (৳{financialSummary.outstandingRewardLiability})
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-5 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-500">
+                      {lang === 'bn' ? 'পেমেন্ট মাধ্যম অনুযায়ী আয়' : 'Revenue by Payment Method'}
+                    </h3>
+                    {[
+                      { key: 'bkash', label: 'bKash', color: 'bg-[#E2136E]' },
+                      { key: 'nagad', label: 'Nagad', color: 'bg-[#FF5416]' },
+                      { key: 'card', label: 'Visa / Mastercard', color: 'bg-indigo-600' },
+                      { key: 'cod', label: 'Cash on Delivery (COD)', color: 'bg-emerald-600' },
+                    ].map((pm) => {
+                      const val = financialSummary.byPayment[pm.key] || 0;
+                      const pct = financialSummary.netRevenue > 0 ? Math.round((val / financialSummary.netRevenue) * 100) : 0;
+                      return (
+                        <div key={pm.key}>
+                          <div className="flex justify-between text-xs mb-1">
+                            <span className="font-bold text-slate-800">{pm.label}</span>
+                            <span className="font-extrabold text-slate-900">
+                              {formatCurrency(val, lang)} ({pct}%)
+                            </span>
+                          </div>
+                          <div className="h-2 rounded-full bg-slate-200 overflow-hidden">
+                            <div className={`h-full rounded-full ${pm.color}`} style={{ width: `${pct}%` }} />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            )}
+
             {/* ==================== TAB 1: OVERVIEW ==================== */}
             {activeTab === 'overview' && (
               <div className="space-y-6">
@@ -935,7 +1076,27 @@ export default function AdminPanelView() {
 
             {/* ==================== TAB 6: STORE SETTINGS ==================== */}
             {activeTab === 'settings' && (
-              <div className="space-y-5 max-w-2xl">
+              <div className="space-y-6 max-w-2xl">
+                <div className="p-4 rounded-2xl bg-brand-soft border border-slate-200/80 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <p className="text-sm font-extrabold text-slate-950 flex items-center gap-2">
+                      <Palette className="w-4 h-4 text-brand" />
+                      {lang === 'bn' ? 'লাইভ ডিজাইন ও কার্ড স্টাইল স্টুডিও' : 'Live Theme & Card Style Studio'}
+                    </p>
+                    <p className="text-xs text-slate-600 mt-0.5">
+                      {lang === 'bn'
+                        ? 'থিম কালার, ৪ ধরনের কার্ড স্টাইল, হিরো লেআউট ও ব্র্যান্ড নাম ১ ক্লিকে বদলান'
+                        : 'Switch brand colors, 4 card styles, hero banner & store name live'}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setIsCustomizerOpen(true)}
+                    className="px-4 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-extrabold cursor-pointer"
+                  >
+                    {lang === 'bn' ? 'ডিজাইন স্টুডিও খুলুন' : 'Open Design Studio'}
+                  </button>
+                </div>
+
                 <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1.5">
@@ -992,6 +1153,24 @@ export default function AdminPanelView() {
                         setStoreSettings({
                           ...storeSettings,
                           rewardRatePercent: Number(e.target.value),
+                        })
+                      }
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                      {lang === 'bn' ? 'গড় প্রফিট মার্জিন (% — হিসাবের জন্য)' : 'Profit Margin (% for Accounting)'}
+                    </label>
+                    <input
+                      type="number"
+                      min={5}
+                      max={80}
+                      value={storeSettings.profitMarginPercent || 28}
+                      onChange={(e) =>
+                        setStoreSettings({
+                          ...storeSettings,
+                          profitMarginPercent: Number(e.target.value),
                         })
                       }
                       className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl"

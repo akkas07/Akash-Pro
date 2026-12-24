@@ -15,14 +15,22 @@ import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 
 export default function Hero() {
-  const { lang, t, setIsAiOpen, products, orders, setActiveProduct, setIsDashboardOpen } = useStore();
+  const { lang, t, themeConfig, setIsAiOpen, products, orders, setActiveProduct, setIsDashboardOpen } = useStore();
   const [cardView, setCardView] = useState('showcase'); // 'showcase' | 'telemetry'
   const featured = products[0];
   const quickSpotlight = products.slice(0, 3);
   const totalRevenue = orders.reduce((sum, o) => sum + o.total, 0);
 
+  const isMinimalHero = themeConfig?.heroStyle === 'minimal';
+  const heroBgClass =
+    themeConfig?.heroStyle === 'dark'
+      ? 'hero-dark-grid text-white'
+      : isMinimalHero
+        ? 'hero-minimal-grid text-slate-950'
+        : 'hero-coral-grid text-white';
+
   return (
-    <section className="hero-coral-grid relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20 text-white">
+    <section className={`${heroBgClass} relative overflow-hidden pt-10 pb-14 sm:pt-14 sm:pb-20`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
         {/* Centered Editorial Hero Header */}
         <div className="max-w-3xl mx-auto text-center space-y-5 animate-fade-in-up">
@@ -35,13 +43,13 @@ export default function Hero() {
             <ChevronRight className="w-3.5 h-3.5 opacity-80" />
           </button>
 
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.7rem] font-extrabold text-white leading-[1.15] tracking-tight drop-shadow-xs">
+          <h1 className={`text-3xl sm:text-5xl lg:text-[3.7rem] font-extrabold leading-[1.15] tracking-tight ${isMinimalHero ? 'text-slate-950' : 'text-white drop-shadow-xs'}`}>
             {t.hero.titleStart}
             <br />
-            <span className="text-white/95">{t.hero.titleHighlight}</span>
+            <span className={isMinimalHero ? 'text-brand' : 'text-white/95'}>{t.hero.titleHighlight}</span>
           </h1>
 
-          <p className="text-sm sm:text-lg text-white/90 leading-relaxed max-w-2xl mx-auto px-1">
+          <p className={`text-sm sm:text-lg leading-relaxed max-w-2xl mx-auto px-1 ${isMinimalHero ? 'text-slate-600' : 'text-white/90'}`}>
             {t.hero.subtitle}
           </p>
 
@@ -49,7 +57,11 @@ export default function Hero() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
             <a
               href="#shop"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white hover:bg-[#FFF5F0] text-[#FF5416] font-extrabold text-sm sm:text-base shadow-xl shadow-orange-950/15 hover:-translate-y-0.5 active:scale-95 transition-all"
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full font-extrabold text-sm sm:text-base shadow-xl hover:-translate-y-0.5 active:scale-95 transition-all ${
+                isMinimalHero
+                  ? 'bg-brand hover:bg-brand-dark text-white'
+                  : 'bg-white hover:bg-brand-soft text-brand shadow-slate-950/15'
+              }`}
             >
               <span>{t.hero.ctaPrimary}</span>
               <ArrowRight className="w-4 h-4" />
@@ -57,7 +69,11 @@ export default function Hero() {
 
             <button
               onClick={() => setIsAiOpen(true)}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30 font-bold text-sm sm:text-base hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full font-bold text-sm sm:text-base hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer ${
+                isMinimalHero
+                  ? 'bg-white text-slate-900 border border-slate-200 hover:border-brand'
+                  : 'bg-white/15 hover:bg-white/25 backdrop-blur-md text-white border border-white/30'
+              }`}
             >
               <Sparkles className="w-4 h-4" />
               <span>{t.hero.ctaSecondary}</span>
@@ -65,7 +81,7 @@ export default function Hero() {
           </div>
 
           {/* 3 Clean Checkmarks */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm font-medium text-white/90">
+          <div className={`flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm font-medium ${isMinimalHero ? 'text-slate-600' : 'text-white/90'}`}>
             <span className="inline-flex items-center gap-1.5">
               <Check className="w-4 h-4" />
               {t.hero.check1}

@@ -4,7 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 
 export default function ProductCard({ product }) {
-  const { lang, t, addToCart, wishlist, toggleWishlist, setActiveProduct } = useStore();
+  const { lang, t, themeConfig, addToCart, wishlist, toggleWishlist, setActiveProduct } = useStore();
   const [justAdded, setJustAdded] = useState(false);
   const [selectedColor, setSelectedColor] = useState(product.colors?.[0] || null);
   const [isSelectedFlash, setIsSelectedFlash] = useState(false);
@@ -13,6 +13,11 @@ export default function ProductCard({ product }) {
   const savePercent = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0;
+
+  const styleMode = themeConfig?.cardStyle || 'modern'; // 'modern' | 'editorial' | 'dark' | 'horizontal'
+  const isDark = styleMode === 'dark';
+  const isEditorial = styleMode === 'editorial';
+  const isHorizontal = styleMode === 'horizontal';
 
   const handleCardClick = () => {
     setIsSelectedFlash(true);
@@ -28,20 +33,120 @@ export default function ProductCard({ product }) {
     setTimeout(() => setJustAdded(false), 1200);
   };
 
+  // ==================== HORIZONTAL / COMPACT LIST CARD ====================
+  if (isHorizontal) {
+    return (
+      <article
+        onClick={handleCardClick}
+        style={{ borderRadius: 'var(--card-radius)' }}
+        className={`velora-card group bg-white border overflow-hidden flex flex-col sm:flex-row cursor-pointer select-none ${
+          isSelectedFlash ? 'border-brand ring-4 ring-orange-500/20' : 'border-slate-200/85'
+        }`}
+      >
+        <div className="relative sm:w-44 md:w-48 aspect-square sm:aspect-auto bg-brand-soft overflow-hidden shrink-0">
+          <img
+            src={product.image}
+            alt={product.name[lang]}
+            loading="lazy"
+            className="w-full h-full object-cover group-hover:scale-106 transition-transform duration-500"
+          />
+          {themeConfig.showBadges && savePercent > 0 && (
+            <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-brand text-white text-[10px] font-extrabold">
+              {t.catalog.saveBadge.replace('{percent}', savePercent)}
+            </span>
+          )}
+        </div>
+
+        <div className="p-4 flex-1 flex flex-col justify-between gap-2.5 min-w-0">
+          <div>
+            <div className="flex items-center justify-between gap-2 text-xs mb-1">
+              <span className="font-bold text-brand bg-brand-soft px-2.5 py-0.5 rounded-full text-[11px]">
+                {t.categories[product.category]}
+              </span>
+              {themeConfig.showRating && (
+                <span className="inline-flex items-center gap-1 font-bold text-slate-800">
+                  <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                  {product.rating}
+                </span>
+              )}
+            </div>
+            <h3 className="text-base font-extrabold text-slate-950 group-hover:text-brand transition-colors line-clamp-1">
+              {product.name[lang]}
+            </h3>
+            <p className="text-xs text-slate-500 mt-1 line-clamp-2 leading-relaxed">
+              {product.tagline[lang]}
+            </p>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div>
+              <p className="text-lg font-extrabold text-slate-950">
+                {formatCurrency(product.price, lang)}
+              </p>
+              {product.originalPrice > product.price && (
+                <p className="text-xs text-slate-400 line-through">
+                  {formatCurrency(product.originalPrice, lang)}
+                </p>
+              )}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <button
+                onClick={(e) => {
+                  e.stopPropagation();
+                  toggleWishlist(product.id);
+                }}
+                className={`w-9 h-9 rounded-full border flex items-center justify-center cursor-pointer ${
+                  isWishlisted
+                    ? 'bg-brand text-white border-brand'
+                    : 'bg-white border-slate-200 text-slate-600 hover:text-brand'
+                }`}
+                aria-label="Toggle wishlist"
+              >
+                <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
+              </button>
+              <button
+                onClick={handleQuickAdd}
+                disabled={product.stock === 0}
+                className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-extrabold cursor-pointer active:scale-95 disabled:opacity-40 ${
+                  justAdded ? 'bg-emerald-600 text-white' : 'bg-brand hover:bg-brand-dark text-white'
+                }`}
+              >
+                {justAdded ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+                <span>{justAdded ? t.catalog.added : t.catalog.addToCart}</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    );
+  }
+
+  // ==================== MODERN / EDITORIAL / DARK LUXURY CARDS ====================
   return (
     <article
       onClick={handleCardClick}
-      className={`velora-card group relative bg-white rounded-[26px] border overflow-hidden flex flex-col cursor-pointer select-none ${
-        isSelectedFlash
-          ? 'border-[#FF5416] ring-4 ring-[#FF5416]/20'
-          : 'border-slate-200/80'
-      }`}
+      style={{ borderRadius: 'var(--card-radius)' }}
+      className={`velora-card group relative border overflow-hidden flex flex-col cursor-pointer select-none ${
+        isDark
+          ? 'bg-slate-950 text-white border-slate-800'
+          : isEditorial
+            ? 'bg-white text-slate-900 border-slate-900/15 shadow-none'
+            : 'bg-white text-slate-900 border-slate-200/80'
+      } ${isSelectedFlash ? 'border-brand ring-4 ring-orange-500/20' : ''}`}
     >
-      {/* Top animated coral accent bar on hover */}
-      <div className="h-1 w-full bg-gradient-to-r from-[#FF5416] via-[#FF7A45] to-[#FFA06B] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+      {/* Top animated brand accent bar */}
+      <div
+        className="h-1 w-full opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ backgroundColor: 'var(--brand-primary)' }}
+      />
 
       {/* Product Media Stage */}
-      <div className="relative aspect-square bg-[#FFF7F3] overflow-hidden m-2.5 mb-0 rounded-2xl">
+      <div
+        className={`relative aspect-square overflow-hidden ${
+          isEditorial ? 'm-0' : 'm-2.5 mb-0 rounded-2xl'
+        } ${isDark ? 'bg-slate-900' : 'bg-brand-soft'}`}
+      >
         <img
           src={product.image}
           alt={product.name[lang]}
@@ -50,20 +155,28 @@ export default function ProductCard({ product }) {
         />
 
         {/* Top Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-          {product.badge && (
-            <span className="px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm text-slate-900 border border-orange-100 text-[11px] font-extrabold tracking-wide shadow-xs">
-              {product.badge[lang]}
-            </span>
-          )}
-          {savePercent > 0 && (
-            <span className="px-2.5 py-1 rounded-full bg-[#FF5416] text-white text-[11px] font-extrabold w-fit shadow-sm shadow-orange-500/30">
-              {t.catalog.saveBadge.replace('{percent}', savePercent)}
-            </span>
-          )}
-        </div>
+        {themeConfig.showBadges && (
+          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+            {product.badge && (
+              <span
+                className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide shadow-xs backdrop-blur-sm ${
+                  isDark
+                    ? 'bg-slate-950/85 text-white border border-white/15'
+                    : 'bg-white/95 text-slate-900 border border-slate-200/70'
+                }`}
+              >
+                {product.badge[lang]}
+              </span>
+            )}
+            {savePercent > 0 && (
+              <span className="px-2.5 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold w-fit shadow-sm">
+                {t.catalog.saveBadge.replace('{percent}', savePercent)}
+              </span>
+            )}
+          </div>
+        )}
 
-        {/* Wishlist & Quick View Controls */}
+        {/* Wishlist & Quick View */}
         <div className="absolute top-3 right-3 flex flex-col gap-2">
           <button
             onClick={(e) => {
@@ -72,8 +185,8 @@ export default function ProductCard({ product }) {
             }}
             className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center shadow-sm transition-all cursor-pointer active:scale-90 ${
               isWishlisted
-                ? 'bg-[#FF5416] text-white'
-                : 'bg-white/95 text-slate-600 hover:bg-[#FFF2EC] hover:text-[#FF5416]'
+                ? 'bg-brand text-white'
+                : 'bg-white/95 text-slate-600 hover:bg-brand-soft hover:text-brand'
             }`}
             aria-label="Toggle wishlist"
           >
@@ -85,7 +198,7 @@ export default function ProductCard({ product }) {
               e.stopPropagation();
               setActiveProduct(product);
             }}
-            className="w-9 h-9 rounded-full bg-white/95 hover:bg-[#FF5416] text-slate-700 hover:text-white backdrop-blur-md flex items-center justify-center shadow-sm sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0 transition-all duration-300 cursor-pointer active:scale-90"
+            className="w-9 h-9 rounded-full bg-white/95 hover:bg-brand text-slate-700 hover:text-white backdrop-blur-md flex items-center justify-center shadow-sm sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0 transition-all duration-300 cursor-pointer active:scale-90"
             aria-label={t.catalog.quickView}
           >
             <Eye className="w-4 h-4" />
@@ -94,18 +207,18 @@ export default function ProductCard({ product }) {
 
         {/* Stock / Verified Pill */}
         {product.stock > 0 && product.stock <= 6 && (
-          <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-[#FFF2EC]/95 border border-orange-200 text-[#E64308] text-[11px] font-extrabold">
+          <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-brand-soft/95 border border-brand/30 text-brand text-[11px] font-extrabold">
             {t.catalog.lowStock.replace('{count}', product.stock)}
           </div>
         )}
-        {product.stock > 6 && (
+        {product.stock > 6 && !isEditorial && (
           <div className="absolute bottom-3 left-3 px-2.5 py-1 rounded-full bg-emerald-50/95 border border-emerald-200/80 text-emerald-700 text-[10px] font-extrabold inline-flex items-center gap-1 opacity-0 group-hover:opacity-100 translate-y-1 group-hover:translate-y-0 transition-all duration-300">
             <ShieldCheck className="w-3 h-3" />
             <span>{lang === 'bn' ? 'সেফ COD রেডি' : 'Safe COD Ready'}</span>
           </div>
         )}
         {product.stock === 0 && (
-          <div className="absolute inset-0 bg-slate-900/45 backdrop-blur-[1px] flex items-center justify-center">
+          <div className="absolute inset-0 bg-slate-900/50 backdrop-blur-[1px] flex items-center justify-center">
             <span className="px-4 py-1.5 rounded-full bg-white text-slate-900 text-xs font-extrabold uppercase tracking-wider">
               {t.catalog.outOfStock}
             </span>
@@ -115,26 +228,44 @@ export default function ProductCard({ product }) {
 
       {/* Product Info */}
       <div className="p-4.5 pt-4 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 text-xs text-slate-500 mb-1.5">
-          <span className="font-bold text-[#FF5416] bg-[#FFF2EC] px-2.5 py-0.5 rounded-full text-[11px]">
+        <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
+          <span
+            className={`font-bold px-2.5 py-0.5 rounded-full text-[11px] ${
+              isDark ? 'bg-white/10 text-white' : 'text-brand bg-brand-soft'
+            }`}
+          >
             {t.categories[product.category]}
           </span>
-          <span className="inline-flex items-center gap-1 font-bold text-slate-800">
-            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-            {product.rating}
-            <span className="text-slate-400 font-normal">({product.reviewCount})</span>
-          </span>
+          {themeConfig.showRating && (
+            <span
+              className={`inline-flex items-center gap-1 font-bold ${
+                isDark ? 'text-slate-200' : 'text-slate-800'
+              }`}
+            >
+              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+              {product.rating}
+              <span className="text-slate-400 font-normal">({product.reviewCount})</span>
+            </span>
+          )}
         </div>
 
-        <h3 className="text-[15px] font-extrabold text-slate-950 leading-snug group-hover:text-[#FF5416] transition-colors line-clamp-2">
+        <h3
+          className={`text-[15px] font-extrabold leading-snug group-hover:text-brand transition-colors line-clamp-2 ${
+            isDark ? 'text-white' : 'text-slate-950'
+          }`}
+        >
           {product.name[lang]}
         </h3>
-        <p className="text-xs text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">
+        <p
+          className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
+            isDark ? 'text-slate-400' : 'text-slate-500'
+          }`}
+        >
           {product.tagline[lang]}
         </p>
 
-        {/* Interactive Clickable Color Swatches right on the card */}
-        {product.colors?.length > 0 && (
+        {/* Color Swatches */}
+        {themeConfig.showSwatches && product.colors?.length > 0 && (
           <div className="flex items-center gap-2 mt-3">
             {product.colors.map((c) => {
               const active = selectedColor?.id === c.id;
@@ -148,9 +279,7 @@ export default function ProductCard({ product }) {
                     setSelectedColor(c);
                   }}
                   className={`w-4.5 h-4.5 rounded-full border-2 transition-all cursor-pointer ${
-                    active
-                      ? 'border-[#FF5416] scale-115 ring-2 ring-[#FF5416]/25'
-                      : 'border-slate-200 hover:scale-110'
+                    active ? 'border-brand scale-115' : 'border-slate-300 hover:scale-110'
                   }`}
                   style={{ backgroundColor: c.hex }}
                   aria-label={c.name[lang]}
@@ -165,41 +294,75 @@ export default function ProductCard({ product }) {
           </div>
         )}
 
-        {/* Bottom Price + Interactive Add CTA */}
-        <div className="mt-auto pt-4 border-t border-slate-100 flex items-end justify-between gap-2.5">
-          <div>
-            <p className="text-lg font-extrabold text-slate-950">
-              {formatCurrency(product.price, lang)}
-            </p>
-            {product.originalPrice > product.price && (
-              <p className="text-xs text-slate-400 line-through">
-                {formatCurrency(product.originalPrice, lang)}
+        {/* Editorial Style: Full-width sleek bottom button */}
+        {isEditorial ? (
+          <div className="mt-auto pt-4 space-y-3">
+            <div className="flex items-baseline justify-between">
+              <p className="text-lg font-extrabold text-slate-950">
+                {formatCurrency(product.price, lang)}
               </p>
-            )}
+              {product.originalPrice > product.price && (
+                <p className="text-xs text-slate-400 line-through">
+                  {formatCurrency(product.originalPrice, lang)}
+                </p>
+              )}
+            </div>
+            <button
+              onClick={handleQuickAdd}
+              disabled={product.stock === 0}
+              className={`w-full py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all cursor-pointer active:scale-98 disabled:opacity-40 ${
+                justAdded
+                  ? 'bg-emerald-600 text-white'
+                  : 'bg-slate-950 hover:bg-brand text-white'
+              }`}
+            >
+              {justAdded ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+              <span>{justAdded ? t.catalog.added : t.catalog.addToCart}</span>
+            </button>
           </div>
-
-          <button
-            onClick={handleQuickAdd}
-            disabled={product.stock === 0}
-            className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-extrabold transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${
-              justAdded
-                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
-                : 'bg-[#FF5416] text-white sm:bg-[#FFF2EC] sm:text-[#FF5416] border border-[#FF5416] sm:border-orange-200/80 group-hover:bg-[#FF5416] group-hover:text-white group-hover:border-[#FF5416] group-hover:shadow-md group-hover:shadow-orange-500/25'
+        ) : (
+          /* Modern & Dark Style: Split price + pill CTA */
+          <div
+            className={`mt-auto pt-4 border-t flex items-end justify-between gap-2.5 ${
+              isDark ? 'border-slate-800' : 'border-slate-100'
             }`}
           >
-            {justAdded ? (
-              <>
-                <Check className="w-3.5 h-3.5" />
-                <span>{t.catalog.added}</span>
-              </>
-            ) : (
-              <>
-                <ShoppingBag className="w-3.5 h-3.5" />
-                <span>{t.catalog.addToCart}</span>
-              </>
-            )}
-          </button>
-        </div>
+            <div>
+              <p className={`text-lg font-extrabold ${isDark ? 'text-white' : 'text-slate-950'}`}>
+                {formatCurrency(product.price, lang)}
+              </p>
+              {product.originalPrice > product.price && (
+                <p className="text-xs text-slate-400 line-through">
+                  {formatCurrency(product.originalPrice, lang)}
+                </p>
+              )}
+            </div>
+
+            <button
+              onClick={handleQuickAdd}
+              disabled={product.stock === 0}
+              className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-extrabold transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${
+                justAdded
+                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
+                  : isDark
+                    ? 'bg-brand hover:bg-brand-dark text-white'
+                    : 'bg-brand text-white sm:bg-brand-soft sm:text-brand group-hover:bg-brand group-hover:text-white'
+              }`}
+            >
+              {justAdded ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>{t.catalog.added}</span>
+                </>
+              ) : (
+                <>
+                  <ShoppingBag className="w-3.5 h-3.5" />
+                  <span>{t.catalog.addToCart}</span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </article>
   );

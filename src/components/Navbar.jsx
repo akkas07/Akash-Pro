@@ -5,6 +5,7 @@ import {
   Globe,
   Menu,
   PackageSearch,
+  Palette,
   Search,
   ShoppingBag,
   Sparkles,
@@ -21,6 +22,7 @@ export default function Navbar() {
     toggleLang,
     activeView,
     switchView,
+    setIsCustomizerOpen,
     currentCustomer,
     setIsAuthModalOpen,
     cartCount,
@@ -58,7 +60,10 @@ export default function Navbar() {
             onClick={() => switchView('store')}
             className="flex items-center gap-2 shrink-0 group cursor-pointer text-left"
           >
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-[#FF5416] to-[#FF7844] flex items-center justify-center text-white shadow-md shadow-orange-500/25 group-hover:scale-105 transition-transform">
+            <div
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform"
+              style={{ backgroundColor: 'var(--brand-primary)' }}
+            >
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="flex items-baseline gap-1 min-w-0">
@@ -103,13 +108,13 @@ export default function Navbar() {
           {/* Right Controls: Store / Admin Segmented Switcher + Customer Login + Cart */}
           <div className="flex items-center gap-1.5 sm:gap-2">
             {/* Segmented Panel Switcher (Store Panel | Admin Panel) */}
-            <div className="hidden md:inline-flex items-center p-1 rounded-full bg-[#FFF4EE] border border-orange-200/70">
+            <div className="hidden md:inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200/80">
               <button
                 onClick={() => switchView('store')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
                   activeView === 'store'
-                    ? 'bg-[#FF5416] text-white shadow-xs'
-                    : 'text-slate-700 hover:text-[#FF5416]'
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'text-slate-700 hover:text-slate-950'
                 }`}
               >
                 <Store className="w-3.5 h-3.5" />
@@ -119,14 +124,24 @@ export default function Navbar() {
                 onClick={() => switchView('admin')}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold transition-all cursor-pointer ${
                   activeView === 'admin'
-                    ? 'bg-[#FF5416] text-white shadow-xs'
-                    : 'text-slate-700 hover:text-[#FF5416]'
+                    ? 'bg-brand text-white shadow-xs'
+                    : 'text-slate-700 hover:text-slate-950'
                 }`}
               >
                 <BarChart3 className="w-3.5 h-3.5" />
                 <span>{lang === 'bn' ? 'অ্যাডমিন' : 'Admin'}</span>
               </button>
             </div>
+
+            {/* Live Design Studio Button */}
+            <button
+              onClick={() => setIsCustomizerOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-xs font-extrabold bg-brand-soft border border-slate-200/80 text-brand hover:bg-brand hover:text-white transition-all cursor-pointer active:scale-95"
+              title={lang === 'bn' ? 'ডিজাইন ও কার্ড স্টাইল বদলান' : 'Customize Design & Cards'}
+            >
+              <Palette className="w-3.5 h-3.5" />
+              <span className="hidden xl:inline">{lang === 'bn' ? 'ডিজাইন' : 'Design'}</span>
+            </button>
 
             {/* Order Track quick button on xl */}
             <button
@@ -179,12 +194,12 @@ export default function Navbar() {
             {/* Cart Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-xs sm:text-sm font-bold shadow-md shadow-orange-500/25 transition-all cursor-pointer active:scale-95"
+              className="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer active:scale-95"
               aria-label={t.nav.cart}
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="hidden sm:inline">{t.nav.cart}</span>
-              <span className="min-w-5 h-5 px-1.5 rounded-full bg-white text-[#FF5416] text-xs font-extrabold flex items-center justify-center">
+              <span className="min-w-5 h-5 px-1.5 rounded-full bg-white text-brand text-xs font-extrabold flex items-center justify-center">
                 {cartCount}
               </span>
             </button>

@@ -1,5 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { ChevronLeft, ChevronRight, RotateCcw, SlidersHorizontal } from 'lucide-react';
+import {
+  ChevronLeft,
+  ChevronRight,
+  Palette,
+  RotateCcw,
+  SlidersHorizontal,
+} from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatCurrency } from '../data/translations';
 import ProductCard from './ProductCard';
@@ -18,6 +24,9 @@ export default function ProductGrid() {
   const {
     lang,
     t,
+    themeConfig,
+    updateTheme,
+    setIsCustomizerOpen,
     filteredProducts,
     selectedCategory,
     setSelectedCategory,
@@ -35,12 +44,10 @@ export default function ProductGrid() {
 
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / ITEMS_PER_PAGE));
 
-  // Reset to page 1 when filters/search/sort change
   useEffect(() => {
     setCurrentPage(1);
   }, [selectedCategory, maxPrice, onlyInStock, searchQuery, sortBy]);
 
-  // Clamp page if product count changes
   useEffect(() => {
     if (currentPage > totalPages) setCurrentPage(totalPages);
   }, [currentPage, totalPages]);
@@ -71,13 +78,27 @@ export default function ProductGrid() {
     document.getElementById('shop')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   };
 
+  const gridClass =
+    themeConfig.cardStyle === 'horizontal'
+      ? 'grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5'
+      : themeConfig.desktopCols === 3
+        ? 'grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6'
+        : 'grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6';
+
+  const quickCardModes = [
+    { id: 'modern', bn: 'মডার্ন', en: 'Modern' },
+    { id: 'editorial', bn: 'মিনিমাল', en: 'Minimal' },
+    { id: 'dark', bn: 'ডার্ক', en: 'Dark' },
+    { id: 'horizontal', bn: 'লিস্ট', en: 'List' },
+  ];
+
   return (
-    <section id="shop" className="py-12 sm:py-18 bg-[#FFF9F6]">
+    <section id="shop" className="py-12 sm:py-18" style={{ backgroundColor: 'var(--page-bg)' }}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Heading */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        {/* Heading + Quick Card Style Switcher */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
           <div>
-            <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-[#FF5416] bg-[#FFF2EC] border border-orange-200/70 px-3 py-1 rounded-full mb-2.5">
+            <span className="inline-block text-xs font-extrabold uppercase tracking-wider text-brand bg-brand-soft border border-slate-200/70 px-3 py-1 rounded-full mb-2.5">
               {t.brandName}
             </span>
             <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-950 tracking-tight">
@@ -85,12 +106,32 @@ export default function ProductGrid() {
             </h2>
             <p className="text-slate-500 mt-1.5 text-sm sm:text-base">{t.catalog.subtitle}</p>
           </div>
-          <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-slate-600">
-            <span className="px-3 py-1.5 rounded-full bg-white border border-orange-100 shadow-2xs">
-              {lang === 'bn'
-                ? `পেজ ${toBnDigits(currentPage, 'bn')} / ${toBnDigits(totalPages, 'bn')} • ${toBnDigits(startIndex, 'bn')}–${toBnDigits(endIndex, 'bn')} (মোট ${toBnDigits(filteredProducts.length, 'bn')}টি পণ্য)`
-                : `Page ${currentPage} of ${totalPages} • Showing ${startIndex}–${endIndex} of ${filteredProducts.length}`}
-            </span>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {/* Live Card Style Quick Switcher */}
+            <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+              {quickCardModes.map((m) => (
+                <button
+                  key={m.id}
+                  onClick={() => updateTheme({ cardStyle: m.id })}
+                  className={`px-3 py-1.5 rounded-full text-[11px] font-extrabold transition-all cursor-pointer ${
+                    themeConfig.cardStyle === m.id
+                      ? 'bg-brand text-white shadow-xs'
+                      : 'text-slate-600 hover:text-brand'
+                  }`}
+                >
+                  {lang === 'bn' ? m.bn : m.en}
+                </button>
+              ))}
+            </div>
+
+            <button
+              onClick={() => setIsCustomizerOpen(true)}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-slate-950 hover:bg-brand text-white text-xs font-extrabold transition-colors cursor-pointer"
+            >
+              <Palette className="w-3.5 h-3.5" />
+              <span>{lang === 'bn' ? 'ডিজাইন বদলান' : 'Customize'}</span>
+            </button>
           </div>
         </div>
 
@@ -104,8 +145,8 @@ export default function ProductGrid() {
                 onClick={() => setSelectedCategory(key)}
                 className={`px-4.5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
                   active
-                    ? 'bg-[#FF5416] text-white shadow-md shadow-orange-500/25'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-[#FF5416]/50 hover:text-[#FF5416] hover:bg-[#FFF8F5]'
+                    ? 'bg-brand text-white shadow-md'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:border-brand hover:text-brand'
                 }`}
               >
                 {t.categories[key]}
@@ -115,12 +156,12 @@ export default function ProductGrid() {
         </div>
 
         {/* Filter Bar */}
-        <div className="bg-white border border-orange-100 rounded-2xl p-3.5 sm:p-4 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 shadow-xs">
+        <div className="bg-white border border-slate-200/80 rounded-2xl p-3.5 sm:p-4 mb-8 flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 shadow-xs">
           <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700 w-full sm:w-auto">
-              <SlidersHorizontal className="w-4 h-4 text-[#FF5416] shrink-0" />
+              <SlidersHorizontal className="w-4 h-4 text-brand shrink-0" />
               <span>{t.catalog.priceFilter}</span>
-              <span className="text-[#FF5416] font-extrabold min-w-[66px]">
+              <span className="text-brand font-extrabold min-w-[66px]">
                 {formatCurrency(maxPrice, lang)}
               </span>
               <input
@@ -130,7 +171,8 @@ export default function ProductGrid() {
                 step={500}
                 value={maxPrice}
                 onChange={(e) => setMaxPrice(Number(e.target.value))}
-                className="flex-1 sm:flex-none sm:w-36 accent-[#FF5416] cursor-pointer"
+                style={{ accentColor: 'var(--brand-primary)' }}
+                className="flex-1 sm:flex-none sm:w-36 cursor-pointer"
               />
             </div>
 
@@ -139,7 +181,8 @@ export default function ProductGrid() {
                 type="checkbox"
                 checked={onlyInStock}
                 onChange={(e) => setOnlyInStock(e.target.checked)}
-                className="w-4 h-4 rounded accent-[#FF5416] cursor-pointer"
+                style={{ accentColor: 'var(--brand-primary)' }}
+                className="w-4 h-4 rounded cursor-pointer"
               />
               <span>{t.catalog.onlyInStock}</span>
             </label>
@@ -147,7 +190,7 @@ export default function ProductGrid() {
             {hasActiveFilters && (
               <button
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#FF5416] hover:underline cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{t.catalog.clearFilters}</span>
@@ -155,13 +198,16 @@ export default function ProductGrid() {
             )}
           </div>
 
-          {/* Sort dropdown */}
-          <div className="flex items-center gap-2 text-xs font-semibold text-slate-600">
-            <span>{t.catalog.sortLabel}</span>
+          <div className="flex flex-wrap items-center justify-between sm:justify-end gap-3 text-xs font-semibold text-slate-600">
+            <span className="text-slate-500">
+              {lang === 'bn'
+                ? `পেজ ${toBnDigits(currentPage, 'bn')}/${toBnDigits(totalPages, 'bn')} • মোট ${toBnDigits(filteredProducts.length, 'bn')}টি`
+                : `Page ${currentPage}/${totalPages} • ${filteredProducts.length} items`}
+            </span>
             <select
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value)}
-              className="bg-[#FFF9F6] border border-orange-200/70 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-[#FF5416] cursor-pointer"
+              className="bg-brand-soft border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none cursor-pointer"
             >
               <option value="featured">{t.catalog.sortFeatured}</option>
               <option value="price-asc">{t.catalog.sortPriceAsc}</option>
@@ -171,29 +217,29 @@ export default function ProductGrid() {
           </div>
         </div>
 
-        {/* Products Grid (12 cards per page) */}
+        {/* Products Grid */}
         {paginatedProducts.length === 0 ? (
-          <div className="bg-white border border-orange-100 rounded-3xl py-16 px-6 text-center">
+          <div className="bg-white border border-slate-200 rounded-3xl py-16 px-6 text-center">
             <p className="text-lg font-bold text-slate-800">{t.catalog.noResults}</p>
             <p className="text-sm text-slate-500 mt-1">{t.catalog.noResultsSub}</p>
             <button
               onClick={resetFilters}
-              className="mt-5 px-5 py-2.5 rounded-full bg-[#FF5416] text-white text-sm font-bold hover:bg-[#E64308] cursor-pointer"
+              className="mt-5 px-5 py-2.5 rounded-full bg-brand text-white text-sm font-bold hover:bg-brand-dark cursor-pointer"
             >
               {t.catalog.clearFilters}
             </button>
           </div>
         ) : (
           <>
-            <div className="grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+            <div className={gridClass}>
               {paginatedProducts.map((product) => (
                 <ProductCard key={product.id} product={product} />
               ))}
             </div>
 
-            {/* Responsive 4-Page Pagination Bar */}
+            {/* Responsive Pagination Bar */}
             {totalPages > 1 && (
-              <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-orange-100 rounded-2xl p-4 shadow-xs">
+              <div className="mt-10 sm:mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 bg-white border border-slate-200/80 rounded-2xl p-4 shadow-xs">
                 <p className="text-xs sm:text-sm font-semibold text-slate-500">
                   {lang === 'bn'
                     ? `প্রতি পেজে ১২টি পণ্য • দেখানো হচ্ছে ${toBnDigits(startIndex, 'bn')}–${toBnDigits(endIndex, 'bn')} (মোট ${toBnDigits(filteredProducts.length, 'bn')}টি)`
@@ -204,7 +250,7 @@ export default function ProductGrid() {
                   <button
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#FF5416] hover:text-[#FF5416] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">{lang === 'bn' ? 'আগের পেজ' : 'Prev'}</span>
@@ -219,8 +265,8 @@ export default function ProductGrid() {
                         aria-current={active ? 'page' : undefined}
                         className={`w-10 h-10 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer active:scale-95 ${
                           active
-                            ? 'bg-[#FF5416] text-white shadow-md shadow-orange-500/30 scale-105'
-                            : 'bg-[#FFF9F6] border border-orange-100 text-slate-700 hover:border-[#FF5416] hover:text-[#FF5416]'
+                            ? 'bg-brand text-white shadow-md scale-105'
+                            : 'bg-brand-soft border border-slate-200/70 text-slate-700 hover:border-brand hover:text-brand'
                         }`}
                       >
                         {toBnDigits(page, lang)}
@@ -231,7 +277,7 @@ export default function ProductGrid() {
                   <button
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-[#FF5416] hover:text-[#FF5416] disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
                   >
                     <span className="hidden sm:inline">{lang === 'bn' ? 'পরের পেজ' : 'Next'}</span>
                     <ChevronRight className="w-4 h-4" />
