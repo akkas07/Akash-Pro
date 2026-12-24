@@ -42,8 +42,8 @@ export default function App() {
             <Hero />
             <TrustBar />
             <ProductGrid />
-            <EcosystemHubSection />
             <WhyUsSection />
+            <EcosystemHubSection />
           </>
         )}
       </main>
