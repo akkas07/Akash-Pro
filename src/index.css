@@ -1,13 +1,19 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-brand: var(--brand-primary);
+  --color-brand-dark: var(--brand-primary-dark);
+  --color-brand-soft: var(--brand-soft);
+}
+
 @layer base {
   :root {
     --font-sans: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif;
-    --brand-primary: #ff5416;
-    --brand-primary-dark: #e64308;
+    --brand-primary: #ef490d;
+    --brand-primary-dark: #d13805;
     --brand-soft: #fff2ec;
-    --brand-border: #fed7aa;
-    --brand-glow: rgba(255, 84, 22, 0.22);
+    --brand-border: #fdba74;
+    --brand-glow: rgba(239, 73, 13, 0.3);
     --page-bg: #fff9f6;
     --card-radius: 26px;
   }
@@ -23,15 +29,38 @@
     background-color: var(--page-bg);
     -webkit-tap-highlight-color: transparent;
   }
+
+  /* Tactile, responsive hover & press feedback across all interactive buttons & CTA links */
+  button:not(:disabled),
+  a[href="#shop"] {
+    transition:
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      color 0.2s ease,
+      filter 0.2s ease;
+  }
+
+  button:not(:disabled):hover,
+  a[href="#shop"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px -8px var(--brand-glow);
+  }
+
+  button:not(:disabled):active,
+  a[href="#shop"]:active {
+    transform: translateY(0) scale(0.96);
+  }
 }
 
-/* Dynamic Hero Background Variants driven by Theme Studio */
+/* Signature Flame-Orange Architectural Grid Hero (matches #EB460C / #EF490D theme) */
 .hero-coral-grid {
   background-color: var(--brand-primary);
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(160deg, var(--brand-primary-dark) 0%, var(--brand-primary) 58%, color-mix(in srgb, var(--brand-primary) 72%, white) 100%);
+    linear-gradient(to right, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.13) 1px, transparent 1px),
+    linear-gradient(155deg, var(--brand-primary-dark) 0%, var(--brand-primary) 54%, color-mix(in srgb, var(--brand-primary) 86%, #ff8a3d) 100%);
   background-size: 64px 64px, 64px 64px, 100% 100%;
 }
 
@@ -52,14 +81,24 @@
   background-size: 56px 56px, 56px 56px;
 }
 
-/* Brand accent utility helpers */
+/* Brand accent utility helpers (including all hover & group-hover states) */
 .bg-brand {
   background-color: var(--brand-primary) !important;
 }
+.bg-brand:hover,
 .hover\:bg-brand-dark:hover {
   background-color: var(--brand-primary-dark) !important;
 }
+.hover\:bg-brand:hover {
+  background-color: var(--brand-primary) !important;
+}
+.hover\:bg-brand-soft:hover {
+  background-color: var(--brand-soft) !important;
+}
 .text-brand {
+  color: var(--brand-primary) !important;
+}
+.hover\:text-brand:hover {
   color: var(--brand-primary) !important;
 }
 .bg-brand-soft {
@@ -67,6 +106,22 @@
 }
 .border-brand {
   border-color: var(--brand-primary) !important;
+}
+.hover\:border-brand:hover {
+  border-color: var(--brand-primary) !important;
+}
+.group:hover .group-hover\:bg-brand {
+  background-color: var(--brand-primary) !important;
+}
+.group:hover .group-hover\:text-brand {
+  color: var(--brand-primary) !important;
+}
+
+/* Brand button luminous glow on hover */
+button.bg-brand:not(:disabled):hover,
+a.bg-brand:hover {
+  background-color: var(--brand-primary-dark) !important;
+  box-shadow: 0 14px 28px -8px color-mix(in srgb, var(--brand-primary) 58%, transparent);
 }
 
 /* Interactive Velora/Akash card hover & click physics */

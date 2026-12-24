@@ -77,7 +77,7 @@ export default function StoreAuthenticShowcase() {
           {/* Gift Wrap & Reader Guarantee Strip */}
           <div className="rounded-3xl p-6 sm:p-8 bg-slate-950 text-white grid md:grid-cols-3 gap-6 items-center">
             <div className="md:col-span-2 space-y-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-extrabold">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-500/20 text-orange-300 text-xs font-extrabold">
                 <Gift className="w-3.5 h-3.5" />
                 {lang === 'bn' ? 'প্রিয়জনকে বই উপহার দিন' : 'GIFT BOOKS WITH LOVE'}
               </span>
@@ -94,7 +94,7 @@ export default function StoreAuthenticShowcase() {
             </div>
             <div className="space-y-2.5 text-xs">
               <div className="p-3 rounded-2xl bg-white/10 border border-white/10 flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-orange-400 shrink-0" />
                 <span>{lang === 'bn' ? '১০০% অরিজিনাল প্রকাশনী গ্যারান্টি' : '100% Original Publisher Editions'}</span>
               </div>
               <div className="p-3 rounded-2xl bg-white/10 border border-white/10 flex items-center gap-2.5">

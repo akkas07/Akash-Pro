@@ -207,7 +207,7 @@ export default function Hero() {
                         <img
                           src={item.image}
                           alt={item.name[lang]}
-                          className="w-7 h-7 rounded-lg object-cover object-top shrink-0"
+                          className={`${item.bookMeta ? 'w-6 h-8 rounded-md object-cover' : 'w-7 h-7 rounded-lg object-cover object-top'} shrink-0 shadow-xs`}
                         />
                         <div className="leading-tight">
                           <p className="text-[11px] font-extrabold max-w-[110px] truncate">
@@ -330,7 +330,11 @@ export default function Hero() {
                   <img
                     src={featured.image}
                     alt={featured.name[lang]}
-                    className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top bg-brand-soft shrink-0 group-hover:scale-105 transition-transform"
+                    className={`${
+                      featured.bookMeta
+                        ? 'w-14 h-20 sm:w-16 sm:h-24 rounded-lg object-cover shadow-md ring-1 ring-black/10'
+                        : 'w-16 h-16 sm:w-20 sm:h-20 rounded-xl object-cover object-top bg-brand-soft'
+                    } shrink-0 group-hover:scale-105 transition-transform`}
                   />
                   <div className="min-w-0 flex-1">
                     <span className="inline-block text-[10px] font-extrabold uppercase tracking-wider text-brand bg-brand-soft px-2.5 py-0.5 rounded-full">

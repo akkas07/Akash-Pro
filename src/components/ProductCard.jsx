@@ -283,7 +283,7 @@ export default function ProductCard({ product }) {
         </h3>
         {isBook ? (
           <div className="mt-1 space-y-0.5">
-            <p className={`text-xs font-bold truncate ${isDark ? 'text-emerald-300' : 'text-emerald-800'}`}>
+            <p className={`text-xs font-bold truncate ${isDark ? 'text-orange-300' : 'text-brand'}`}>
               {lang === 'bn' ? product.bookMeta.authorBn : product.bookMeta.authorEn}
             </p>
             <p className={`text-[11px] truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>

@@ -171,10 +171,10 @@ export const NICHE_CONFIG = {
       rights: { bn: '© ২০২৭ আকাশ বুক শপ। সর্বস্বত্ব সংরক্ষিত।', en: '© 2027 Akash Book Shop. All rights reserved.' },
     },
     fallbackImages: {
-      islamic: './images/books/islamic-4.jpg',
-      novel: './images/books/novel-1.jpg',
-      story: './images/books/book-open-1.jpg',
-      'self-help': './images/books/book-desk-1.jpg',
+      islamic: './images/books/covers/book-01.jpg',
+      novel: './images/books/covers/book-15.jpg',
+      story: './images/books/covers/book-29.jpg',
+      'self-help': './images/books/covers/book-41.jpg',
     },
     categories: [
       { id: 'all', bn: 'সব বই (৫০)', en: 'All Books (50)' },
@@ -306,12 +306,18 @@ const BOOK_COVER_PALETTES = {
   ],
 };
 
-const BOOK_PHOTO_POOLS = {
-  islamic: ['./images/books/islamic-4.jpg', './images/books/islamic-1.jpg', './images/books/islamic-2.jpg', './images/books/islamic-3.jpg'],
-  novel: ['./images/books/novel-1.jpg', './images/books/book-stack-1.jpg', './images/books/novel-4.jpg', './images/books/novel-3.jpg'],
-  story: ['./images/books/book-open-1.jpg', './images/books/story-1.jpg', './images/books/story-2.jpg', './images/books/story-3.jpg'],
-  'self-help': ['./images/books/book-desk-1.jpg', './images/books/book-shelf-1.jpg', './images/books/selfhelp-1.jpg', './images/books/novel-2.jpg'],
-};
+const BOOK_COVER_FILES = [
+  'book-01.jpg', 'book-02.jpg', 'book-03.png', 'book-04.jpg', 'book-05.jpg',
+  'book-06.jpg', 'book-07.jpg', 'book-08.png', 'book-09.png', 'book-10.jpg',
+  'book-11.jpg', 'book-12.jpg', 'book-13.png', 'book-14.png', 'book-15.jpg',
+  'book-16.jpg', 'book-17.jpg', 'book-18.png', 'book-19.jpg', 'book-20.jpg',
+  'book-21.jpg', 'book-22.jpg', 'book-23.jpg', 'book-24.jpg', 'book-25.png',
+  'book-26.jpg', 'book-27.jpg', 'book-28.jpg', 'book-29.jpg', 'book-30.jpg',
+  'book-31.jpg', 'book-32.jpg', 'book-33.jpg', 'book-34.jpg', 'book-35.jpg',
+  'book-36.jpg', 'book-37.jpg', 'book-38.jpg', 'book-39.jpg', 'book-40.jpg',
+  'book-41.jpg', 'book-42.jpg', 'book-43.jpg', 'book-44.jpg', 'book-45.jpg',
+  'book-46.jpg', 'book-47.jpg', 'book-48.jpg', 'book-49.jpg', 'book-50.jpg',
+];
 
 // [cat, titleBn, titleEn, authorBn, authorEn, publisherBn, pages, price, originalPrice, badgeBn, badgeEn]
 const BOOK_RAW = [
@@ -376,9 +382,8 @@ const BOOK_RAW = [
 
 export const bookShopProducts = BOOK_RAW.map((item, idx) => {
   const [category, nameBn, nameEn, authorBn, authorEn, publisherBn, pages, price, originalPrice, badgeBn, badgeEn] = item;
-  const photos = BOOK_PHOTO_POOLS[category];
   const palettes = BOOK_COVER_PALETTES[category];
-  const photo = photos[idx % photos.length];
+  const photo = `./images/books/covers/${BOOK_COVER_FILES[idx]}`;
   const coverPalette = palettes[idx % palettes.length];
   const rating = Number((4.7 + ((idx * 7) % 4) * 0.08).toFixed(1));
   const reviewCount = 64 + ((idx * 37) % 280);

@@ -15,16 +15,16 @@ const STORAGE_KEYS = {
   cart: 'akash_gh_2027_cart',
   wishlist: 'akash_gh_2027_wishlist',
   orders: 'akash_gh_2027_orders_v2',
-  productsByTenant: 'akash_gh_2027_products_by_tenant_v3',
+  productsByTenant: 'akash_gh_2027_products_by_tenant_v4',
   customers: 'akash_gh_2027_customers_v1',
   currentCustomerId: 'akash_gh_2027_current_customer_v1',
   adminAuth: 'akash_gh_2027_admin_auth_v1',
   settings: 'akash_gh_2027_settings_v1',
-  theme: 'akash_gh_2027_theme_v1',
+  theme: 'akash_gh_2027_theme_v2',
   promos: 'akash_gh_2027_promos_v1',
   announcement: 'akash_gh_2027_announcement_v1',
   tickets: 'akash_gh_2027_tickets_v1',
-  tenants: 'akash_gh_2027_tenants_v2',
+  tenants: 'akash_gh_2027_tenants_v3',
   activeTenantId: 'akash_gh_2027_active_tenant_v2',
 };
 
@@ -166,7 +166,7 @@ const INITIAL_TENANTS = [
     planPrice: 5999,
     maxProducts: 500,
     gateway: 'SHURJOPAY',
-    themePresetId: 'emerald',
+    themePresetId: 'coral',
     invoiceNo: 'INV-202612-BOOK50',
     trxId: 'SAAS-20261224-BOOK50',
     createdAt: '2026-12-24T08:00:00Z',
@@ -257,9 +257,9 @@ const INITIAL_TICKETS = [
 export const THEME_PRESETS = [
   {
     id: 'coral',
-    name: { bn: 'আকাশ কোরাল', en: 'Akash Coral' },
-    primary: '#FF5416',
-    dark: '#E64308',
+    name: { bn: 'আকাশ ফ্লেম অরেঞ্জ', en: 'Akash Flame Orange' },
+    primary: '#EF490D',
+    dark: '#D13805',
     soft: '#FFF2EC',
     pageBg: '#FFF9F6',
   },
@@ -307,8 +307,8 @@ export const THEME_PRESETS = [
 
 export const DEFAULT_THEME = {
   presetId: 'coral',
-  primaryColor: '#FF5416',
-  darkColor: '#E64308',
+  primaryColor: '#EF490D',
+  darkColor: '#D13805',
   softColor: '#FFF2EC',
   pageBg: '#FFF9F6',
   heroStyle: 'gradient', // 'gradient' | 'dark' | 'minimal'

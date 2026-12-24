@@ -132,7 +132,11 @@ export default function CartDrawer() {
                 <img
                   src={item.image}
                   alt={item.name[lang]}
-                  className="w-20 h-20 rounded-xl object-cover bg-white border border-orange-100 shrink-0"
+                  className={`${
+                    item.image?.includes('/books/covers/')
+                      ? 'w-14 h-20 rounded-lg object-cover'
+                      : 'w-20 h-20 rounded-xl object-cover'
+                  } bg-white border border-orange-100 shrink-0`}
                 />
                 <div className="flex-1 min-w-0">
                   <div className="flex items-start justify-between gap-2">

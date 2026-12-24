@@ -150,7 +150,7 @@ export default function ProductGrid() {
                 className={`px-4.5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
                   active
                     ? 'bg-brand text-white shadow-md'
-                    : 'bg-white border border-slate-200 text-slate-700 hover:border-brand hover:text-brand'
+                    : 'bg-white border border-slate-200 text-slate-700 hover:bg-brand hover:border-brand hover:text-white'
                 }`}
               >
                 {cat[lang]}
@@ -254,7 +254,7 @@ export default function ProductGrid() {
                   <button
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-brand hover:border-brand hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">{lang === 'bn' ? 'আগের পেজ' : 'Prev'}</span>
@@ -270,7 +270,7 @@ export default function ProductGrid() {
                         className={`w-10 h-10 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer active:scale-95 ${
                           active
                             ? 'bg-brand text-white shadow-md scale-105'
-                            : 'bg-brand-soft border border-slate-200/70 text-slate-700 hover:border-brand hover:text-brand'
+                            : 'bg-brand-soft border border-slate-200/70 text-slate-700 hover:bg-brand hover:border-brand hover:text-white'
                         }`}
                       >
                         {toBnDigits(page, lang)}
@@ -281,7 +281,7 @@ export default function ProductGrid() {
                   <button
                     onClick={() => goToPage(currentPage + 1)}
                     disabled={currentPage === totalPages}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-brand hover:border-brand hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
                   >
                     <span className="hidden sm:inline">{lang === 'bn' ? 'পরের পেজ' : 'Next'}</span>
                     <ChevronRight className="w-4 h-4" />
