@@ -1,0 +1,145 @@
+import React, { useState } from 'react';
+import { Mail, MapPin, Phone, Sparkles } from 'lucide-react';
+import { useStore } from '../context/StoreContext';
+
+export default function Footer() {
+  const { t, setSelectedCategory, openTrackerWithId, setIsDashboardOpen } = useStore();
+  const [email, setEmail] = useState('');
+  const [subscribed, setSubscribed] = useState(false);
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    setSubscribed(true);
+    setEmail('');
+  };
+
+  return (
+    <footer className="bg-white border-t border-orange-100 pt-14 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12 border-b border-slate-100">
+          {/* Brand Column */}
+          <div className="lg:col-span-4 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#FF5416] to-[#FF7844] flex items-center justify-center text-white shadow-sm">
+                <Sparkles className="w-5 h-5" />
+              </div>
+              <span className="text-xl font-extrabold text-slate-950">
+                {t.brandName}{' '}
+                <span className="text-xs font-extrabold px-1.5 py-0.5 rounded bg-[#FFF2EC] text-[#FF5416]">
+                  {t.brandTag}
+                </span>
+              </span>
+            </div>
+            <p className="text-sm text-slate-600 leading-relaxed">{t.footer.about}</p>
+            <div className="space-y-2 text-xs text-slate-500">
+              <p className="flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-[#FF5416] shrink-0" />
+                {t.footer.address}
+              </p>
+              <p className="flex items-center gap-2">
+                <Phone className="w-4 h-4 text-[#FF5416] shrink-0" />
+                {t.footer.phone}
+              </p>
+              <p className="flex items-center gap-2">
+                <Mail className="w-4 h-4 text-[#FF5416] shrink-0" />
+                {t.footer.email}
+              </p>
+            </div>
+          </div>
+
+          {/* Categories */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-sm font-extrabold text-slate-900">{t.footer.quickLinks}</h4>
+            <ul className="space-y-2 text-sm text-slate-600">
+              {['wearables', 'smart-home', 'desk-tech', 'eco-wellness', 'everyday-carry'].map((cat) => (
+                <li key={cat}>
+                  <a
+                    href="#shop"
+                    onClick={() => setSelectedCategory(cat)}
+                    className="hover:text-[#FF5416] transition-colors"
+                  >
+                    {t.categories[cat]}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div className="lg:col-span-2 space-y-3">
+            <h4 className="text-sm font-extrabold text-slate-900">{t.footer.support}</h4>
+            <ul className="space-y-2 text-sm text-slate-600">
+              <li>
+                <button
+                  onClick={() => openTrackerWithId('')}
+                  className="hover:text-[#FF5416] transition-colors cursor-pointer"
+                >
+                  {t.nav.trackOrder}
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setIsDashboardOpen(true)}
+                  className="hover:text-[#FF5416] transition-colors cursor-pointer"
+                >
+                  {t.nav.merchantMode}
+                </button>
+              </li>
+              <li>
+                <a href="#why-us" className="hover:text-[#FF5416] transition-colors">
+                  {t.nav.whyUs}
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          {/* Newsletter */}
+          <div className="lg:col-span-4 space-y-3">
+            <h4 className="text-sm font-extrabold text-slate-900">{t.footer.newsletterTitle}</h4>
+            <p className="text-sm text-slate-600">{t.footer.newsletterDesc}</p>
+            {subscribed ? (
+              <div className="px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+                {t.footer.subscribed}
+              </div>
+            ) : (
+              <form onSubmit={handleSubscribe} className="flex gap-2">
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder={t.footer.newsletterPlaceholder}
+                  className="flex-1 px-4 py-2.5 text-sm bg-[#FFF9F6] border border-orange-200/80 rounded-full focus:outline-none focus:border-[#FF5416]"
+                />
+                <button
+                  type="submit"
+                  className="px-5 py-2.5 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-sm font-bold transition-colors cursor-pointer"
+                >
+                  {t.footer.subscribe}
+                </button>
+              </form>
+            )}
+
+            {/* Payment & Courier Badges */}
+            <div className="flex flex-wrap items-center gap-2 pt-3">
+              {['bKash', 'Nagad', 'Pathao', 'Steadfast', 'Safe COD'].map((badge) => (
+                <span
+                  key={badge}
+                  className="px-2.5 py-1 rounded-md bg-[#FFF6F2] border border-orange-100 text-[11px] font-bold text-slate-700"
+                >
+                  {badge}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+          <p>{t.footer.rights}</p>
+          <p>Akash Commerce • React + Vite + Tailwind CSS</p>
+        </div>
+      </div>
+    </footer>
+  );
+}
