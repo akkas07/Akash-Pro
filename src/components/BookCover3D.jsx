@@ -25,7 +25,7 @@ export default function BookCover3D({ product, lang = 'bn', size = 'card' }) {
       {/* Realistic 3D Standing Original Book Cover */}
       <div
         className={`relative aspect-[260/372] transition-transform duration-500 ease-out group-hover:-translate-y-1.5 group-hover:scale-[1.04] ${
-          isLarge ? 'h-[90%] max-h-[330px]' : 'h-[86%] max-h-[255px]'
+          isLarge ? 'h-[88%] max-h-[320px]' : 'h-[84%] sm:h-[86%] max-h-[255px]'
         }`}
         style={{
           filter: 'drop-shadow(10px 16px 18px rgba(15, 23, 42, 0.28))',

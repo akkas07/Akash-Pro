@@ -76,9 +76,9 @@ export default function App() {
 
       {/* Toast Notification */}
       {toast && (
-        <div className="pointer-events-none fixed bottom-6 left-6 z-[60] max-w-sm px-5 py-3 rounded-full bg-slate-950 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-orange-500/30 flex items-center gap-2 animate-fade-in-up">
-          <CheckCircle2 className="w-4 h-4 text-[#FF5416] shrink-0" />
-          <span>{toast.message}</span>
+        <div className="pointer-events-none fixed bottom-20 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-auto z-[60] sm:max-w-sm px-4 sm:px-5 py-3 rounded-2xl sm:rounded-full bg-slate-950 text-white text-xs sm:text-sm font-semibold shadow-2xl border border-orange-500/30 flex items-center gap-2 animate-fade-in-up">
+          <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />
+          <span className="truncate">{toast.message}</span>
         </div>
       )}
     </div>

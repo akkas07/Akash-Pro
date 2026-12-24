@@ -55,14 +55,14 @@ export default function StoreAuthenticShowcase() {
               </button>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-4">
               {FEATURED_AUTHORS.map((author) => (
                 <button
                   key={author.name}
                   onClick={() => filterByQuery(author.query)}
-                  className="velora-card p-4 rounded-2xl bg-slate-50 hover:bg-brand-soft border border-slate-200/80 hover:border-brand text-left flex items-center gap-3 cursor-pointer transition-all"
+                  className="velora-card p-3 sm:p-4 rounded-2xl bg-slate-50 hover:bg-brand-soft border border-slate-200/80 hover:border-brand text-left flex items-center gap-2.5 sm:gap-3 cursor-pointer transition-all"
                 >
-                  <div className="w-10 h-10 rounded-full bg-brand text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                  <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-brand text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">
                     {author.name.charAt(0)}
                   </div>
                   <div className="min-w-0">
@@ -127,24 +127,24 @@ export default function StoreAuthenticShowcase() {
             </div>
 
             <div className="overflow-x-auto bg-white rounded-2xl border border-slate-200/80">
-              <table className="w-full text-xs sm:text-sm text-left">
+              <table className="w-full min-w-[380px] text-xs sm:text-sm text-left">
                 <thead className="bg-slate-100/80 text-[11px] uppercase text-slate-500">
                   <tr>
-                    <th className="px-4 py-3 font-extrabold">{lang === 'bn' ? 'সাইজ' : 'Size'}</th>
-                    <th className="px-4 py-3 font-extrabold">{lang === 'bn' ? 'বডি / চেস্ট' : 'Chest'}</th>
-                    <th className="px-4 py-3 font-extrabold">{lang === 'bn' ? 'লম্বা' : 'Length'}</th>
-                    <th className="px-4 py-3 font-extrabold">{lang === 'bn' ? 'কোমর' : 'Waist'}</th>
-                    <th className="px-4 py-3 font-extrabold">{lang === 'bn' ? 'ফিট' : 'Fit'}</th>
+                    <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 font-extrabold">{lang === 'bn' ? 'সাইজ' : 'Size'}</th>
+                    <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 font-extrabold">{lang === 'bn' ? 'বডি / চেস্ট' : 'Chest'}</th>
+                    <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 font-extrabold">{lang === 'bn' ? 'লম্বা' : 'Length'}</th>
+                    <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 font-extrabold">{lang === 'bn' ? 'কোমর' : 'Waist'}</th>
+                    <th className="px-2.5 sm:px-4 py-2.5 sm:py-3 font-extrabold">{lang === 'bn' ? 'ফিট' : 'Fit'}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {FASHION_SIZES.map((row) => (
                     <tr key={row.size} className="hover:bg-brand-soft/40">
-                      <td className="px-4 py-2.5 font-extrabold text-brand">{row.size}</td>
-                      <td className="px-4 py-2.5 font-semibold text-slate-800">{row.chest}</td>
-                      <td className="px-4 py-2.5 text-slate-600">{row.length}</td>
-                      <td className="px-4 py-2.5 text-slate-600">{row.waist}</td>
-                      <td className="px-4 py-2.5 text-slate-500">{row.fit}</td>
+                      <td className="px-2.5 sm:px-4 py-2.5 font-extrabold text-brand whitespace-nowrap">{row.size}</td>
+                      <td className="px-2.5 sm:px-4 py-2.5 font-semibold text-slate-800 whitespace-nowrap">{row.chest}</td>
+                      <td className="px-2.5 sm:px-4 py-2.5 text-slate-600 whitespace-nowrap">{row.length}</td>
+                      <td className="px-2.5 sm:px-4 py-2.5 text-slate-600 whitespace-nowrap">{row.waist}</td>
+                      <td className="px-2.5 sm:px-4 py-2.5 text-slate-500 whitespace-nowrap">{row.fit}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -51,12 +51,12 @@ export default function CustomerAuthModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
       onClick={() => setIsAuthModalOpen(false)}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-orange-100 animate-fade-in-up"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-orange-100 animate-fade-in-up"
       >
         {/* Top Coral Banner */}
         <div className="hero-coral-grid px-6 py-5 text-white relative">
@@ -204,7 +204,7 @@ export default function CustomerAuthModal() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
                     {lang === 'bn' ? 'মোবাইল *' : 'Phone *'}

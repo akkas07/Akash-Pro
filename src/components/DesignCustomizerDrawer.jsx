@@ -72,11 +72,11 @@ export default function DesignCustomizerDrawer() {
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col"
+        className="w-full max-w-md bg-white h-[100dvh] shadow-2xl flex flex-col"
       >
         {/* Header */}
         <div
-          className="px-6 py-5 text-white flex items-center justify-between"
+          className="px-4 sm:px-6 py-4 sm:py-5 text-white flex items-center justify-between gap-2"
           style={{ backgroundColor: 'var(--brand-primary)' }}
         >
           <div className="flex items-center gap-2.5">
@@ -101,7 +101,7 @@ export default function DesignCustomizerDrawer() {
         </div>
 
         {/* Controls */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
           {/* 1. Color Theme Presets */}
           <div className="space-y-3">
             <p className="text-xs font-extrabold uppercase tracking-wider text-slate-500">

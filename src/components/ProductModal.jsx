@@ -56,25 +56,25 @@ export default function ProductModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
       onClick={() => setActiveProduct(null)}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl max-w-4xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-orange-100 animate-fade-in-up"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-4xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-orange-100 animate-fade-in-up"
       >
         <div className="grid md:grid-cols-2">
           {/* Image Column */}
-          <div className="relative bg-brand-soft p-6 flex items-center justify-center min-h-[340px]">
+          <div className="relative bg-brand-soft p-4 sm:p-6 flex items-center justify-center min-h-[250px] sm:min-h-[340px]">
             {isBook ? (
-              <div className="w-full h-[360px] rounded-2xl overflow-hidden">
+              <div className="w-full h-[250px] sm:h-[360px] rounded-2xl overflow-hidden">
                 <BookCover3D product={activeProduct} lang={lang} size="modal" />
               </div>
             ) : (
               <img
                 src={activeProduct.image}
                 alt={activeProduct.name[lang]}
-                className={`w-full max-h-[440px] ${isFashion ? 'object-cover object-top' : 'object-contain'} rounded-2xl`}
+                className={`w-full max-h-[280px] sm:max-h-[440px] ${isFashion ? 'object-cover object-top' : 'object-contain'} rounded-2xl`}
               />
             )}
             {activeProduct.badge && (
@@ -223,8 +223,8 @@ export default function ProductModal() {
             )}
 
             {/* Quantity & CTA Buttons */}
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <div className="inline-flex items-center border border-slate-200 rounded-full bg-slate-50">
+            <div className="mt-6 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3">
+              <div className="inline-flex items-center justify-between sm:justify-start border border-slate-200 rounded-full bg-slate-50 w-fit">
                 <button
                   onClick={() => setQty((q) => Math.max(1, q - 1))}
                   className="p-2.5 text-slate-600 hover:text-slate-950 cursor-pointer"

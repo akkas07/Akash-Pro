@@ -426,7 +426,7 @@ export default function AdminPanelView() {
 
         {/* Plan Product Quota Strip */}
         <div className="bg-white rounded-2xl border border-slate-200/80 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-3 flex-1 min-w-[220px]">
+          <div className="flex items-center gap-3 flex-1 min-w-0 w-full sm:w-auto sm:min-w-[220px]">
             <span className="text-xs font-extrabold text-slate-800 whitespace-nowrap">
               {activePlanObj.name[lang]} ({products.length}/{productLimit >= 99999 ? '∞' : productLimit})
             </span>
@@ -450,7 +450,7 @@ export default function AdminPanelView() {
           {/* Grouped Collapsible Sidebar (Screenshot 4 style on desktop, clean pill strip on mobile/tablet) */}
           <aside className="lg:col-span-3 space-y-3">
             {/* Mobile / Tablet Quick Horizontal Tabs */}
-            <div className="flex lg:hidden gap-1.5 overflow-x-auto pb-1 bg-white p-2.5 rounded-2xl border border-slate-200/80">
+            <div className="flex lg:hidden gap-1.5 overflow-x-auto no-scrollbar pb-1 bg-white p-2.5 rounded-2xl border border-slate-200/80">
               {allFlatItems.map((item) => {
                 const Icon = item.icon;
                 const active = activeTab === item.id;
@@ -532,7 +532,7 @@ export default function AdminPanelView() {
           </aside>
 
           {/* Main Workspace Area */}
-          <div className="lg:col-span-9 bg-white rounded-3xl border border-slate-200/80 p-5 sm:p-7 shadow-xs space-y-6">
+          <div className="lg:col-span-9 min-w-0 bg-white rounded-2xl sm:rounded-3xl border border-slate-200/80 p-4 sm:p-7 shadow-xs space-y-6">
             {/* ==================== TAB: EXECUTIVE ANALYTICS ==================== */}
             {activeTab === 'analytics' && (
               <StoreAnalyticsView onJumpTab={(tabId) => setActiveTab(tabId)} />

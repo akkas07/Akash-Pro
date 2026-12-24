@@ -69,14 +69,14 @@ export default function WhyUsSection() {
         {/* Interactive Console Showcase Card (inspired directly by reference image 2) */}
         <div className="bg-white rounded-[28px] border border-orange-100/90 shadow-[0_24px_64px_-18px_rgba(255,84,22,0.18)] overflow-hidden">
           {/* Top Window Bar */}
-          <div className="px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3 bg-white">
-            <div className="flex items-center gap-3">
-              <div className="flex items-center gap-1.5">
+          <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 bg-white">
+            <div className="flex items-center gap-2 sm:gap-3 min-w-0">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
               </div>
-              <span className="text-xs font-mono text-slate-500 bg-slate-50 border border-slate-200/80 px-3 py-1 rounded-full">
+              <span className="text-[11px] sm:text-xs font-mono text-slate-500 bg-slate-50 border border-slate-200/80 px-2.5 sm:px-3 py-1 rounded-full truncate max-w-[190px] sm:max-w-none">
                 console.akash.shop/checkout
               </span>
             </div>
@@ -95,7 +95,7 @@ export default function WhyUsSection() {
           <div className="grid lg:grid-cols-12">
             {/* Left Sidebar (Horizontal pill bar on mobile/tablet, vertical sidebar on desktop) */}
             <aside className="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-100 p-3 sm:p-4 flex flex-col justify-between bg-[#FCFCFD]">
-              <div className="flex lg:flex-col gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+              <div className="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                 {sideItems.map((item) => {
                   const Icon = item.icon;
                   const active = activeNav === item.id;
@@ -286,19 +286,19 @@ export default function WhyUsSection() {
         </div>
 
         {/* Action Pills */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-9 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3">
           <button
             onClick={() => setIsDashboardOpen(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#FF5416] hover:bg-[#E64308] text-white text-sm font-bold shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-bold shadow-lg shadow-orange-500/25 hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
           >
             <BarChart3 className="w-4 h-4" />
             <span>{t.nav.merchantMode}</span>
           </button>
           <button
             onClick={() => setIsAiOpen(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-[#FFF2EC] border border-orange-200 text-slate-900 hover:text-[#FF5416] text-sm font-bold hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-white hover:bg-brand-soft border border-orange-200 text-slate-900 hover:text-brand text-sm font-bold hover:-translate-y-0.5 active:scale-95 transition-all cursor-pointer"
           >
-            <Bot className="w-4 h-4 text-[#FF5416]" />
+            <Bot className="w-4 h-4 text-brand" />
             <span>{t.hero.ctaSecondary}</span>
           </button>
         </div>

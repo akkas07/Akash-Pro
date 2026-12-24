@@ -82,10 +82,10 @@ export default function ProductGrid() {
 
   const gridClass =
     themeConfig.cardStyle === 'horizontal'
-      ? 'grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5'
+      ? 'grid grid-cols-1 lg:grid-cols-2 gap-3.5 sm:gap-5'
       : themeConfig.desktopCols === 3
-        ? 'grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6'
-        : 'grid grid-cols-1 min-[540px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6';
+        ? 'grid grid-cols-2 md:grid-cols-3 gap-2.5 sm:gap-5 lg:gap-6'
+        : 'grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-5 lg:gap-6';
 
   const quickCardModes = [
     { id: 'modern', bn: 'মডার্ন', en: 'Modern' },
@@ -111,9 +111,9 @@ export default function ProductGrid() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
             {/* Live Card Style Quick Switcher */}
-            <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs">
+            <div className="inline-flex items-center p-1 rounded-full bg-white border border-slate-200 shadow-2xs max-w-full overflow-x-auto no-scrollbar">
               {quickCardModes.map((m) => (
                 <button
                   key={m.id}
@@ -140,14 +140,14 @@ export default function ProductGrid() {
         </div>
 
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-3 mb-5">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2.5 mb-4 sm:mb-5">
           {activeCategories.map((cat) => {
             const active = selectedCategory === cat.id;
             return (
               <button
                 key={cat.id}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-4.5 py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap transition-all cursor-pointer active:scale-95 ${
+                className={`px-3.5 sm:px-4.5 py-2 sm:py-2.5 rounded-full text-xs sm:text-sm font-bold whitespace-nowrap shrink-0 transition-all cursor-pointer active:scale-95 ${
                   active
                     ? 'bg-brand text-white shadow-md'
                     : 'bg-white border border-slate-200 text-slate-700 hover:bg-brand hover:border-brand hover:text-white'
@@ -250,11 +250,11 @@ export default function ProductGrid() {
                     : `12 products per page • Showing ${startIndex}–${endIndex} of ${filteredProducts.length} items`}
                 </p>
 
-                <nav aria-label="Pagination" className="flex items-center gap-1.5 sm:gap-2">
+                <nav aria-label="Pagination" className="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
                   <button
                     onClick={() => goToPage(currentPage - 1)}
                     disabled={currentPage === 1}
-                    className="inline-flex items-center gap-1 px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-brand hover:border-brand hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
+                    className="inline-flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-700 hover:bg-brand hover:border-brand hover:text-white disabled:opacity-40 disabled:cursor-not-allowed transition-all cursor-pointer active:scale-95"
                   >
                     <ChevronLeft className="w-4 h-4" />
                     <span className="hidden sm:inline">{lang === 'bn' ? 'আগের পেজ' : 'Prev'}</span>
@@ -267,7 +267,7 @@ export default function ProductGrid() {
                         key={page}
                         onClick={() => goToPage(page)}
                         aria-current={active ? 'page' : undefined}
-                        className={`w-10 h-10 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer active:scale-95 ${
+                        className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full text-xs sm:text-sm font-extrabold transition-all cursor-pointer active:scale-95 ${
                           active
                             ? 'bg-brand text-white shadow-md scale-105'
                             : 'bg-brand-soft border border-slate-200/70 text-slate-700 hover:bg-brand hover:border-brand hover:text-white'

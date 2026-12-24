@@ -38,14 +38,14 @@ export default function OrderTrackerModal() {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-2.5 sm:p-4 overflow-y-auto"
       onClick={() => setIsTrackerOpen(false)}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-orange-100 animate-fade-in-up"
+        className="bg-white rounded-2xl sm:rounded-3xl max-w-2xl w-full max-h-[92dvh] overflow-y-auto shadow-2xl border border-orange-100 animate-fade-in-up"
       >
-        <div className="px-6 py-5 border-b border-orange-100 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-orange-100 flex items-center justify-between gap-2">
           <div className="flex items-center gap-2.5">
             <PackageSearch className="w-5 h-5 text-[#FF5416]" />
             <div>
@@ -61,9 +61,9 @@ export default function OrderTrackerModal() {
           </button>
         </div>
 
-        <div className="p-6 space-y-6">
+        <div className="p-4 sm:p-6 space-y-5 sm:space-y-6">
           {/* Search Bar */}
-          <form onSubmit={handleSearch} className="flex gap-2">
+          <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-2">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -93,7 +93,7 @@ export default function OrderTrackerModal() {
                     {activeOrder.customer.name} • {activeOrder.customer.address}
                   </p>
                 </div>
-                <div className="text-right">
+                <div className="text-left sm:text-right">
                   <p className="text-lg font-extrabold text-slate-950">
                     {formatCurrency(activeOrder.total, lang)}
                   </p>
@@ -198,22 +198,22 @@ export default function OrderTrackerModal() {
                       : 'border-slate-200 bg-white'
                   }`}
                 >
-                  <div className="flex items-center gap-3">
-                    <div className="w-9 h-9 rounded-xl bg-[#FFF2EC] flex items-center justify-center text-[#FF5416]">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-xl bg-brand-soft flex items-center justify-center text-brand shrink-0">
                       {order.statusIndex === 3 ? (
                         <Package className="w-4 h-4 text-emerald-600" />
                       ) : (
                         <Truck className="w-4 h-4" />
                       )}
                     </div>
-                    <div>
-                      <p className="text-sm font-extrabold font-mono text-slate-900">{order.id}</p>
-                      <p className="text-xs text-slate-500">
+                    <div className="min-w-0">
+                      <p className="text-xs sm:text-sm font-extrabold font-mono text-slate-900 truncate">{order.id}</p>
+                      <p className="text-[11px] sm:text-xs text-slate-500 truncate">
                         {order.customer.name} • {t.tracker.stages[order.statusIndex]}
                       </p>
                     </div>
                   </div>
-                  <span className="text-sm font-extrabold text-slate-900">
+                  <span className="text-xs sm:text-sm font-extrabold text-slate-900 shrink-0 ml-2">
                     {formatCurrency(order.total, lang)}
                   </span>
                 </button>

@@ -153,7 +153,7 @@ export default function ProductCard({ product }) {
       {/* Product Media Stage */}
       <div
         className={`relative ${isFashion ? 'aspect-[4/5]' : 'aspect-square'} overflow-hidden ${
-          isEditorial ? 'm-0' : 'm-2.5 mb-0 rounded-2xl'
+          isEditorial ? 'm-0' : 'm-1.5 sm:m-2.5 mb-0 rounded-xl sm:rounded-2xl'
         } ${isDark ? 'bg-slate-900' : 'bg-brand-soft'}`}
       >
         {isBook ? (
@@ -169,10 +169,10 @@ export default function ProductCard({ product }) {
 
         {/* Top Badges */}
         {themeConfig.showBadges && (
-          <div className="absolute top-3 left-3 flex flex-col gap-1.5">
+          <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1 sm:gap-1.5 max-w-[70%]">
             {product.badge && (
               <span
-                className={`px-2.5 py-1 rounded-full text-[11px] font-extrabold tracking-wide shadow-xs backdrop-blur-sm ${
+                className={`px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-extrabold tracking-wide shadow-xs backdrop-blur-sm truncate ${
                   isDark
                     ? 'bg-slate-950/85 text-white border border-white/15'
                     : 'bg-white/95 text-slate-900 border border-slate-200/70'
@@ -182,7 +182,7 @@ export default function ProductCard({ product }) {
               </span>
             )}
             {savePercent > 0 && (
-              <span className="px-2.5 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold w-fit shadow-sm">
+              <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-brand text-white text-[9px] sm:text-[11px] font-extrabold w-fit shadow-sm">
                 {t.catalog.saveBadge.replace('{percent}', savePercent)}
               </span>
             )}
@@ -190,20 +190,20 @@ export default function ProductCard({ product }) {
         )}
 
         {/* Wishlist & Quick View */}
-        <div className="absolute top-3 right-3 flex flex-col gap-2">
+        <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex flex-col gap-1.5 sm:gap-2">
           <button
             onClick={(e) => {
               e.stopPropagation();
               toggleWishlist(product.id);
             }}
-            className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center shadow-sm transition-all cursor-pointer active:scale-90 ${
+            className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full backdrop-blur-md flex items-center justify-center shadow-sm transition-all cursor-pointer active:scale-90 ${
               isWishlisted
                 ? 'bg-brand text-white'
                 : 'bg-white/95 text-slate-600 hover:bg-brand-soft hover:text-brand'
             }`}
             aria-label="Toggle wishlist"
           >
-            <Heart className={`w-4 h-4 ${isWishlisted ? 'fill-current' : ''}`} />
+            <Heart className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${isWishlisted ? 'fill-current' : ''}`} />
           </button>
 
           <button
@@ -211,7 +211,7 @@ export default function ProductCard({ product }) {
               e.stopPropagation();
               setActiveProduct(product);
             }}
-            className="w-9 h-9 rounded-full bg-white/95 hover:bg-brand text-slate-700 hover:text-white backdrop-blur-md flex items-center justify-center shadow-sm sm:opacity-0 sm:group-hover:opacity-100 sm:translate-y-2 sm:group-hover:translate-y-0 transition-all duration-300 cursor-pointer active:scale-90"
+            className="hidden sm:flex w-9 h-9 rounded-full bg-white/95 hover:bg-brand text-slate-700 hover:text-white backdrop-blur-md items-center justify-center shadow-sm opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all duration-300 cursor-pointer active:scale-90"
             aria-label={t.catalog.quickView}
           >
             <Eye className="w-4 h-4" />
@@ -252,10 +252,10 @@ export default function ProductCard({ product }) {
       </div>
 
       {/* Product Info */}
-      <div className="p-4.5 pt-4 flex-1 flex flex-col">
-        <div className="flex items-center justify-between gap-2 text-xs mb-1.5">
+      <div className="p-2.5 pt-2.5 sm:p-4.5 sm:pt-4 flex-1 flex flex-col">
+        <div className="flex items-center justify-between gap-1.5 text-[10px] sm:text-xs mb-1 sm:mb-1.5">
           <span
-            className={`font-bold px-2.5 py-0.5 rounded-full text-[11px] ${
+            className={`font-bold px-2 py-0.5 sm:px-2.5 rounded-full text-[9.5px] sm:text-[11px] truncate max-w-[65%] ${
               isDark ? 'bg-white/10 text-white' : 'text-brand bg-brand-soft'
             }`}
           >
@@ -263,19 +263,19 @@ export default function ProductCard({ product }) {
           </span>
           {themeConfig.showRating && (
             <span
-              className={`inline-flex items-center gap-1 font-bold ${
+              className={`inline-flex items-center gap-0.5 sm:gap-1 font-bold shrink-0 ${
                 isDark ? 'text-slate-200' : 'text-slate-800'
               }`}
             >
-              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+              <Star className="w-3 h-3 sm:w-3.5 sm:h-3.5 fill-amber-400 text-amber-400" />
               {product.rating}
-              <span className="text-slate-400 font-normal">({product.reviewCount})</span>
+              <span className="hidden sm:inline text-slate-400 font-normal">({product.reviewCount})</span>
             </span>
           )}
         </div>
 
         <h3
-          className={`text-[15px] font-extrabold leading-snug group-hover:text-brand transition-colors line-clamp-2 ${
+          className={`text-[13px] sm:text-[15px] font-extrabold leading-snug group-hover:text-brand transition-colors line-clamp-2 ${
             isDark ? 'text-white' : 'text-slate-950'
           }`}
         >
@@ -283,16 +283,16 @@ export default function ProductCard({ product }) {
         </h3>
         {isBook ? (
           <div className="mt-1 space-y-0.5">
-            <p className={`text-xs font-bold truncate ${isDark ? 'text-orange-300' : 'text-brand'}`}>
+            <p className={`text-[11px] sm:text-xs font-bold truncate ${isDark ? 'text-orange-300' : 'text-brand'}`}>
               {lang === 'bn' ? product.bookMeta.authorBn : product.bookMeta.authorEn}
             </p>
-            <p className={`text-[11px] truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+            <p className={`text-[10px] sm:text-[11px] truncate ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
               {product.bookMeta.publisherBn} • {product.bookMeta.pages} {lang === 'bn' ? 'পৃষ্ঠা' : 'pages'}
             </p>
           </div>
         ) : (
           <p
-            className={`text-xs mt-1.5 line-clamp-2 leading-relaxed ${
+            className={`text-[11px] sm:text-xs mt-1 sm:mt-1.5 line-clamp-2 leading-relaxed ${
               isDark ? 'text-slate-400' : 'text-slate-500'
             }`}
           >
@@ -324,7 +324,7 @@ export default function ProductCard({ product }) {
             ))}
           </div>
         ) : themeConfig.showSwatches && product.colors?.length > 0 ? (
-          <div className="flex items-center gap-2 mt-3">
+          <div className="hidden sm:flex items-center gap-2 mt-3">
             {product.colors.map((c) => {
               const active = selectedColor?.id === c.id;
               return (
@@ -379,18 +379,18 @@ export default function ProductCard({ product }) {
             </button>
           </div>
         ) : (
-          /* Modern & Dark Style: Split price + pill CTA */
+          /* Modern & Dark Style: Clean responsive price + pill CTA */
           <div
-            className={`mt-auto pt-4 border-t flex items-end justify-between gap-2.5 ${
+            className={`mt-auto pt-2.5 sm:pt-4 border-t flex flex-col sm:flex-row sm:items-end justify-between gap-2 sm:gap-2.5 ${
               isDark ? 'border-slate-800' : 'border-slate-100'
             }`}
           >
-            <div>
-              <p className={`text-lg font-extrabold ${isDark ? 'text-white' : 'text-slate-950'}`}>
+            <div className="flex items-baseline sm:flex-col gap-1.5 sm:gap-0">
+              <p className={`text-sm sm:text-lg font-extrabold ${isDark ? 'text-white' : 'text-slate-950'}`}>
                 {formatCurrency(product.price, lang)}
               </p>
               {product.originalPrice > product.price && (
-                <p className="text-xs text-slate-400 line-through">
+                <p className="text-[10px] sm:text-xs text-slate-400 line-through">
                   {formatCurrency(product.originalPrice, lang)}
                 </p>
               )}
@@ -399,7 +399,7 @@ export default function ProductCard({ product }) {
             <button
               onClick={handleQuickAdd}
               disabled={product.stock === 0}
-              className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${
+              className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-full text-[11px] sm:text-xs font-extrabold border transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${
                 justAdded
                   ? 'bg-emerald-600 border-emerald-600 text-white shadow-md shadow-emerald-600/25'
                   : isDark

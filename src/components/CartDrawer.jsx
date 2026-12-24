@@ -60,10 +60,10 @@ export default function CartDrawer() {
     >
       <aside
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white h-full shadow-2xl flex flex-col"
+        className="w-full max-w-md bg-white h-[100dvh] shadow-2xl flex flex-col"
       >
         {/* Header */}
-        <div className="px-6 py-5 border-b border-orange-100 flex items-center justify-between">
+        <div className="px-4 sm:px-6 py-4 sm:py-5 border-b border-orange-100 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <ShoppingBag className="w-5 h-5 text-[#FF5416]" />
             <h2 className="text-lg font-extrabold text-slate-950">{t.cart.title}</h2>

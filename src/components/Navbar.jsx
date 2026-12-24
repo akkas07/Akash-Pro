@@ -76,20 +76,20 @@ export default function Navbar() {
 
       {/* Main Nav */}
       <div className="bg-white/95 backdrop-blur-xl border-b border-orange-100/90 shadow-[0_2px_16px_-6px_rgba(255,84,22,0.08)]">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-2 sm:gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-15 sm:h-18 flex items-center justify-between gap-1.5 sm:gap-3">
           {/* Logo */}
           <button
             onClick={() => switchView('store')}
-            className="flex items-center gap-2 shrink-0 group cursor-pointer text-left"
+            className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink group cursor-pointer text-left"
           >
             <div
-              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform"
+              className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform shrink-0"
               style={{ backgroundColor: 'var(--brand-primary)' }}
             >
               <Sparkles className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="flex items-baseline gap-1 min-w-0">
-              <span className="text-sm sm:text-base xl:text-lg font-extrabold tracking-tight text-slate-950 truncate max-w-[135px] sm:max-w-[190px] xl:max-w-none">
+              <span className="text-[13px] min-[400px]:text-sm sm:text-base xl:text-lg font-extrabold tracking-tight text-slate-950 truncate max-w-[110px] min-[400px]:max-w-[145px] sm:max-w-[190px] xl:max-w-none">
                 {t.brandName}
               </span>
               <span className="hidden xl:inline-block text-[10px] font-extrabold px-1.5 py-0.5 rounded-md bg-brand-soft text-brand border border-slate-200/80 tracking-wider shrink-0">
@@ -128,7 +128,7 @@ export default function Navbar() {
           </div>
 
           {/* Right Controls: Store / Admin Segmented Switcher + Customer Login + Cart */}
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="flex items-center gap-1 min-[400px]:gap-1.5 sm:gap-2 shrink-0">
             {/* Segmented Panel Switcher (Store | Admin | Open Shop) */}
             <div className="hidden md:inline-flex items-center p-1 rounded-full bg-slate-100 border border-slate-200/80">
               <button
@@ -169,7 +169,7 @@ export default function Navbar() {
             {/* Live Design Studio Button */}
             <button
               onClick={() => setIsCustomizerOpen(true)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-xs font-extrabold bg-brand-soft border border-slate-200/80 text-brand hover:bg-brand hover:text-white transition-all cursor-pointer active:scale-95"
+              className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-2 rounded-full text-xs font-extrabold bg-brand-soft border border-slate-200/80 text-brand hover:bg-brand hover:text-white transition-all cursor-pointer active:scale-95"
               title={lang === 'bn' ? 'ডিজাইন ও কার্ড স্টাইল বদলান' : 'Customize Design & Cards'}
             >
               <Palette className="w-3.5 h-3.5" />
@@ -205,34 +205,35 @@ export default function Navbar() {
                 </span>
               </button>
             ) : (
-              <button
-                onClick={() => setIsAuthModalOpen(true)}
-                className="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full text-xs font-extrabold bg-white border border-orange-200 text-slate-800 hover:border-[#FF5416] hover:text-[#FF5416] hover:bg-[#FFF8F5] transition-all cursor-pointer active:scale-95"
-              >
-                <User className="w-3.5 h-3.5 text-[#FF5416]" />
-                <span className="hidden sm:inline">{lang === 'bn' ? 'লগইন / রিওয়ার্ড' : 'Login'}</span>
-              </button>
+            <button
+              onClick={() => setIsAuthModalOpen(true)}
+              className="inline-flex items-center gap-1.5 px-2 sm:px-3.5 py-2 rounded-full text-xs font-extrabold bg-white border border-orange-200 text-slate-800 hover:border-brand hover:text-brand hover:bg-brand-soft transition-all cursor-pointer active:scale-95"
+              aria-label={lang === 'bn' ? 'লগইন / রিওয়ার্ড' : 'Login'}
+            >
+              <User className="w-3.5 h-3.5 text-brand" />
+              <span className="hidden sm:inline">{lang === 'bn' ? 'লগইন / রিওয়ার্ড' : 'Login'}</span>
+            </button>
             )}
 
             {/* Language Switcher */}
             <button
               onClick={toggleLang}
-              className="inline-flex items-center gap-1 px-2.5 py-2 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-800 hover:border-[#FF5416] hover:text-[#FF5416] transition-all cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1 px-2 sm:px-2.5 py-2 rounded-full text-[11px] sm:text-xs font-bold bg-white border border-slate-200 text-slate-800 hover:border-brand hover:text-brand transition-all cursor-pointer active:scale-95"
               aria-label="Switch language"
             >
-              <Globe className="w-3.5 h-3.5 text-[#FF5416]" />
+              <Globe className="w-3.5 h-3.5 text-brand" />
               <span>{lang === 'bn' ? 'EN' : 'বাং'}</span>
             </button>
 
             {/* Cart Button */}
             <button
               onClick={() => setIsCartOpen(true)}
-              className="relative inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer active:scale-95"
+              className="relative inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-full bg-brand hover:bg-brand-dark text-white text-xs sm:text-sm font-bold shadow-md transition-all cursor-pointer active:scale-95"
               aria-label={t.nav.cart}
             >
               <ShoppingBag className="w-4 h-4" />
               <span className="hidden sm:inline">{t.nav.cart}</span>
-              <span className="min-w-5 h-5 px-1.5 rounded-full bg-white text-brand text-xs font-extrabold flex items-center justify-center">
+              <span className="min-w-5 h-5 px-1.5 rounded-full bg-white text-brand text-[11px] sm:text-xs font-extrabold flex items-center justify-center">
                 {cartCount}
               </span>
             </button>
@@ -251,7 +252,7 @@ export default function Navbar() {
         {/* Live Multi-Shop Pipeline Strip (1-Click Shop Switcher + Shareable URL) */}
         {tenants.length > 1 && (
           <div className="bg-slate-50/95 border-t border-slate-200/70">
-            <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 overflow-x-auto">
+            <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-1.5 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
               <div className="flex items-center gap-1.5 shrink-0">
                 <span className="hidden sm:inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-500 pr-1.5">
                   <Store className="w-3 h-3 text-brand" />
@@ -329,8 +330,8 @@ export default function Navbar() {
                   setSearchQuery(e.target.value);
                   if (activeView !== 'store') switchView('store');
                 }}
-                placeholder={t.nav.searchPlaceholder}
-                className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                placeholder={searchPlaceholder}
+                className="w-full pl-10 pr-4 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-brand"
               />
             </div>
 
@@ -399,11 +400,22 @@ export default function Navbar() {
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
+                  setIsCustomizerOpen(true);
+                }}
+                className="text-left px-3 py-2.5 rounded-xl bg-brand-soft text-brand flex items-center gap-2 font-bold"
+              >
+                <Palette className="w-4 h-4 text-brand" />
+                {lang === 'bn' ? 'ডিজাইন ও কার্ড স্টাইল বদলান' : 'Customize Design & Cards'}
+              </button>
+
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
                   openTrackerWithId('');
                 }}
-                className="text-left px-3 py-2 rounded-lg hover:bg-[#FFF2EC] hover:text-[#FF5416] flex items-center gap-2"
+                className="text-left px-3 py-2 rounded-lg hover:bg-brand-soft hover:text-brand flex items-center gap-2"
               >
-                <PackageSearch className="w-4 h-4 text-[#FF5416]" />
+                <PackageSearch className="w-4 h-4 text-brand" />
                 {t.nav.trackOrder}
               </button>
             </div>

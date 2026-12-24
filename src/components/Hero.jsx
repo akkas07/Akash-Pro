@@ -118,11 +118,11 @@ export default function Hero() {
         </div>
 
         {/* Elevated White App/Storefront Showcase Card */}
-        <div className="mt-10 sm:mt-12 bg-white text-slate-900 rounded-[28px] p-4 sm:p-6 shadow-[0_30px_70px_-15px_rgba(124,29,0,0.28)] border border-white/80">
+        <div className="mt-8 sm:mt-12 bg-white text-slate-900 rounded-2xl sm:rounded-[28px] p-3.5 sm:p-6 shadow-[0_30px_70px_-15px_rgba(124,29,0,0.28)] border border-white/80">
           {/* Mock Browser / Live Store Topbar */}
-          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 mb-5 border-b border-slate-100">
-            <div className="flex items-center gap-2.5">
-              <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2.5 pb-3.5 mb-4 sm:pb-4 sm:mb-5 border-b border-slate-100">
+            <div className="flex items-center gap-2 min-w-0 max-w-full">
+              <div className="hidden min-[400px]:flex items-center gap-1.5 shrink-0">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
                 <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
@@ -130,7 +130,7 @@ export default function Hero() {
               <button
                 onClick={handleCopyShopUrl}
                 title={lang === 'bn' ? 'লাইভ শপ লিংক কপি করতে ক্লিক করুন' : 'Click to copy live shop URL'}
-                className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-mono font-semibold text-slate-600 hover:text-brand bg-slate-50 hover:bg-brand-soft border border-slate-200/80 px-3 py-1 rounded-full transition-colors cursor-pointer max-w-[240px] sm:max-w-[380px]"
+                className="inline-flex items-center gap-1.5 text-[10.5px] sm:text-xs font-mono font-semibold text-slate-600 hover:text-brand bg-slate-50 hover:bg-brand-soft border border-slate-200/80 px-2.5 sm:px-3 py-1 rounded-full transition-colors cursor-pointer max-w-[220px] min-[420px]:max-w-[280px] sm:max-w-[380px]"
               >
                 <Link2 className="w-3.5 h-3.5 text-brand shrink-0" />
                 <span className="truncate">{liveUrl}</span>
@@ -197,7 +197,7 @@ export default function Hero() {
                   </div>
 
                   {/* Bottom Interactive Quick-Inspect Product Pills */}
-                  <div className="absolute inset-x-3 bottom-3 flex items-center gap-2 overflow-x-auto pb-0.5">
+                  <div className="absolute inset-x-2.5 sm:inset-x-3 bottom-2.5 sm:bottom-3 flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
                     {quickSpotlight.map((item) => (
                       <button
                         key={item.id}
@@ -293,7 +293,7 @@ export default function Hero() {
             {/* Right Interactive Highlight Cards */}
             <div className="lg:col-span-5 flex flex-col justify-between gap-3.5">
               {/* KPI Mini Row */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                 {(activeShopConfig?.heroStats || [
                   { value: { bn: t.hero.stat1Value, en: t.hero.stat1Value }, label: { bn: t.hero.stat1Label, en: t.hero.stat1Label } },
                   { value: { bn: t.hero.stat2Value, en: t.hero.stat2Value }, label: { bn: t.hero.stat2Label, en: t.hero.stat2Label } },
@@ -301,20 +301,20 @@ export default function Hero() {
                 ]).map((st, idx) => (
                   <div
                     key={idx}
-                    className={`velora-card p-2.5 sm:p-3.5 rounded-2xl border cursor-pointer ${
+                    className={`velora-card p-2 sm:p-3.5 rounded-xl sm:rounded-2xl border cursor-pointer ${
                       idx === 1
                         ? 'bg-emerald-50/70 border-emerald-100'
                         : 'bg-brand-soft/80 border-slate-200/70'
                     }`}
                   >
                     <p
-                      className={`text-base sm:text-xl font-extrabold truncate ${
+                      className={`text-xs min-[400px]:text-sm sm:text-xl font-extrabold truncate ${
                         idx === 1 ? 'text-emerald-700' : idx === 2 ? 'text-brand' : 'text-slate-950'
                       }`}
                     >
                       {st.value[lang]}
                     </p>
-                    <p className="text-[10px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight">
+                    <p className="text-[9.5px] sm:text-[11px] font-semibold text-slate-500 mt-0.5 leading-tight truncate">
                       {st.label[lang]}
                     </p>
                   </div>

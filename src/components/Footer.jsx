@@ -109,18 +109,18 @@ export default function Footer() {
                 {t.footer.subscribed}
               </div>
             ) : (
-              <form onSubmit={handleSubscribe} className="flex gap-2">
+              <form onSubmit={handleSubscribe} className="flex flex-col sm:flex-row gap-2">
                 <input
                   type="email"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={t.footer.newsletterPlaceholder}
-                  className="flex-1 px-4 py-2.5 text-sm bg-[#FFF9F6] border border-orange-200/80 rounded-full focus:outline-none focus:border-[#FF5416]"
+                  className="flex-1 min-w-0 px-4 py-2.5 text-sm bg-[#FFF9F6] border border-orange-200/80 rounded-full focus:outline-none focus:border-brand"
                 />
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-bold transition-colors cursor-pointer"
+                  className="px-5 py-2.5 rounded-full bg-brand hover:bg-brand-dark text-white text-sm font-bold transition-colors cursor-pointer shrink-0"
                 >
                   {t.footer.subscribe}
                 </button>

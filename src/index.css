@@ -54,6 +54,22 @@
   }
 }
 
+/* Hide scrollbars cleanly on touch horizontal scroll strips */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsive safe viewport & touch ergonomics */
+@media (hover: none) {
+  .velora-card:hover {
+    transform: none;
+  }
+}
+
 /* Signature Flame-Orange Architectural Grid Hero (matches #EB460C / #EF490D theme) */
 .hero-coral-grid {
   background-color: var(--brand-primary);
