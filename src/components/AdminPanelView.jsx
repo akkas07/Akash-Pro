@@ -84,6 +84,7 @@ export default function AdminPanelView() {
     taglineEn: '',
     descBn: '',
     descEn: '',
+    highlightsText: '',
     image: './images/earbuds-ai.jpg',
   });
 
@@ -230,6 +231,7 @@ export default function AdminPanelView() {
       taglineEn: '',
       descBn: '',
       descEn: '',
+      highlightsText: '',
       image: './images/earbuds-ai.jpg',
     });
     setActiveTab('products');
@@ -245,6 +247,10 @@ export default function AdminPanelView() {
       originalPrice: editingProd.originalPrice,
       stock: editingProd.stock,
       category: editingProd.category,
+      taglineBn: editingProd.taglineBn,
+      taglineEn: editingProd.taglineBn,
+      descBn: editingProd.descBn,
+      descEn: editingProd.descBn,
     });
     setEditingProd(null);
   };
@@ -507,14 +513,14 @@ export default function AdminPanelView() {
                     <div className="grid sm:grid-cols-2 gap-4">
                       <div>
                         <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                          {lang === 'bn' ? 'সংক্ষিপ্ত বিবরণ / ট্যাগলাইন' : 'Short Tagline'}
+                          {lang === 'bn' ? 'সংক্ষিপ্ত ট্যাগলাইন (কার্ডে দেখাবে)' : 'Short Tagline (Shown on Card)'}
                         </label>
                         <input
                           type="text"
                           value={form.taglineBn}
                           onChange={(e) => setForm({ ...form, taglineBn: e.target.value, taglineEn: e.target.value })}
                           placeholder={lang === 'bn' ? 'যেমন: ৪০ ঘণ্টা ব্যাটারি ও ফাস্ট চার্জিং' : 'e.g. 40h battery & ultra-fast USB-C'}
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416] focus:bg-white"
                         />
                       </div>
                       <div>
@@ -525,7 +531,43 @@ export default function AdminPanelView() {
                           type="text"
                           value={form.badgeBn}
                           onChange={(e) => setForm({ ...form, badgeBn: e.target.value, badgeEn: e.target.value })}
-                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416]"
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416] focus:bg-white"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Full Product Description & Highlights */}
+                    <div className="grid sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'পণ্যের বিস্তারিত বিবরণ *' : 'Full Product Description *'}
+                        </label>
+                        <textarea
+                          rows={4}
+                          value={form.descBn}
+                          onChange={(e) => setForm({ ...form, descBn: e.target.value, descEn: e.target.value })}
+                          placeholder={
+                            lang === 'bn'
+                              ? 'পণ্যের সম্পূর্ণ বিবরণ, কোয়ালিটি, ব্যবহারের সুবিধা এবং ওয়ারেন্টি সম্পর্কে বিস্তারিত লিখুন...'
+                              : 'Write full product details, materials, battery life, and warranty info...'
+                          }
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416] focus:bg-white resize-y"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                          {lang === 'bn' ? 'মূল বৈশিষ্ট্য (প্রতি লাইনে ১টি পয়েন্ট)' : 'Key Highlights (1 per line)'}
+                        </label>
+                        <textarea
+                          rows={4}
+                          value={form.highlightsText}
+                          onChange={(e) => setForm({ ...form, highlightsText: e.target.value })}
+                          placeholder={
+                            lang === 'bn'
+                              ? 'ব্লুটুথ ৫.৪ ফাস্ট কানেকশন\n৪০ ঘণ্টা ব্যাটারি ব্যাকআপ\n১২ মাসের অফিসিয়াল ওয়ারেন্টি'
+                              : 'Bluetooth 5.4 fast pairing\n40-hour battery life\n12-month official warranty'
+                          }
+                          className="w-full px-3.5 py-2.5 text-sm bg-[#FFF9F6] border border-orange-100 rounded-xl focus:outline-none focus:border-[#FF5416] focus:bg-white resize-y"
                         />
                       </div>
                     </div>
@@ -673,6 +715,7 @@ export default function AdminPanelView() {
                         type="text"
                         value={editingProd.nameBn}
                         onChange={(e) => setEditingProd({ ...editingProd, nameBn: e.target.value })}
+                        placeholder={lang === 'bn' ? 'পণ্যের নাম' : 'Product Name'}
                         className="sm:col-span-2 px-3 py-2 text-xs bg-white border border-orange-200 rounded-xl"
                       />
                       <input
@@ -690,6 +733,20 @@ export default function AdminPanelView() {
                         placeholder="Stock"
                       />
                     </div>
+                    <input
+                      type="text"
+                      value={editingProd.taglineBn || ''}
+                      onChange={(e) => setEditingProd({ ...editingProd, taglineBn: e.target.value })}
+                      placeholder={lang === 'bn' ? 'সংক্ষিপ্ত ট্যাগলাইন' : 'Short Tagline'}
+                      className="w-full px-3 py-2 text-xs bg-white border border-orange-200 rounded-xl"
+                    />
+                    <textarea
+                      rows={3}
+                      value={editingProd.descBn || ''}
+                      onChange={(e) => setEditingProd({ ...editingProd, descBn: e.target.value })}
+                      placeholder={lang === 'bn' ? 'পণ্যের বিস্তারিত বিবরণ লিখুন...' : 'Write full product description...'}
+                      className="w-full px-3 py-2 text-xs bg-white border border-orange-200 rounded-xl resize-y"
+                    />
                     <button
                       type="submit"
                       className="px-4 py-2 rounded-full bg-[#FF5416] text-white text-xs font-extrabold cursor-pointer"
@@ -754,6 +811,8 @@ export default function AdminPanelView() {
                               originalPrice: p.originalPrice,
                               stock: p.stock,
                               category: p.category,
+                              taglineBn: p.tagline.bn,
+                              descBn: p.description.bn,
                             })
                           }
                           className="p-2 rounded-xl bg-white border border-slate-200 text-slate-600 hover:text-[#FF5416] hover:border-orange-300 cursor-pointer"

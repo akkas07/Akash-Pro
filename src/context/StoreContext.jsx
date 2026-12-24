@@ -609,6 +609,7 @@ export function StoreProvider({ children }) {
     taglineEn,
     descBn,
     descEn,
+    highlightsText,
   }) => {
     const fallbackImages = {
       wearables: './images/earbuds-ai.jpg',
@@ -620,6 +621,10 @@ export function StoreProvider({ children }) {
     const numericPrice = Number(price) || 2990;
     const numericOriginal = Number(originalPrice) || Math.round(numericPrice * 1.18);
     const chosenImage = image?.trim() || fallbackImages[category] || './images/hero-smart-2027.jpg';
+    const parsedHighlights = (highlightsText || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean);
 
     const newProd = {
       id: `akash-${Date.now()}`,
@@ -649,12 +654,18 @@ export function StoreProvider({ children }) {
           descBn?.trim() ||
           'আকাশ গ্যাজেট হাউস-এর প্রিমিয়াম কালেকশনের নতুন সংযোজন। ১ বছরের অফিসিয়াল ওয়ারেন্টি ও সারাদেশে ফাস্ট ডেলিভারি সুবিধা।',
         en:
-          descEn?.trim() ||
+          (descEn || descBn)?.trim() ||
           'Fresh arrival in the Akash Gadget House 2027 lineup backed by 12-month warranty and express nationwide delivery.',
       },
       highlights: {
-        bn: ['২০২৭ লেটেস্ট ভার্সন', '১২ মাসের অফিসিয়াল ওয়ারেন্টি', '২৪-৪৮ ঘণ্টায় এক্সপ্রেস ডেলিভারি'],
-        en: ['Latest 2027 Hardware Revision', '12-Month Official Warranty', '24–48h Express Nationwide Shipping'],
+        bn:
+          parsedHighlights.length > 0
+            ? parsedHighlights
+            : ['২০২৭ লেটেস্ট ভার্সন', '১২ মাসের অফিসিয়াল ওয়ারেন্টি', '২৪-৪৮ ঘণ্টায় এক্সপ্রেস ডেলিভারি'],
+        en:
+          parsedHighlights.length > 0
+            ? parsedHighlights
+            : ['Latest 2027 Hardware Revision', '12-Month Official Warranty', '24–48h Express Nationwide Shipping'],
       },
       specs: [
         { label: { bn: 'এডিশন', en: 'Edition' }, value: '2027 Launch' },
@@ -682,6 +693,14 @@ export function StoreProvider({ children }) {
           name: {
             bn: updates.nameBn ?? p.name.bn,
             en: updates.nameEn ?? p.name.en,
+          },
+          tagline: {
+            bn: updates.taglineBn ?? p.tagline.bn,
+            en: updates.taglineEn ?? p.tagline.en,
+          },
+          description: {
+            bn: updates.descBn ?? p.description.bn,
+            en: updates.descEn ?? p.description.en,
           },
         };
       })
