@@ -81,49 +81,6 @@
   background-size: 56px 56px, 56px 56px;
 }
 
-/* Brand accent utility helpers (including all hover & group-hover states) */
-.bg-brand {
-  background-color: var(--brand-primary) !important;
-}
-.bg-brand:hover,
-.hover\:bg-brand-dark:hover {
-  background-color: var(--brand-primary-dark) !important;
-}
-.hover\:bg-brand:hover {
-  background-color: var(--brand-primary) !important;
-}
-.hover\:bg-brand-soft:hover {
-  background-color: var(--brand-soft) !important;
-}
-.text-brand {
-  color: var(--brand-primary) !important;
-}
-.hover\:text-brand:hover {
-  color: var(--brand-primary) !important;
-}
-.bg-brand-soft {
-  background-color: var(--brand-soft) !important;
-}
-.border-brand {
-  border-color: var(--brand-primary) !important;
-}
-.hover\:border-brand:hover {
-  border-color: var(--brand-primary) !important;
-}
-.group:hover .group-hover\:bg-brand {
-  background-color: var(--brand-primary) !important;
-}
-.group:hover .group-hover\:text-brand {
-  color: var(--brand-primary) !important;
-}
-
-/* Brand button luminous glow on hover */
-button.bg-brand:not(:disabled):hover,
-a.bg-brand:hover {
-  background-color: var(--brand-primary-dark) !important;
-  box-shadow: 0 14px 28px -8px color-mix(in srgb, var(--brand-primary) 58%, transparent);
-}
-
 /* Interactive Velora/Akash card hover & click physics */
 .velora-card {
   transition:

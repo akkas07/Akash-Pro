@@ -399,12 +399,12 @@ export default function ProductCard({ product }) {
             <button
               onClick={handleQuickAdd}
               disabled={product.stock === 0}
-              className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-extrabold transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${
+              className={`inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-extrabold border transition-all cursor-pointer active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shrink-0 ${
                 justAdded
-                  ? 'bg-emerald-600 text-white shadow-md shadow-emerald-600/25'
+                  ? 'bg-emerald-600 border-emerald-600 text-white shadow-md shadow-emerald-600/25'
                   : isDark
-                    ? 'bg-brand hover:bg-brand-dark text-white'
-                    : 'bg-brand text-white sm:bg-brand-soft sm:text-brand group-hover:bg-brand group-hover:text-white'
+                    ? 'bg-brand border-brand hover:bg-brand-dark text-white'
+                    : 'bg-brand-soft border-brand/25 text-brand hover:bg-brand hover:border-brand hover:text-white group-hover:bg-brand group-hover:border-brand group-hover:text-white'
               }`}
             >
               {justAdded ? (
